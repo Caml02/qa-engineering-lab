@@ -1,4 +1,4 @@
-import { test as base } from "@playwright/test";
+import { test as base, type Page } from "@playwright/test";
 
 /** Where the dashboard downloads Live Monitor results from. */
 export const MONITOR_DATA = "**/monitors/latest.json";
@@ -38,3 +38,17 @@ export const test = base.extend<{ isolateNetwork: void; consoleErrors: string[] 
 });
 
 export { expect } from "@playwright/test";
+
+/**
+ * Waits until entrance animations (fades, slides) have finished, so checks such as color
+ * contrast measure the page as people see it, not a half-faded frame. Endless animations
+ * like loading pulses are ignored.
+ */
+export async function animationsSettled(page: Page) {
+  await page.waitForFunction(() =>
+    document
+      .getAnimations()
+      .filter((a) => a.effect?.getComputedTiming().iterations !== Infinity)
+      .every((a) => a.playState === "finished" || a.playState === "idle"),
+  );
+}

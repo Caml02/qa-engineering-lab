@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
-import { MONITOR_DATA, expect, test } from "./support";
+import { MONITOR_DATA, animationsSettled, expect, test } from "./support";
 
 // Synthetic results, see fixtures/README.md, so the monitor cards are checked too.
 const fixture = readFileSync(new URL("../fixtures/monitors-snapshot.json", import.meta.url), "utf8");
@@ -20,6 +20,7 @@ for (const path of pages) {
       await page.route(MONITOR_DATA, (route) => route.fulfill({ contentType: "application/json", body: fixture }));
       await page.goto(path);
       if (path === "/dashboard/monitors/") await expect(page.getByRole("article")).toHaveCount(4);
+      await animationsSettled(page);
       const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
       const blocking = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
       expect(blocking.map(describe)).toEqual([]);
@@ -31,6 +32,7 @@ test("the Spanish version has no serious or critical axe violations", async ({ p
   await page.addInitScript(() => window.localStorage.setItem("lab:locale", "es"));
   await page.goto("/dashboard/");
   await expect(page.locator("html")).toHaveAttribute("lang", "es");
+  await animationsSettled(page);
   const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
   const blocking = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
   expect(blocking.map(describe)).toEqual([]);

@@ -2,6 +2,9 @@ import { CartPage, CheckoutPage, ShopPage } from "../pages/shop";
 import { expect, test } from "./support";
 
 /*
+ * Text checks use innerText: the site renders English and Spanish and hides one with CSS,
+ * and innerText, unlike textContent, only reads what is shown.
+ *
  * Lab Shop end to end: the flows a store's QA team would cover first. Prices come from
  * web/src/content/demo/products.json; the rules (QA10 coupon, free shipping from $50,
  * at most 5 of a product) from web/src/lib/demo-shop.ts.
@@ -51,14 +54,16 @@ test.describe("Lab Shop", () => {
 
     await test.step("the Flaky Test Net has 4 in stock, so the fifth click is not possible", async () => {
       await shop.add("Flaky Test Net", 4);
-      await expect(shop.cartCount).toHaveText("4");
-      await expect(shop.product("flaky-test-net").getByRole("button")).toHaveText("Limit reached");
+      await expect(shop.cartCount).toHaveText("4", { useInnerText: true });
+      await expect(shop.product("flaky-test-net").getByRole("button")).toHaveText("Limit reached", {
+        useInnerText: true,
+      });
       await expect(shop.product("flaky-test-net").getByRole("button")).toBeDisabled();
     });
 
     await test.step("the cart survives a reload", async () => {
       await page.reload();
-      await expect(shop.cartCount).toHaveText("4");
+      await expect(shop.cartCount).toHaveText("4", { useInnerText: true });
     });
   });
 
@@ -71,37 +76,37 @@ test.describe("Lab Shop", () => {
       await shop.goto();
       await shop.add("Assertion Mug", 2);
       await shop.add("Locator Lamp");
-      await expect(shop.cartCount).toHaveText("3");
+      await expect(shop.cartCount).toHaveText("3", { useInnerText: true });
     });
 
     await test.step("the cart shows $67.00 with free shipping", async () => {
       cart = await shop.openCart();
       await expect(cart.lines).toHaveCount(2);
-      await expect(cart.total("subtotal")).toHaveText("$67.00");
-      await expect(cart.total("shipping")).toHaveText("Free");
-      await expect(cart.total("total")).toHaveText("$67.00");
+      await expect(cart.total("subtotal")).toHaveText("$67.00", { useInnerText: true });
+      await expect(cart.total("shipping")).toHaveText("Free", { useInnerText: true });
+      await expect(cart.total("total")).toHaveText("$67.00", { useInnerText: true });
     });
 
     await test.step("an unknown coupon is refused", async () => {
       await cart.applyCoupon("FREE100");
-      await expect(cart.couponStatus).toHaveText("That code is not valid.");
+      await expect(cart.couponStatus).toHaveText("That code is not valid.", { useInnerText: true });
       await expect(cart.total("discount")).toHaveCount(0);
     });
 
     await test.step("QA10 takes 10% off: $60.30", async () => {
       await cart.applyCoupon("qa10");
-      await expect(cart.couponStatus).toHaveText("QA10 applied: 10% off the subtotal.");
-      await expect(cart.total("discount")).toHaveText("-$6.70");
-      await expect(cart.total("total")).toHaveText("$60.30");
+      await expect(cart.couponStatus).toHaveText("QA10 applied: 10% off the subtotal.", { useInnerText: true });
+      await expect(cart.total("discount")).toHaveText("-$6.70", { useInnerText: true });
+      await expect(cart.total("total")).toHaveText("$60.30", { useInnerText: true });
     });
 
     await test.step("removing the lamp drops the order under $50, so shipping costs $5.00", async () => {
       await cart.remove("Locator Lamp");
       await expect(cart.lines).toHaveCount(1);
-      await expect(cart.total("subtotal")).toHaveText("$28.00");
-      await expect(cart.total("shipping")).toHaveText("$5.00");
+      await expect(cart.total("subtotal")).toHaveText("$28.00", { useInnerText: true });
+      await expect(cart.total("shipping")).toHaveText("$5.00", { useInnerText: true });
       // $28.00 - $2.80 coupon + $5.00 shipping
-      await expect(cart.total("total")).toHaveText("$30.20");
+      await expect(cart.total("total")).toHaveText("$30.20", { useInnerText: true });
     });
 
     await test.step("checkout points at each invalid field", async () => {
@@ -119,9 +124,9 @@ test.describe("Lab Shop", () => {
       await checkout.placeOrder();
       await expect(page).toHaveURL(/\/demo\/order\/$/);
       await expect(page.getByRole("heading", { name: "Order placed" })).toBeVisible();
-      await expect(page.getByTestId("order-number")).toHaveText(/^LAB-[A-Z2-9]{6}$/);
-      await expect(page.getByTestId("order-total")).toHaveText("$30.20");
-      await expect(shop.cartCount).toHaveText("0");
+      await expect(page.getByTestId("order-number")).toHaveText(/^LAB-[A-Z2-9]{6}$/, { useInnerText: true });
+      await expect(page.getByTestId("order-total")).toHaveText("$30.20", { useInnerText: true });
+      await expect(shop.cartCount).toHaveText("0", { useInnerText: true });
     });
 
     expect(consoleErrors).toEqual([]);
@@ -133,7 +138,7 @@ test.describe("Lab Shop", () => {
     await shop.add("Trace Notebook");
     const cart = await shop.openCart();
     await cart.setQuantity("trace-notebook", 5);
-    await expect(cart.total("subtotal")).toHaveText("$45.00");
-    await expect(shop.cartCount).toHaveText("5");
+    await expect(cart.total("subtotal")).toHaveText("$45.00", { useInnerText: true });
+    await expect(shop.cartCount).toHaveText("5", { useInnerText: true });
   });
 });
