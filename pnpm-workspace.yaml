@@ -1,0 +1,7 @@
+packages:
+  - web
+  - tests/*
+
+ignoredBuiltDependencies:
+  - sharp
+  - unrs-resolver
