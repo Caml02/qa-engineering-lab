@@ -1,0 +1,26 @@
+name: Idea or improvement
+description: Suggest a monitor, a test, a dashboard view or a docs change
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What would this help with?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Your idea
+      description: For a new monitor, include the data source, its terms of use and its rate limits.
+    validations:
+      required: true
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Project rules
+      options:
+        - label: It does not need fake data on the dashboard
+          required: true
+        - label: It does not test or scan systems this project does not own
+          required: true
