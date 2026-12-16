@@ -43,7 +43,7 @@ export function MonitorsBoard() {
     <div className="flex flex-col gap-4">
       <p className="text-sm text-muted-foreground" aria-live="polite">
         Updated <time dateTime={snapshot.generatedAt}>{formatAgo(snapshot.generatedAt, now)}</time> by the{" "}
-        <a href={site.monitorWorkflowUrl} className="text-brand underline-offset-4 hover:underline">
+        <a href={site.monitorWorkflowUrl} className="text-brand underline underline-offset-4">
           Live Monitors workflow
         </a>
         . Prices are reference data from each source, not trading quotes.
