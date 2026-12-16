@@ -1,9 +1,12 @@
 import { readFileSync } from "node:fs";
 import { approvedPages, checkedBaseUrl, isSitePath, viewports } from "../approved-pages";
-import { MONITOR_DATA, expect, test } from "./support";
+import { MONITOR_DATA, THEATER_DATA, expect, test } from "./support";
 
 // Synthetic results, see fixtures/README.md, so the monitors page has cards to lay out.
 const fixture = readFileSync(new URL("../fixtures/monitors-snapshot.json", import.meta.url), "utf8");
+// And a recorded run, so the overview lays out its metrics and latest run.
+const theaterIndex = readFileSync(new URL("../fixtures/theater/index.json", import.meta.url), "utf8");
+const theaterRun = readFileSync(new URL("../fixtures/theater/run.json", import.meta.url), "utf8");
 
 /*
  * Responsive check of the approved pages (approved-pages.json) at phone, tablet and desktop sizes.
@@ -21,6 +24,13 @@ for (const approved of approvedPages) {
       await page.setViewportSize({ width: viewport.width, height: viewport.height });
       await page.emulateMedia({ reducedMotion: "reduce" });
       await page.route(MONITOR_DATA, (route) => route.fulfill({ contentType: "application/json", body: fixture }));
+      await page.route(THEATER_DATA, (route) => {
+        const url = route.request().url();
+        if (url.endsWith("/theater/index.json"))
+          return route.fulfill({ contentType: "application/json", body: theaterIndex });
+        if (url.endsWith("/run.json")) return route.fulfill({ contentType: "application/json", body: theaterRun });
+        return route.fulfill({ status: 404, body: "Not found" });
+      });
 
       const response = await test.step("the page answers 200", async () => {
         const res = await page.goto(approved.path);
@@ -87,7 +97,9 @@ for (const approved of approvedPages) {
 }
 
 test("the URL guard only accepts this project's site", () => {
-  expect(checkedBaseUrl("https://qa-engineering-lab.vercel.app/dashboard/")).toBe("https://qa-engineering-lab.vercel.app");
+  expect(checkedBaseUrl("https://qa-engineering-lab.vercel.app/dashboard/")).toBe(
+    "https://qa-engineering-lab.vercel.app",
+  );
   expect(checkedBaseUrl("http://localhost:4173")).toBe("http://localhost:4173");
   expect(() => checkedBaseUrl("https://example.com")).toThrow(/not allowed/);
   expect(() => checkedBaseUrl("https://qa-engineering-lab.vercel.app.evil.test")).toThrow(/not allowed/);
