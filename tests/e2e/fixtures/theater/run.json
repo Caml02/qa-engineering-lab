@@ -1,0 +1,102 @@
+{
+  "id": "fixture-run-2",
+  "startedAt": "2026-12-16T06:00:00.000Z",
+  "durationMs": 21400,
+  "status": "fail",
+  "totals": {
+    "passed": 4,
+    "failed": 1,
+    "flaky": 0,
+    "skipped": 0
+  },
+  "playwright": "1.66.0",
+  "runner": {
+    "kind": "github-actions",
+    "runId": "1",
+    "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/1",
+    "commit": "0000000"
+  },
+  "schemaVersion": 1,
+  "kind": "theater-run",
+  "tests": [
+    {
+      "id": "search-chromium",
+      "title": "a shopper finds products by search and category",
+      "path": [
+        "Lab Shop"
+      ],
+      "file": "shop.spec.ts",
+      "line": 10,
+      "project": "chromium",
+      "outcome": "passed",
+      "durationMs": 3200,
+      "retries": 0,
+      "steps": [
+        {
+          "title": "open the shop",
+          "durationMs": 420,
+          "passed": true,
+          "steps": []
+        },
+        {
+          "title": "searching 'lamp' leaves only the Locator Lamp",
+          "durationMs": 420,
+          "passed": true,
+          "steps": []
+        }
+      ],
+      "errors": [],
+      "console": [],
+      "video": "search-chromium/video.webm",
+      "trace": "search-chromium/trace.zip",
+      "screenshots": [
+        {
+          "name": "screenshot",
+          "path": "search-chromium/screenshot-1.png"
+        }
+      ]
+    },
+    {
+      "id": "order-chromium",
+      "title": "a full order: cart, coupon, free shipping and checkout",
+      "path": [
+        "Lab Shop"
+      ],
+      "file": "shop.spec.ts",
+      "line": 10,
+      "project": "chromium",
+      "outcome": "failed",
+      "durationMs": 3200,
+      "retries": 1,
+      "steps": [
+        {
+          "title": "add two Assertion Mugs and a Locator Lamp",
+          "durationMs": 420,
+          "passed": true,
+          "steps": []
+        },
+        {
+          "title": "QA10 takes 10% off: $60.30",
+          "durationMs": 420,
+          "passed": false,
+          "steps": [],
+          "error": "Expected: \"$60.30\"\nReceived: \"$67.00\""
+        }
+      ],
+      "errors": [
+        "Error: expect(locator).toHaveText(expected) failed\n\nExpected: \"$60.30\"\nReceived: \"$67.00\""
+      ],
+      "console": [
+        "Uncaught: synthetic error for the fixture"
+      ],
+      "video": "order-chromium/video.webm",
+      "trace": "order-chromium/trace.zip",
+      "screenshots": [
+        {
+          "name": "screenshot",
+          "path": "order-chromium/screenshot-1.png"
+        }
+      ]
+    }
+  ]
+}

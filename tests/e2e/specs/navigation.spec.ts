@@ -1,7 +1,6 @@
 import { expect, test } from "./support";
 
 const sections = [
-  "Test runs",
   "Test cases",
   "Bugs",
   "API",
