@@ -15,7 +15,9 @@ export default defineConfig({
   reporter: [["list"], ["json", { outputFile: "theater-results/results.json" }]],
   use: {
     ...base.use,
-    video: "on",
+    // Slowed down so a person can follow each click in the recording.
+    launchOptions: { slowMo: 250 },
+    video: { mode: "on", size: { width: 1280, height: 720 } },
     trace: "on",
     screenshot: "on",
   },
