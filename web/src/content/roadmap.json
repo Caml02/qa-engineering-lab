@@ -34,7 +34,7 @@
     {
       "id": 3,
       "title": "Playwright suite and Test Theater",
-      "status": "in_progress",
+      "status": "done",
       "summary": "Real end-to-end tests whose recorded runs (video, trace, steps, logs) can be replayed in the dashboard.",
       "es": {
         "title": "Suite de Playwright y Test Theater",
@@ -44,7 +44,7 @@
     {
       "id": 4,
       "title": "CI evidence and Run it yourself",
-      "status": "planned",
+      "status": "in_progress",
       "summary": "Results published to GitHub Pages; visitors can start an approved test and watch its run finish.",
       "es": {
         "title": "Evidencia del CI y Pruébalo tú",
