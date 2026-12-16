@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { CheckCircle2, Clock, PlayCircle, Radar, Shuffle, Timer } from "lucide-react";
+import { CheckCircle2, PlayCircle, Shuffle, Timer } from "lucide-react";
 import { DashboardPage } from "@/components/dashboard/dashboard-page";
 import { MetricCard } from "@/components/dashboard/metric-card";
 import { EmptyState } from "@/components/dashboard/empty-state";
 import { RoadmapCard } from "@/components/dashboard/roadmap-card";
-import { Badge } from "@/components/ui/badge";
+import { MonitorsSummary } from "@/components/monitors/monitors-summary";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
 export const metadata: Metadata = { title: "Overview" };
@@ -14,13 +14,6 @@ const metrics = [
   { label: "Tests executed", icon: PlayCircle, hint: "Tests run on the main branch, last 7 days" },
   { label: "Flaky tests", icon: Shuffle, hint: "Tests that passed only after a retry" },
   { label: "Median duration", icon: Timer, hint: "Median wall time of a full suite run" },
-];
-
-const monitors = [
-  { name: "Pokémon TCG prices", source: "TCGdex" },
-  { name: "Earthquakes", source: "USGS" },
-  { name: "Gold spot price", source: "XAUS" },
-  { name: "USD/MXN", source: "Frankfurter" },
 ];
 
 export default function OverviewPage() {
@@ -58,26 +51,10 @@ export default function OverviewPage() {
         <Card className="xl:col-span-2">
           <CardHeader>
             <CardTitle>Live Monitors</CardTitle>
-            <CardDescription>Scheduled checks against public APIs, with their history.</CardDescription>
+            <CardDescription>Scheduled checks against free public APIs, every three hours.</CardDescription>
           </CardHeader>
           <CardContent>
-            <ul className="flex flex-col divide-y">
-              {monitors.map((monitor) => (
-                <li key={monitor.name} className="flex items-center justify-between gap-3 py-3 first:pt-0 last:pb-0">
-                  <div className="flex items-center gap-3">
-                    <Radar className="size-4 text-muted-foreground" aria-hidden="true" />
-                    <div>
-                      <p className="text-sm font-medium">{monitor.name}</p>
-                      <p className="text-xs text-muted-foreground">Source: {monitor.source}</p>
-                    </div>
-                  </div>
-                  <Badge variant="outline">
-                    <Clock aria-hidden="true" />
-                    Not scheduled yet
-                  </Badge>
-                </li>
-              ))}
-            </ul>
+            <MonitorsSummary />
           </CardContent>
         </Card>
       </div>

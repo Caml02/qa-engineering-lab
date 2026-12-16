@@ -2,8 +2,8 @@
   "updated": "2026-12-16",
   "phases": [
     { "id": 0, "title": "Diagnosis and proposal", "status": "done", "summary": "Tool audit, architecture, costs and risks, approved before any code was written." },
-    { "id": 1, "title": "Foundation", "status": "in_progress", "summary": "Monorepo, Next.js app, dashboard shell with honest empty states, docs, licenses and CI." },
-    { "id": 2, "title": "Results model and Live Monitors", "status": "planned", "summary": "One schema for every result, plus monitors for Pokémon TCG prices, USGS earthquakes, gold and USD/MXN." },
+    { "id": 1, "title": "Foundation", "status": "done", "summary": "Monorepo, Next.js app, dashboard shell with honest empty states, docs, licenses and CI." },
+    { "id": 2, "title": "Results model and Live Monitors", "status": "in_progress", "summary": "One schema for every result, plus monitors for Pokémon TCG prices, USGS earthquakes, gold and USD/MXN." },
     { "id": 3, "title": "Playwright suite and Test Theater", "status": "planned", "summary": "Real end-to-end tests whose recorded runs (video, trace, steps, logs) can be replayed in the dashboard." },
     { "id": 4, "title": "CI evidence and Run it yourself", "status": "planned", "summary": "Results published to GitHub Pages; visitors can start an approved test and watch its run finish." },
     { "id": 5, "title": "API testing and Selenium side by side", "status": "planned", "summary": "Postman/Newman contract checks and the same scenarios in Selenium, compared with Playwright on real runs." },

@@ -5,6 +5,14 @@ export const site = {
     "An open-source QA Engineering lab: Playwright end-to-end tests, API checks, synthetic monitors and CI evidence, published as a public dashboard.",
   author: "Cristian Morales",
   repoUrl: "https://github.com/Caml02/qa-engineering-lab",
+  /**
+   * Latest Live Monitor results, written every three hours by the monitors workflow
+   * to the `data` branch. Override with NEXT_PUBLIC_MONITOR_DATA_URL, e.g. for a fork.
+   */
+  monitorDataUrl:
+    process.env.NEXT_PUBLIC_MONITOR_DATA_URL ??
+    "https://raw.githubusercontent.com/Caml02/qa-engineering-lab/data/monitors/latest.json",
+  monitorWorkflowUrl: "https://github.com/Caml02/qa-engineering-lab/actions/workflows/monitors.yml",
 } as const;
 
 export function repoPath(path: string) {

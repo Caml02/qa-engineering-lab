@@ -14,6 +14,8 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   images: { unoptimized: true },
   reactStrictMode: true,
+  // The results schema is shared as TypeScript source from packages/results.
+  transpilePackages: ["@qa-lab/results"],
   poweredByHeader: false,
   turbopack: {
     rules: {

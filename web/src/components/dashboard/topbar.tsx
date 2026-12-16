@@ -1,9 +1,11 @@
 import { ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
+import { loadRoadmap, roadmapProgress } from "@/lib/roadmap";
 import { MobileNav } from "./mobile-nav";
 
 export function Topbar({ title }: { title: string }) {
+  const { current } = roadmapProgress(loadRoadmap());
   return (
     <header className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b bg-background/80 px-4 backdrop-blur supports-[backdrop-filter]:bg-background/60 lg:px-8">
       <MobileNav />
@@ -22,10 +24,12 @@ export function Topbar({ title }: { title: string }) {
           </li>
         </ol>
       </nav>
-      <Badge variant="outline" className="hidden sm:inline-flex">
-        <span className="size-1.5 rounded-full bg-warning" aria-hidden="true" />
-        Phase 1 · building
-      </Badge>
+      {current ? (
+        <Badge variant="outline" className="hidden sm:inline-flex">
+          <span className="size-1.5 rounded-full bg-warning" aria-hidden="true" />
+          Phase {current.id} · building
+        </Badge>
+      ) : null}
     </header>
   );
 }
