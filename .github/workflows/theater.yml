@@ -1,0 +1,99 @@
+name: Test Theater
+
+# Records the Lab Shop suite with video, trace and screenshots for every test and
+# publishes the run to the `data` branch under theater/. The dashboard's Test runs
+# page lists the newest runs and plays them back. A failing test is a result to show,
+# not a reason to skip publishing.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "41 13 * * *"
+  push:
+    branches: [main]
+    paths:
+      - "web/src/app/demo/**"
+      - "web/src/components/demo/**"
+      - "web/src/lib/demo-shop.ts"
+      - "web/src/content/demo/**"
+      - "tests/e2e/specs/shop.spec.ts"
+      - "tests/e2e/pages/**"
+      - "tests/e2e/theater.config.ts"
+      - "packages/theater/**"
+      - ".github/workflows/theater.yml"
+
+permissions:
+  contents: read
+
+# Shared with the Live Monitors workflow: both write to the data branch.
+concurrency:
+  group: data-branch
+  cancel-in-progress: false
+
+jobs:
+  record:
+    name: Record and publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      # Needed only to push the recording to the data branch.
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - name: Build the site
+        run: pnpm --filter web build
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+
+      - name: Install Chromium
+        run: pnpm --filter e2e exec playwright install --with-deps chromium
+
+      - name: Record the Lab Shop suite
+        id: record
+        continue-on-error: true
+        run: pnpm --filter e2e exec playwright test -c theater.config.ts
+
+      - name: Open the data branch
+        run: |
+          if git ls-remote --exit-code --heads origin data > /dev/null; then
+            git fetch --depth=1 origin data
+            echo "DATA_SHA=$(git rev-parse FETCH_HEAD)" >> "$GITHUB_ENV"
+            git worktree add data-branch FETCH_HEAD
+          else
+            git worktree add --orphan -b data data-branch
+          fi
+
+      - name: Publish the run
+        run: >
+          pnpm --filter @qa-lab/theater theater
+          --report "$GITHUB_WORKSPACE/tests/e2e/theater-results/results.json"
+          --out "$GITHUB_WORKSPACE/data-branch/theater"
+          --keep 5
+
+      - name: Save to the data branch
+        working-directory: data-branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p web
+          printf '{\n  "git": { "deploymentEnabled": { "data": false } }\n}\n' > web/vercel.json
+          git add -A theater web/vercel.json
+          # Videos and traces would pile up in history, so the branch is rewritten as a
+          # single commit holding only the current files. Nothing else lives on it.
+          git commit -q -m "data: Test Theater run $GITHUB_RUN_ID" || true
+          squashed=$(git commit-tree "HEAD^{tree}" -m "data: monitors and Test Theater, $(date -u +%Y-%m-%dT%H:%MZ)")
+          if [ -n "${DATA_SHA:-}" ]; then
+            git push --force-with-lease="data:$DATA_SHA" origin "$squashed:refs/heads/data"
+          else
+            git push origin "$squashed:refs/heads/data"
+          fi
+
+      - name: Note test failures
+        if: steps.record.outcome == 'failure'
+        run: echo "::warning::Some Lab Shop tests failed in this recording. The run was published so it can be replayed."
