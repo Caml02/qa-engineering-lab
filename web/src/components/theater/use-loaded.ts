@@ -5,7 +5,10 @@ import type { Loaded } from "@/lib/theater";
 
 /** Runs `load` whenever `key` changes and returns its latest result. Null key means nothing to load. */
 export function useLoaded<T>(key: string | null, load: () => Promise<Loaded<T>>): Loaded<T> {
-  const [result, setResult] = useState<{ key: string | null; data: Loaded<T> }>({ key: null, data: { state: "loading" } });
+  const [result, setResult] = useState<{ key: string | null; data: Loaded<T> }>({
+    key: null,
+    data: { state: "loading" },
+  });
   useEffect(() => {
     if (key === null) return;
     let active = true;

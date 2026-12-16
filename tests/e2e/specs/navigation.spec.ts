@@ -1,15 +1,6 @@
 import { expect, test } from "./support";
 
-const sections = [
-  "Test cases",
-  "Bugs",
-  "API",
-  "Performance",
-  "Accessibility",
-  "Security",
-  "Reports",
-  "Activity",
-];
+const sections = ["Test cases", "Bugs", "API", "Performance", "Accessibility", "Security", "Reports", "Activity"];
 
 test.describe("landing page", () => {
   test("introduces the lab and links to the dashboard", async ({ page }) => {
@@ -45,7 +36,11 @@ test.describe("dashboard overview", () => {
 test("Live Monitors opens from the navigation", async ({ page, isMobile }) => {
   await page.goto("/dashboard/");
   if (isMobile) await page.getByRole("button", { name: "Open menu" }).click();
-  await page.getByRole("navigation", { name: "Dashboard" }).last().getByRole("link", { name: "Live Monitors", exact: true }).click();
+  await page
+    .getByRole("navigation", { name: "Dashboard" })
+    .last()
+    .getByRole("link", { name: "Live Monitors", exact: true })
+    .click();
   await expect(page.getByRole("heading", { level: 1, name: "Live Monitors" })).toBeVisible();
 });
 

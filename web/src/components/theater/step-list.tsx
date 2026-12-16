@@ -22,7 +22,9 @@ export function StepList({ steps, nested = false }: { steps: TheaterStep[]; nest
             ) : (
               <CircleX className="mt-0.5 size-4 shrink-0 text-destructive" aria-hidden="true" />
             )}
-            <span className="sr-only">{step.passed ? <L en="Passed: " es="Pasó: " /> : <L en="Failed: " es="Falló: " />}</span>
+            <span className="sr-only">
+              {step.passed ? <L en="Passed: " es="Pasó: " /> : <L en="Failed: " es="Falló: " />}
+            </span>
             <span className="min-w-0 flex-1 break-words">{step.title}</span>
             <span className="shrink-0 font-mono text-xs text-muted-foreground">{formatDuration(step.durationMs)}</span>
           </div>

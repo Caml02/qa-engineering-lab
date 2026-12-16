@@ -15,6 +15,7 @@ _Last updated: 2026-12-16_
 - Phase 3: Lab Shop (a demo store), a Playwright suite against it with page objects and steps, responsive checks of approved pages at three sizes, `@qa-lab/theater` (Playwright JSON report to Test Theater run), the Test Theater workflow, the Test runs page, and the Overview and Test cases pages built from the recorded runs. The first recorded run (2026-12-16) passed 5 of 5.
 - The repository is public, so the site reads Live Monitor results and Test Theater recordings from the `data` branch.
 - Phase 4, first part: the CI workflow publishes each run on `main` (job results, unit counts per package, end-to-end counts per browser, failed tests) to `ci/` on the `data` branch with `@qa-lab/evidence`; the Reports and Activity pages read it.
+- Phase 4, Run it yourself: the panel on the Test runs page, the `qa-lab-runner` function on Vercel (Hobby) and the Visitor run workflow. It answers "not switched on" until its keys are added ([RUN_IT_YOURSELF.md](RUN_IT_YOURSELF.md)).
 
 ## Verified
 
@@ -22,7 +23,7 @@ _Last updated: 2026-12-16_
 | --- | --- | --- |
 | Lint | Pass | local, CI |
 | Typecheck (all packages) | Pass | local, CI |
-| Unit tests | 110 passed (results 11, monitors 29, theater 10, evidence 6, studio 6, web 48) | local, CI |
+| Unit tests | 120 passed (results 11, monitors 29, theater 10, evidence 6, runner 6, studio 6, web 52) | local, CI |
 | Build (static export) | Pass, 23 pages | local, CI, Vercel |
 | Studio build | Pass | local, CI |
 | E2E and accessibility (desktop and mobile) | See the latest CI run | CI only (browsers are installed in CI) |
@@ -34,8 +35,9 @@ _Last updated: 2026-12-16_
 - shadcn/ui components were written by hand following the shadcn conventions because the registry was not reachable from the build environment.
 - Test Theater videos are served by raw.githubusercontent.com; a download link is offered next to each player.
 - Spanish covers the interface and the Lab Shop. Monitor assertions, test titles and step names are shown as recorded, in English.
+- The workflows that write to the `data` branch share one concurrency group. GitHub keeps only one waiting job per group, so if three writes queue at once the oldest waiting one is cancelled and that update is skipped until its next run.
 - Dependabot opens pull requests for GitHub Actions; its npm update job still fails and needs a look.
 
 ## Next
 
-Phase 4: the "Run it yourself" button. The maintainer approved it on 2026-12-16: a free Vercel function with a bot check and an hourly limit dispatches one test from the approved list ([ADR 0006](adr/0006-visitors-run-approved-tests.md)).
+Phase 4: switch Run it yourself on (Turnstile keys and a GitHub token in the `qa-lab-runner` project, see [RUN_IT_YOURSELF.md](RUN_IT_YOURSELF.md)) and watch the first visitor run; then pin GitHub Actions by commit SHA.

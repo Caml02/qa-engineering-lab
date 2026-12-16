@@ -14,7 +14,16 @@ function describe(v: { id: string; help: string; nodes: { target: unknown[]; any
   return `${v.id}: ${v.help}: ${nodes}`;
 }
 
-const pages = ["/", "/dashboard/", "/dashboard/runs/", "/dashboard/monitors/", "/demo/", "/demo/cart/", "/work/", "/blog/"];
+const pages = [
+  "/",
+  "/dashboard/",
+  "/dashboard/runs/",
+  "/dashboard/monitors/",
+  "/demo/",
+  "/demo/cart/",
+  "/work/",
+  "/blog/",
+];
 
 for (const path of pages) {
   for (const colorScheme of ["light", "dark"] as const) {

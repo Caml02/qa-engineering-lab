@@ -6,10 +6,13 @@ export const MONITOR_DATA = "**/monitors/latest.json";
 export const THEATER_DATA = "**/theater/**";
 /** CI evidence on the data branch: ci/index.json. */
 export const CI_DATA = "**/ci/index.json";
+/** The Run it yourself function and Cloudflare Turnstile's script. */
+export const RUNNER = "https://qa-lab-runner.vercel.app/api/run";
+export const TURNSTILE = "https://challenges.cloudflare.com/**";
 
 /**
  * Every test runs without calling outside services. By default the monitor results
- * Test Theater and CI evidence files answer 404, like before the first scheduled run; a test can
+ * Test Theater and CI evidence files answer 404 and Run it yourself is switched off, like before the first scheduled run; a test can
  * route them again to serve a fixture (later routes take precedence).
  */
 export const test = base.extend<{ isolateNetwork: void; consoleErrors: string[] }>({
@@ -18,6 +21,11 @@ export const test = base.extend<{ isolateNetwork: void; consoleErrors: string[] 
       await page.route(MONITOR_DATA, (route) => route.fulfill({ status: 404, body: "Not found" }));
       await page.route(THEATER_DATA, (route) => route.fulfill({ status: 404, body: "Not found" }));
       await page.route(CI_DATA, (route) => route.fulfill({ status: 404, body: "Not found" }));
+      // Run it yourself answers "not switched on", and Turnstile never loads from the real service.
+      await page.route(RUNNER, (route) =>
+        route.fulfill({ contentType: "application/json", body: '{"configured":false}' }),
+      );
+      await page.route(TURNSTILE, (route) => route.abort());
       await use();
     },
     { auto: true },

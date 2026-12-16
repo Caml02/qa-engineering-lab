@@ -17,3 +17,7 @@ Recruiters and learners want to see Playwright and Selenium working, ideally by 
 ## Consequences
 
 Visitors can watch real runs safely. Any hosted piece is created only with the maintainer's approval.
+
+## Implementation (2026-12-16)
+
+Approved by the maintainer on 2026-12-16. The function is `runner/api/run.ts`, deployed as its own Vercel project (`qa-lab-runner`, Hobby plan) because the site is a static export. It verifies a Cloudflare Turnstile token, allows one visitor run at a time and six per hour (counted from the workflow's own runs, so no database is needed), and dispatches `visitor-run.yml` with a test id from a fixed list. Setup steps are in [RUN_IT_YOURSELF.md](../RUN_IT_YOURSELF.md).

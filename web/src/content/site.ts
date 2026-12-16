@@ -27,6 +27,8 @@ export const site = {
    */
   ciDataUrl:
     process.env.NEXT_PUBLIC_CI_DATA_URL ?? "https://raw.githubusercontent.com/Caml02/qa-engineering-lab/data/ci",
+  /** The Run it yourself function (runner/api/run.ts), a separate Vercel project. */
+  runnerUrl: process.env.NEXT_PUBLIC_RUNNER_URL ?? "https://qa-lab-runner.vercel.app/api/run",
   ciWorkflowUrl: "https://github.com/Caml02/qa-engineering-lab/actions/workflows/ci.yml",
 } as const;
 

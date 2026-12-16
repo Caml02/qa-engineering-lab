@@ -124,10 +124,12 @@ export async function handle(
     if (!configured) return json({ configured: false }, 200, origin);
     try {
       const { remaining, activeRunUrl } = await usage(env, fetchImpl, now);
+      // Cached for a few seconds at Vercel's edge so page views do not each call GitHub.
       return json(
         { configured: true, siteKey: env.TURNSTILE_SITE_KEY, limit: MAX_RUNS_PER_HOUR, remaining, activeRunUrl },
         200,
         origin,
+        { "cache-control": "public, max-age=0, s-maxage=15" },
       );
     } catch {
       return json({ configured: true, siteKey: env.TURNSTILE_SITE_KEY, error: "github-unavailable" }, 200, origin);

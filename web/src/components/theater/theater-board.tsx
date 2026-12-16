@@ -1,13 +1,20 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Clapperboard, ExternalLink } from "lucide-react";
 import type { TheaterRunSummary } from "@qa-lab/results";
 import { EmptyState } from "@/components/dashboard/empty-state";
 import { Badge } from "@/components/ui/badge";
 import { site } from "@/content/site";
 import { formatAgo } from "@/lib/monitors";
-import { formatDuration, loadTheaterIndex, loadTheaterRun, orderTests, outcomeLabel, outcomeVariant } from "@/lib/theater";
+import {
+  formatDuration,
+  loadTheaterIndex,
+  loadTheaterRun,
+  orderTests,
+  outcomeLabel,
+  outcomeVariant,
+} from "@/lib/theater";
 import { cn } from "@/lib/utils";
 import { L } from "@/components/site/l";
 import { useLocale } from "@/components/site/use-preferences";
@@ -46,11 +53,18 @@ export function TheaterBoard() {
   const index = useLoaded("index", () => loadTheaterIndex(base));
   const runs = index.state === "ready" ? index.value.runs : [];
   const [chosenRun, setChosenRun] = useState<string | null>(null);
-  const runId = chosenRun ?? runs[0]?.id ?? null;
+  // ?run=<id> opens a given run, e.g. the one a visitor just started with Run it yourself.
+  useEffect(() => {
+    const wanted = new URLSearchParams(window.location.search).get("run");
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- read once from the address bar after hydration
+    if (wanted && /^[a-z0-9-]+$/.test(wanted)) setChosenRun(wanted);
+  }, []);
+  const runId = (chosenRun && runs.some((r) => r.id === chosenRun) ? chosenRun : null) ?? runs[0]?.id ?? null;
   const run = useLoaded(runId, () => loadTheaterRun(base, runId ?? ""));
   const [chosenTest, setChosenTest] = useState<string | null>(null);
 
-  if (index.state === "loading") return <Loading label={{ en: "Loading recorded runs", es: "Cargando corridas grabadas" }} />;
+  if (index.state === "loading")
+    return <Loading label={{ en: "Loading recorded runs", es: "Cargando corridas grabadas" }} />;
 
   if (index.state !== "ready" || runs.length === 0) {
     const invalid = index.state === "invalid";
@@ -120,6 +134,11 @@ export function TheaterBoard() {
                     </span>
                   </span>
                   <Totals run={summary} />
+                  {summary.trigger === "visitor" ? (
+                    <Badge variant="outline">
+                      <L en="Started by a visitor" es="Lanzada por un visitante" />
+                    </Badge>
+                  ) : null}
                 </button>
               </li>
             );
@@ -145,7 +164,10 @@ export function TheaterBoard() {
                 {run.value.runner.runUrl ? (
                   <>
                     {" · "}
-                    <a href={run.value.runner.runUrl} className="inline-flex items-center gap-1 text-brand underline underline-offset-4">
+                    <a
+                      href={run.value.runner.runUrl}
+                      className="inline-flex items-center gap-1 text-brand underline underline-offset-4"
+                    >
                       <L en="CI run" es="Corrida en CI" />
                       <ExternalLink className="size-3" aria-hidden="true" />
                     </a>

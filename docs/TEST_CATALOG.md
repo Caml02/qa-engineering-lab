@@ -32,6 +32,8 @@ Status values: **active** (runs in CI), **planned** (written in the roadmap, not
 | U-022 | `packages/theater/src/convert.test.ts` | A Playwright JSON report becomes a Test Theater run: final attempt, nested steps, errors without terminal colors, console errors, artifact paths | active |
 | U-023 | `packages/theater/src/publish.test.ts` | Publishing copies files, drops missing ones, keeps only the newest runs and recovers from a broken index | active |
 | U-024 | `web/src/sanity/content.test.ts` | Sanity content contract: complete documents pass, missing English text, non-https links, `javascript:` links, empty bodies and bad slugs fail with the field named | active |
+| U-030 | `web/src/lib/runner.test.ts` | Run it yourself on the page offers the same five tests as the function and the workflow, reads the function's status, explains each refusal, and finds the visitor's recording | active |
+| U-029 | `runner/test/run.test.ts` | The Run it yourself function: off until its keys exist and never shows a secret; starts the workflow only with an approved test id after a valid human check from the lab's own site; one run at a time and six per hour; same list as the workflow and the Lab Shop spec | active |
 | U-028 | `web/src/lib/ci.test.ts` | CI evidence loads only when it matches the schema; counts, short commit and the CI run link are formatted for the Reports and Activity pages | active |
 | U-027 | `packages/evidence/src/convert.test.ts` | Vitest and Playwright JSON reports become CI evidence: counts per package and per browser, failed test names, pass only when every job passed, UTC start times, newest runs kept | active |
 | U-026 | `web/src/lib/theater.test.ts` | Overview numbers come only from recorded runs: pass rate with retries, tests executed, flaky tests and median duration; nothing before the first run | active |
@@ -75,12 +77,15 @@ Each spec runs in two projects: `chromium` (desktop) and `mobile` (Pixel 7 viewp
 | T-005 | `tests/e2e/specs/theater.spec.ts` | The overview computes its metrics and latest run from the recorded runs and links to the recording | active |
 | T-006 | `tests/e2e/specs/theater.spec.ts` | Test cases lists each test of the latest run with its result | active |
 | T-007 | `tests/e2e/specs/ci.spec.ts` | Reports shows the newest run on main: commit link, job results, each suite's counts per package or browser, failed tests, the CI run link, no serious axe violations | active |
+| V-001 | `tests/e2e/specs/run-it-yourself.spec.ts` | Run it yourself stays off until the function is set up | active |
+| V-002 | `tests/e2e/specs/run-it-yourself.spec.ts` | Run it yourself sends only the chosen test id and a human-check token, then links to the recording marked as started by a visitor | active |
+| V-003 | `tests/e2e/specs/run-it-yourself.spec.ts` | A refusal is explained and links to the run already going | active |
 | T-008 | `tests/e2e/specs/ci.spec.ts` | Activity lists each run on main, newest first, with its status and commit | active |
 | C-001 | `tests/e2e/specs/content.spec.ts` | Case studies and blog say nothing is published yet, in English and Spanish, with no console errors | active |
 | C-002 | `tests/e2e/specs/content.spec.ts` | An unknown article shows the not-found page, marked noindex | active |
 | C-003 | `tests/e2e/specs/content.spec.ts` | The top bar, or the menu on phones, reaches case studies and the blog | active |
 
-E2E tests never call outside services: `tests/e2e/specs/support.ts` answers the monitor results, Test Theater files and CI evidence with 404 unless a test serves a synthetic fixture from `tests/e2e/fixtures/`. It also attaches the page's console errors to every test's report.
+E2E tests never call outside services: `tests/e2e/specs/support.ts` answers the monitor results, Test Theater files and CI evidence with 404, answers Run it yourself as switched off and never loads Turnstile unless a test serves a synthetic fixture from `tests/e2e/fixtures/`. It also attaches the page's console errors to every test's report.
 
 The Lab Shop specs use page objects in `tests/e2e/pages/shop.ts`. The responsive check only opens pages listed in `tests/e2e/approved-pages.json`, and `BASE_URL` is refused unless it is localhost or `qa-engineering-lab.vercel.app`.
 

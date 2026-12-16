@@ -6,6 +6,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
+- Run it yourself: visitors pick one of five Lab Shop tests on the Test runs page and watch GitHub Actions record it. A Vercel Function (`runner/`) checks a Turnstile token and an hourly limit and starts the Visitor run workflow; it stays off until the maintainer adds its keys.
 - CI evidence: after every push to `main`, the CI workflow publishes its unit and end-to-end results to the `data` branch (`@qa-lab/evidence`), and the Reports and Activity pages show them, failures included.
 - Overview metrics (pass rate, tests executed, flaky tests, median duration) and its Test Theater card now come from the recorded runs; Test cases lists each test with its latest result.
 - Test Theater recordings are slowed down (250 ms per action, 1280×720) so each click can be followed.

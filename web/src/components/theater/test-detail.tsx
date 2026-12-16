@@ -13,7 +13,11 @@ export function TestDetail({ base, runId, test }: { base: string; runId: string;
   const { locale } = useLocale();
   const file = (path: string) => runFileUrl(base, runId, path);
   return (
-    <section aria-labelledby="test-detail-title" data-testid="test-detail" className="flex min-w-0 flex-col gap-5 rounded-xl border bg-card p-4">
+    <section
+      aria-labelledby="test-detail-title"
+      data-testid="test-detail"
+      className="flex min-w-0 flex-col gap-5 rounded-xl border bg-card p-4"
+    >
       <header className="flex flex-col gap-2">
         <div className="flex flex-wrap items-center gap-2">
           <Badge variant={outcomeVariant[test.outcome]}>
@@ -48,7 +52,11 @@ export function TestDetail({ base, runId, test }: { base: string; runId: string;
             className="aspect-video w-full rounded-lg border bg-black"
             aria-label={locale === "es" ? `Video de la prueba: ${test.title}` : `Video of the test: ${test.title}`}
           />
-          <a href={file(test.video)} download className="inline-flex items-center gap-1.5 self-start text-sm text-brand underline underline-offset-4">
+          <a
+            href={file(test.video)}
+            download
+            className="inline-flex items-center gap-1.5 self-start text-sm text-brand underline underline-offset-4"
+          >
             <Download className="size-3.5" aria-hidden="true" />
             <L en="Download the video" es="Descargar el video" />
           </a>
@@ -96,7 +104,10 @@ export function TestDetail({ base, runId, test }: { base: string; runId: string;
           <L en="Console errors" es="Errores de consola" />
         </h3>
         {test.console.length > 0 ? (
-          <pre data-testid="console-log" className="overflow-x-auto rounded-md bg-muted p-3 text-xs whitespace-pre-wrap">
+          <pre
+            data-testid="console-log"
+            className="overflow-x-auto rounded-md bg-muted p-3 text-xs whitespace-pre-wrap"
+          >
             {test.console.join("\n")}
           </pre>
         ) : (
@@ -118,7 +129,9 @@ export function TestDetail({ base, runId, test }: { base: string; runId: string;
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={file(shot.path)}
-                  alt={locale === "es" ? `Captura al final de: ${test.title}` : `Screenshot at the end of: ${test.title}`}
+                  alt={
+                    locale === "es" ? `Captura al final de: ${test.title}` : `Screenshot at the end of: ${test.title}`
+                  }
                   loading="lazy"
                   className="w-full rounded-lg border"
                 />
