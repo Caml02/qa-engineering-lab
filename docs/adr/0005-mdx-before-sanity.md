@@ -1,0 +1,16 @@
+# 0005. MDX first, Sanity later and only for editorial content
+
+- Status: Accepted
+- Date: 2026-12-16
+
+## Context
+
+The project needs guides and case studies. A CMS adds accounts, tokens and limits before there is much content.
+
+## Decision
+
+Write content in MDX inside the repository first. Add Sanity in phase 10 for editorial content only. Test results never live in a CMS. Sanity tokens stay in environment variables and are never exposed to the browser.
+
+## Consequences
+
+Content changes go through pull requests until phase 10, which keeps review and history in one place.
