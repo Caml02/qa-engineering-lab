@@ -33,7 +33,19 @@ jobs:
       - name: Typecheck
         run: pnpm typecheck
       - name: Unit tests
-        run: pnpm test
+        # Same tests as `pnpm test`, plus a JSON report per package for the dashboard's
+        # Reports page. --no-bail runs every package even after one fails.
+        run: pnpm -r --no-bail --filter "!e2e" test --reporter=default --reporter=json --outputFile=vitest-report.json
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: unit-report
+          path: |
+            web/vitest-report.json
+            packages/*/vitest-report.json
+            studio/vitest-report.json
+          retention-days: 14
+          if-no-files-found: ignore
       - name: Build static site
         run: pnpm build
       - name: Build Sanity Studio
@@ -85,3 +97,88 @@ jobs:
             tests/e2e/playwright-report
             tests/e2e/test-results
           retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: e2e-report
+          path: tests/e2e/test-results/results.json
+          retention-days: 14
+          if-no-files-found: ignore
+
+  evidence:
+    name: Publish CI evidence
+    # Runs after every push to main, pass or fail, so the dashboard shows red runs too.
+    needs: [quality, e2e]
+    if: ${{ always() && github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      # Needed only to push the evidence to the data branch.
+      contents: write
+    # Shared with the Live Monitors and Test Theater workflows: all three write to the data branch.
+    concurrency:
+      group: data-branch
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: unit-report
+          path: reports/unit
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: e2e-report
+          path: reports/e2e
+
+      - name: Open the data branch
+        run: |
+          if git ls-remote --exit-code --heads origin data > /dev/null; then
+            git fetch --depth=1 origin data
+            echo "DATA_SHA=$(git rev-parse FETCH_HEAD)" >> "$GITHUB_ENV"
+            git worktree add data-branch FETCH_HEAD
+          else
+            git worktree add --orphan -b data data-branch
+          fi
+
+      - name: Publish the run
+        env:
+          # Passed through the environment, never pasted into the script.
+          COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
+          RUN_STARTED_AT: ${{ github.event.head_commit.timestamp }}
+          QUALITY: ${{ needs.quality.result }}
+          E2E: ${{ needs.e2e.result }}
+        run: |
+          unit=()
+          for pkg in web packages/results packages/monitors packages/theater packages/evidence studio; do
+            unit+=(--unit "$(basename "$pkg")=$GITHUB_WORKSPACE/reports/unit/$pkg/vitest-report.json")
+          done
+          pnpm --filter @qa-lab/evidence evidence \
+            --out "$GITHUB_WORKSPACE/data-branch/ci" \
+            --jobs "quality=$QUALITY,e2e=$E2E" \
+            "${unit[@]}" \
+            --e2e "$GITHUB_WORKSPACE/reports/e2e/results.json" \
+            --keep 30
+
+      - name: Save to the data branch
+        working-directory: data-branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p web
+          printf '{\n  "git": { "deploymentEnabled": { "data": false } }\n}\n' > web/vercel.json
+          git add -A ci web/vercel.json
+          git commit -q -m "data: CI evidence $GITHUB_RUN_ID" || true
+          squashed=$(git commit-tree "HEAD^{tree}" -m "data: monitors, Test Theater and CI evidence, $(date -u +%Y-%m-%dT%H:%MZ)")
+          if [ -n "${DATA_SHA:-}" ]; then
+            git push --force-with-lease="data:$DATA_SHA" origin "$squashed:refs/heads/data"
+          else
+            git push origin "$squashed:refs/heads/data"
+          fi

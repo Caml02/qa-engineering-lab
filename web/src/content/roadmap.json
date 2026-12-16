@@ -45,7 +45,7 @@
       "id": 4,
       "title": "CI evidence and Run it yourself",
       "status": "in_progress",
-      "summary": "Results published to GitHub Pages; visitors can start an approved test and watch its run finish.",
+      "summary": "Results published by CI; visitors can start an approved test and watch its run finish.",
       "es": {
         "title": "Evidencia del CI y Pruébalo tú",
         "summary": "Resultados publicados por el CI; los visitantes pueden lanzar una prueba aprobada y ver cómo termina."

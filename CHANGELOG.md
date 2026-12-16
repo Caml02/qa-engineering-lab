@@ -6,6 +6,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
+- CI evidence: after every push to `main`, the CI workflow publishes its unit and end-to-end results to the `data` branch (`@qa-lab/evidence`), and the Reports and Activity pages show them, failures included.
 - Overview metrics (pass rate, tests executed, flaky tests, median duration) and its Test Theater card now come from the recorded runs; Test cases lists each test with its latest result.
 - Test Theater recordings are slowed down (250 ms per action, 1280×720) so each click can be followed.
 - Lab Shop, a demo store under `/demo` (search, categories, cart, QA10 coupon, free shipping from $50, checkout validation) for the end-to-end suite.

@@ -50,8 +50,8 @@ export const navigation: NavGroup[] = [
     label: { en: "Resources", es: "Recursos" },
     items: [
       { slug: "monitors", title: { en: "Live Monitors", es: "Monitores en vivo" }, icon: Radar, phase: 2, description: { en: "Scheduled checks against public APIs: Pokémon TCG prices, earthquakes, gold and USD/MXN.", es: "Revisiones programadas contra APIs públicas: precios de cartas Pokémon, sismos, oro y USD/MXN." } },
-      { slug: "reports", title: { en: "Reports", es: "Reportes" }, icon: FileText, phase: 4, description: { en: "HTML reports and artifacts published by CI for each commit.", es: "Reportes HTML y artefactos que publica el CI por cada commit." } },
-      { slug: "activity", title: { en: "Activity", es: "Actividad" }, icon: Activity, phase: 4, description: { en: "What changed and what ran, commit by commit.", es: "Qué cambió y qué corrió, commit por commit." } },
+      { slug: "reports", title: { en: "Reports", es: "Reportes" }, icon: FileText, phase: 4, description: { en: "Unit and end-to-end results that CI publishes for each commit to main, with links to its artifacts.", es: "Resultados unitarios y end-to-end que publica el CI por cada commit a main, con enlaces a sus artefactos." } },
+      { slug: "activity", title: { en: "Activity", es: "Actividad" }, icon: Activity, phase: 4, description: { en: "Each commit to main, what ran on it and how it ended.", es: "Cada commit a main, qué corrió y cómo terminó." } },
     ],
   },
 ];
@@ -59,7 +59,7 @@ export const navigation: NavGroup[] = [
 export const sections: Section[] = navigation.flatMap((group) => group.items);
 
 /** Sections with a page of their own instead of the generic empty state. */
-export const builtSections = new Set(["monitors", "runs", "test-cases"]);
+export const builtSections = new Set(["monitors", "runs", "test-cases", "reports", "activity"]);
 
 export function findSection(slug: string): Section | undefined {
   return sections.find((section) => section.slug === slug);

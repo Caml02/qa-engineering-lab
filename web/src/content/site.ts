@@ -21,6 +21,13 @@ export const site = {
     process.env.NEXT_PUBLIC_THEATER_DATA_URL ??
     "https://raw.githubusercontent.com/Caml02/qa-engineering-lab/data/theater",
   theaterWorkflowUrl: "https://github.com/Caml02/qa-engineering-lab/actions/workflows/theater.yml",
+  /**
+   * CI evidence on the `data` branch: ci/index.json, written by the CI workflow after every
+   * push to main. Override with NEXT_PUBLIC_CI_DATA_URL, e.g. for a fork.
+   */
+  ciDataUrl:
+    process.env.NEXT_PUBLIC_CI_DATA_URL ?? "https://raw.githubusercontent.com/Caml02/qa-engineering-lab/data/ci",
+  ciWorkflowUrl: "https://github.com/Caml02/qa-engineering-lab/actions/workflows/ci.yml",
 } as const;
 
 export function repoPath(path: string) {

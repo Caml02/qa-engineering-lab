@@ -14,14 +14,15 @@ _Last updated: 2026-12-16_
 - Editable content: Sanity Studio in `studio/` and the Case studies and Blog pages. They show empty states until something is published in Sanity (see [SANITY.md](SANITY.md)).
 - Phase 3: Lab Shop (a demo store), a Playwright suite against it with page objects and steps, responsive checks of approved pages at three sizes, `@qa-lab/theater` (Playwright JSON report to Test Theater run), the Test Theater workflow, the Test runs page, and the Overview and Test cases pages built from the recorded runs. The first recorded run (2026-12-16) passed 5 of 5.
 - The repository is public, so the site reads Live Monitor results and Test Theater recordings from the `data` branch.
+- Phase 4, first part: the CI workflow publishes each run on `main` (job results, unit counts per package, end-to-end counts per browser, failed tests) to `ci/` on the `data` branch with `@qa-lab/evidence`; the Reports and Activity pages read it.
 
 ## Verified
 
 | Check | Result | Where |
 | --- | --- | --- |
 | Lint | Pass | local, CI |
-| Typecheck (4 packages) | Pass | local, CI |
-| Unit tests | 102 passed (results 11, monitors 29, theater 10, studio 6, web 46) | local, CI |
+| Typecheck (all packages) | Pass | local, CI |
+| Unit tests | 110 passed (results 11, monitors 29, theater 10, evidence 6, studio 6, web 48) | local, CI |
 | Build (static export) | Pass, 23 pages | local, CI, Vercel |
 | Studio build | Pass | local, CI |
 | E2E and accessibility (desktop and mobile) | See the latest CI run | CI only (browsers are installed in CI) |
@@ -37,4 +38,4 @@ _Last updated: 2026-12-16_
 
 ## Next
 
-Phase 4: publish CI evidence (unit, end-to-end and accessibility results for each commit on `main`) to the Reports and Activity pages. The "Run it yourself" button needs a small hosted function and is built only after the maintainer approves it ([ADR 0006](adr/0006-visitors-run-approved-tests.md)).
+Phase 4: the "Run it yourself" button. The maintainer approved it on 2026-12-16: a free Vercel function with a bot check and an hourly limit dispatches one test from the approved list ([ADR 0006](adr/0006-visitors-run-approved-tests.md)).

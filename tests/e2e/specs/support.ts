@@ -4,10 +4,12 @@ import { test as base, type Page } from "@playwright/test";
 export const MONITOR_DATA = "**/monitors/latest.json";
 /** Test Theater files on the data branch: index.json and runs/<id>/... */
 export const THEATER_DATA = "**/theater/**";
+/** CI evidence on the data branch: ci/index.json. */
+export const CI_DATA = "**/ci/index.json";
 
 /**
  * Every test runs without calling outside services. By default the monitor results
- * and Test Theater files answer 404, like before the first scheduled run; a test can
+ * Test Theater and CI evidence files answer 404, like before the first scheduled run; a test can
  * route them again to serve a fixture (later routes take precedence).
  */
 export const test = base.extend<{ isolateNetwork: void; consoleErrors: string[] }>({
@@ -15,6 +17,7 @@ export const test = base.extend<{ isolateNetwork: void; consoleErrors: string[] 
     async ({ page }, use) => {
       await page.route(MONITOR_DATA, (route) => route.fulfill({ status: 404, body: "Not found" }));
       await page.route(THEATER_DATA, (route) => route.fulfill({ status: 404, body: "Not found" }));
+      await page.route(CI_DATA, (route) => route.fulfill({ status: 404, body: "Not found" }));
       await use();
     },
     { auto: true },

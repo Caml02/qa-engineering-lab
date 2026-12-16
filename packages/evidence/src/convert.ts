@@ -46,7 +46,7 @@ export function unitSuite(reports: { name: string; report: VitestReport }[]): Ci
     add(totals, counts);
     return { name, ...counts };
   });
-  return { id: "unit", durationMs, totals, groups, failures: failures.slice(0, MAX_FAILURES) };
+  return { id: "unit", durationMs: Math.round(durationMs), totals, groups, failures: failures.slice(0, MAX_FAILURES) };
 }
 
 /** The Playwright report as the e2e suite, with a group per browser project. */
@@ -76,7 +76,13 @@ export function e2eSuite(report: PlaywrightReport): CiSuite {
     add(totals, counts);
     return { name, ...counts };
   });
-  return { id: "e2e", durationMs: report.stats.duration, totals, groups, failures: failures.slice(0, MAX_FAILURES) };
+  return {
+    id: "e2e",
+    durationMs: Math.round(report.stats.duration),
+    totals,
+    groups,
+    failures: failures.slice(0, MAX_FAILURES),
+  };
 }
 
 export function buildRun(options: {

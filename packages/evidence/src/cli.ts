@@ -34,6 +34,12 @@ function runnerFromEnv(env: NodeJS.ProcessEnv): Runner {
   };
 }
 
+/** GitHub gives the commit time with the author's offset; the index sorts on UTC text. */
+export function toUtc(text: string | undefined, now = new Date()): string {
+  const time = text ? new Date(text) : now;
+  return Number.isNaN(time.getTime()) ? now.toISOString() : time.toISOString();
+}
+
 export function parseJobs(text: string) {
   return text
     .split(",")
@@ -76,7 +82,7 @@ async function main() {
   const sha = env.GITHUB_SHA ?? "0000000";
   const run = buildRun({
     id: env.GITHUB_RUN_ID ? `gh-${env.GITHUB_RUN_ID}-${env.GITHUB_RUN_ATTEMPT ?? "1"}` : `local-${Date.now()}`,
-    startedAt: env.RUN_STARTED_AT ?? new Date().toISOString(),
+    startedAt: toUtc(env.RUN_STARTED_AT),
     commit: {
       sha,
       message: env.COMMIT_MESSAGE ?? "",

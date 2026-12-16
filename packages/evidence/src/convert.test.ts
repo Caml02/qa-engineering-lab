@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { buildRun, cleanLine, e2eSuite, unitSuite } from "./convert.ts";
-import { parseJobs } from "./cli.ts";
+import { parseJobs, toUtc } from "./cli.ts";
 import { publishCiRun } from "./publish.ts";
 import { PlaywrightReportSchema, VitestReportSchema } from "./reports.ts";
 
@@ -100,6 +100,13 @@ describe("CI evidence", () => {
     });
     expect(skipped.status).toBe("fail");
     expect(() => parseJobs("quality=maybe")).toThrow();
+  });
+
+  it("stores start times in UTC so runs sort correctly", () => {
+    expect(toUtc("2026-12-16T01:40:00-07:00")).toBe("2026-12-16T08:40:00.000Z");
+    const now = new Date("2026-12-16T09:00:00Z");
+    expect(toUtc(undefined, now)).toBe(now.toISOString());
+    expect(toUtc("not a date", now)).toBe(now.toISOString());
   });
 
   it("cleans text to one bounded line", () => {
