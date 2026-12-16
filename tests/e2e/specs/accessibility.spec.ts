@@ -5,18 +5,30 @@ import { MONITOR_DATA, expect, test } from "./support";
 // Synthetic results, see fixtures/README.md, so the monitor cards are checked too.
 const fixture = readFileSync(new URL("../fixtures/monitors-snapshot.json", import.meta.url), "utf8");
 
-const pages = ["/", "/dashboard/", "/dashboard/runs/", "/dashboard/monitors/"];
+const pages = ["/", "/dashboard/", "/dashboard/runs/", "/dashboard/monitors/", "/demo/", "/demo/cart/"];
 
 for (const path of pages) {
-  test(`${path} has no serious or critical axe violations`, async ({ page }) => {
-    await page.route(MONITOR_DATA, (route) => route.fulfill({ contentType: "application/json", body: fixture }));
-    await page.goto(path);
-    if (path === "/dashboard/monitors/") await expect(page.getByRole("article")).toHaveCount(4);
-    const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
-    const blocking = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
-    expect(blocking.map((v) => `${v.id}: ${v.help} (${v.nodes.length})`)).toEqual([]);
-  });
+  for (const colorScheme of ["light", "dark"] as const) {
+    test(`${path} has no serious or critical axe violations (${colorScheme} theme)`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme });
+      await page.route(MONITOR_DATA, (route) => route.fulfill({ contentType: "application/json", body: fixture }));
+      await page.goto(path);
+      if (path === "/dashboard/monitors/") await expect(page.getByRole("article")).toHaveCount(4);
+      const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
+      const blocking = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+      expect(blocking.map((v) => `${v.id}: ${v.help} (${v.nodes.length})`)).toEqual([]);
+    });
+  }
 }
+
+test("the Spanish version has no serious or critical axe violations", async ({ page }) => {
+  await page.addInitScript(() => window.localStorage.setItem("lab:locale", "es"));
+  await page.goto("/dashboard/");
+  await expect(page.locator("html")).toHaveAttribute("lang", "es");
+  const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
+  const blocking = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+  expect(blocking.map((v) => `${v.id}: ${v.help} (${v.nodes.length})`)).toEqual([]);
+});
 
 test("keyboard users can skip straight to the content", async ({ page, isMobile }) => {
   test.skip(isMobile, "Keyboard navigation is checked on desktop only");

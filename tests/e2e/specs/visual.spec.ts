@@ -11,6 +11,7 @@ const pages = [
   { name: "overview", path: "/dashboard/" },
   { name: "section-runs", path: "/dashboard/runs/" },
   { name: "monitors-fixture", path: "/dashboard/monitors/" },
+  { name: "lab-shop", path: "/demo/" },
 ];
 
 for (const { name, path } of pages) {
