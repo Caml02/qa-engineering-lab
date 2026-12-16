@@ -20,7 +20,7 @@ _Last updated: 2026-12-16_
 | Unit tests | 59 passed (results 11, monitors 29, web 19) | local, CI |
 | Build (static export) | Pass, 15 pages | local, CI, Vercel |
 | E2E and accessibility (desktop and mobile) | See the latest CI run | CI only (browsers are installed in CI) |
-| Monitors against the real APIs | Not yet: the build environment cannot reach the providers | GitHub Actions |
+| Monitors against the real APIs | Yes: first runs on 2026-12-16, all four monitors passed | GitHub Actions (Live Monitors workflow) |
 
 ## Known gaps
 
