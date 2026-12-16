@@ -1,4 +1,11 @@
-import { TheaterIndexSchema, TheaterRunSchema, type TheaterIndex, type TheaterOutcome, type TheaterRun } from "@qa-lab/results";
+import {
+  TheaterIndexSchema,
+  TheaterRunSchema,
+  type TheaterIndex,
+  type TheaterOutcome,
+  type TheaterRun,
+  type TheaterRunSummary,
+} from "@qa-lab/results";
 import type { z } from "zod";
 import type { Text } from "./i18n";
 
@@ -11,7 +18,11 @@ export type Loaded<T> =
   | { state: "invalid"; reason: string };
 
 /** Downloads a JSON file and validates it. Never throws. */
-export async function loadJson<T>(url: string, schema: z.ZodType<T>, fetchImpl: typeof fetch = fetch): Promise<Loaded<T>> {
+export async function loadJson<T>(
+  url: string,
+  schema: z.ZodType<T>,
+  fetchImpl: typeof fetch = fetch,
+): Promise<Loaded<T>> {
   let response: Response;
   try {
     response = await fetchImpl(url, { cache: "no-store" });
@@ -74,4 +85,40 @@ export function orderTests<T extends { outcome: TheaterOutcome }>(tests: readonl
     .map((test, i) => ({ test, i }))
     .sort((a, b) => rank[a.test.outcome] - rank[b.test.outcome] || a.i - b.i)
     .map(({ test }) => test);
+}
+
+export type TheaterStats = {
+  latest: TheaterRunSummary;
+  /** Share of the latest run's tests that passed, retries included, 0 to 1. Null if every test was skipped. */
+  passRate: number | null;
+  /** Tests that ran (skipped ones excluded) across every recorded run. */
+  executed: number;
+  /** Tests in the latest run that passed only after a retry. */
+  flaky: number;
+  /** Median wall time of a recorded run. */
+  medianMs: number;
+  runs: number;
+};
+
+/** Overview numbers from the recorded runs, newest first. Null before the first run, so nothing is ever made up. */
+export function theaterStats(runs: readonly TheaterRunSummary[]): TheaterStats | null {
+  const latest = runs[0];
+  if (!latest) return null;
+  const ran = (run: TheaterRunSummary) => run.totals.passed + run.totals.failed + run.totals.flaky;
+  const latestRan = ran(latest);
+  const durations = runs.map((run) => run.durationMs).sort((a, b) => a - b);
+  const mid = Math.floor(durations.length / 2);
+  const medianMs = durations.length % 2 ? durations[mid] : (durations[mid - 1] + durations[mid]) / 2;
+  return {
+    latest,
+    passRate: latestRan === 0 ? null : (latest.totals.passed + latest.totals.flaky) / latestRan,
+    executed: runs.reduce((sum, run) => sum + ran(run), 0),
+    flaky: latest.totals.flaky,
+    medianMs,
+    runs: runs.length,
+  };
+}
+
+export function formatPercent(share: number): string {
+  return `${Math.round(share * 1000) / 10}%`;
 }

@@ -57,6 +57,29 @@ test.describe("Test Theater", () => {
     expect(blocking.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
   });
 
+  test("the overview computes its numbers from the recorded runs", async ({ page }) => {
+    await page.goto("/dashboard/");
+    const metrics = page.getByRole("region", { name: "Key metrics" });
+    // fixture-run-2 is newest: 4 passed and 1 failed; both runs ran 5 tests in 21.4 s.
+    await expect(metrics).toContainText("80%");
+    await expect(metrics).toContainText("10");
+    await expect(metrics).toContainText("21.4 s");
+    await expect(metrics.getByText("No data yet")).toHaveCount(0);
+    const latest = page.getByTestId("latest-run");
+    await expect(latest).toContainText("4 passed · 1 failed · 0 flaky");
+    await latest.getByRole("link", { name: "Watch the recording" }).click();
+    await expect(page.getByRole("heading", { level: 1, name: "Test runs" })).toBeVisible();
+  });
+
+  test("the test catalog lists each test with its latest result", async ({ page }) => {
+    await page.goto("/dashboard/test-cases/");
+    await expect(page.getByRole("heading", { level: 1, name: "Test cases" })).toBeVisible();
+    const items = page.getByTestId("test-catalog").getByRole("listitem");
+    await expect(items).toHaveCount(2);
+    await expect(items.filter({ hasText: "a full order" })).toContainText("Failed");
+    await expect(items.filter({ hasText: "a shopper finds products" })).toContainText("Passed");
+  });
+
   test("says so when nothing has been recorded yet", async ({ page }) => {
     await page.route(THEATER_DATA, (route) => route.fulfill({ status: 404, body: "Not found" }));
     await page.goto("/dashboard/runs/");

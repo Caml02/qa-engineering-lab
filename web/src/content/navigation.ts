@@ -33,7 +33,7 @@ export const navigation: NavGroup[] = [
     items: [
       { slug: "", title: { en: "Overview", es: "Resumen" }, icon: LayoutDashboard, phase: 3, description: { en: "Pass rate, flaky tests and run duration across every suite.", es: "Tasa de aprobación, pruebas inestables y duración de las corridas de cada suite." } },
       { slug: "runs", title: { en: "Test runs", es: "Corridas" }, icon: PlayCircle, phase: 3, description: { en: "Every recorded run with its video, trace, steps and logs, ready to replay.", es: "Cada corrida grabada con su video, trace, pasos y logs, lista para repetirse." } },
-      { slug: "test-cases", title: { en: "Test cases", es: "Casos de prueba" }, icon: ListChecks, phase: 3, description: { en: "The catalog of approved tests, what each one covers and its latest result.", es: "El catálogo de pruebas aprobadas, qué cubre cada una y su último resultado." } },
+      { slug: "test-cases", title: { en: "Test cases", es: "Casos de prueba" }, icon: ListChecks, phase: 3, description: { en: "Every test in the recorded suite and the latest result of each.", es: "Cada prueba de la suite grabada y el último resultado de cada una." } },
       { slug: "bugs", title: { en: "Bugs", es: "Bugs" }, icon: Bug, phase: 7, description: { en: "Bug reports linked to the failing test, the requirement and the fix.", es: "Reportes de bugs ligados a la prueba que falla, el requisito y la corrección." } },
     ],
   },
@@ -59,7 +59,7 @@ export const navigation: NavGroup[] = [
 export const sections: Section[] = navigation.flatMap((group) => group.items);
 
 /** Sections with a page of their own instead of the generic empty state. */
-export const builtSections = new Set(["monitors", "runs"]);
+export const builtSections = new Set(["monitors", "runs", "test-cases"]);
 
 export function findSection(slug: string): Section | undefined {
   return sections.find((section) => section.slug === slug);
