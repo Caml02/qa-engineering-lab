@@ -61,10 +61,14 @@ export function SiteSearch() {
       }}
     >
       <Dialog.Trigger asChild>
-        <Button variant="outline" size="sm" className="gap-2 text-muted-foreground" aria-label={t("label")} data-testid="search-open">
+        <Button variant="outline" size="sm" className="gap-2 text-muted-foreground" data-testid="search-open">
           <Search aria-hidden="true" />
+          {/* The visible word is the button's name; phones show only the icon, so they get the longer label. */}
           <span className="hidden md:inline">{t("open")}</span>
-          <kbd className="hidden rounded border px-1 font-mono text-[10px] md:inline">Ctrl K</kbd>
+          <span className="sr-only md:hidden">{t("label")}</span>
+          <kbd aria-hidden="true" className="hidden rounded border px-1 font-mono text-[10px] md:inline">
+            Ctrl K
+          </kbd>
         </Button>
       </Dialog.Trigger>
       <Dialog.Portal>
