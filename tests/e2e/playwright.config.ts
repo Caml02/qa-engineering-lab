@@ -1,0 +1,35 @@
+import { defineConfig, devices } from "@playwright/test";
+
+const port = Number(process.env.PORT ?? 4173);
+const isCI = !!process.env.CI;
+
+/**
+ * E2E tests run against the static export in web/out, exactly what GitHub Pages serves.
+ * Build first with `pnpm build` from the repository root.
+ */
+export default defineConfig({
+  testDir: "./specs",
+  fullyParallel: true,
+  forbidOnly: isCI,
+  retries: isCI ? 1 : 0,
+  workers: isCI ? 2 : undefined,
+  reporter: isCI
+    ? [["list"], ["html", { open: "never" }], ["json", { outputFile: "test-results/results.json" }]]
+    : [["list"], ["html", { open: "never" }]],
+  use: {
+    baseURL: `http://localhost:${port}`,
+    trace: "on-first-retry",
+    screenshot: "only-on-failure",
+    video: "retain-on-failure",
+  },
+  projects: [
+    { name: "chromium", use: { ...devices["Desktop Chrome"] } },
+    { name: "mobile", use: { ...devices["Pixel 7"] } },
+  ],
+  webServer: {
+    command: `node serve.mjs ../../web/out`,
+    url: `http://localhost:${port}`,
+    reuseExistingServer: !isCI,
+    timeout: 30_000,
+  },
+});
