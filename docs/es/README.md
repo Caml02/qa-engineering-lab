@@ -5,7 +5,7 @@
 Un laboratorio de QA Engineering de código abierto: pruebas end-to-end con Playwright, pruebas de API, monitores sintéticos y evidencia de CI, publicados como un dashboard público. Se construye en abierto como portafolio y como recurso para la comunidad QA.
 
 > [!NOTE]
-> El proyecto va en la **fase 1 (Fundamentos)**. El marco del dashboard ya existe, pero muestra estados vacíos hasta que haya resultados de pruebas reales. Consulta el [estado del proyecto](../PROJECT_STATUS.md) (en inglés).
+> El proyecto va en la **fase 2 (Modelo de resultados y Live Monitors)**. El sitio está en línea en https://qa-engineering-lab.vercel.app y muestra estados vacíos hasta que haya resultados reales. Consulta el [estado del proyecto](../PROJECT_STATUS.md) (en inglés).
 
 ## Qué vas a poder hacer
 
@@ -20,7 +20,7 @@ Un laboratorio de QA Engineering de código abierto: pruebas end-to-end con Play
 ## Principios
 
 - **Nada de datos falsos.** Cada número sale de un resultado guardado. Mientras no exista, la página lo dice y menciona la fase que lo trae.
-- **Primero estático, hosting de $0.** El dashboard es un export estático servido por GitHub Pages. Los resultados los produce GitHub Actions.
+- **Primero estático, hosting de $0.** El dashboard es un export estático servido por el plan gratis (Hobby) de Vercel; puede moverse a GitHub Pages sin cambiar código.
 - **Seguro por diseño.** Los visitantes solo pueden lanzar pruebas de un catálogo fijo y aprobado. No hay ejecución arbitraria ni terminal real.
 - **Dos capas de pruebas.** Las pruebas deterministas usan mocks y nunca dependen de terceros. Los monitores sintéticos llaman a las APIs reales con horario y marcan "degradado" en vez de romper CI.
 

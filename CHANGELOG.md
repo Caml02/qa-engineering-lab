@@ -6,6 +6,12 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
+- `@qa-lab/results`: one Zod schema for monitor checks and, from phase 3, test case results.
+- `@qa-lab/monitors`: Live Monitors for TCGdex card prices, USGS earthquakes, XAUS gold and Frankfurter USD/MXN, each with contract, freshness and latency assertions.
+- Scheduled `Live Monitors` workflow that stores results on the `data` branch.
+- Live Monitors page and overview card that read the published results and refuse files that break the schema.
+- Site deployed to Vercel (Hobby plan).
+
 - Next.js 16 app in a pnpm workspace, exported as a static site.
 - Dashboard shell with QA navigation, mobile menu, metric cards, roadmap card and honest empty states.
 - Landing page with reduced-motion support.

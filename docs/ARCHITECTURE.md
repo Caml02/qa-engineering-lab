@@ -18,18 +18,32 @@ A live runner on a small VPS (phase 9) adds streaming of in-progress runs. Until
 
 | Part | Path | Purpose | Status |
 | --- | --- | --- | --- |
-| Web app | `web/` | Landing page and dashboard (Next.js App Router, static export) | Phase 1 |
+| Web app | `web/` | Landing page and dashboard (Next.js App Router, static export) | Phase 1, live on Vercel |
 | E2E suite | `tests/e2e/` | Playwright specs against the exported site, desktop and mobile | Phase 1 (smoke), phase 3 (full) |
-| Results package | `packages/qa-results/` | One Zod schema for every result (Playwright, Newman, monitors) | Phase 2 |
-| Monitors | `monitors/` | One config file per public data source, run on a schedule | Phase 2 |
+| Results package | `packages/results/` (`@qa-lab/results`) | One Zod schema for every result: monitor checks now, test cases from phase 3 | Phase 2 |
+| Monitors | `packages/monitors/` (`@qa-lab/monitors`) | One file per public data source with its contract assertions, run every 3 hours | Phase 2 |
 | Selenium examples | `examples/selenium/` | The same scenarios as Playwright, for comparison | Phase 5 |
 | Runner | `runner/` | Containerized live runner with a closed test catalog | Phase 9 |
+
+## Live Monitors data flow
+
+```
+GitHub Actions (every 3 h)          data branch                         Browser
+monitors.yml ──► @qa-lab/monitors ──► monitors/<id>.json (history) ──► /dashboard/monitors
+                 validates with        monitors/latest.json  ─────────►  validates again with
+                 @qa-lab/results                                         @qa-lab/results
+```
+
+- Each check records the HTTP status, the response time, every assertion with expected and actual values, the value read and the CI run that produced it.
+- History keeps the newest 500 checks per monitor (about two months).
+- The site is static, so the browser downloads `latest.json` from the `data` branch at view time. That needs the repository to be public. See [ADR 0007](adr/0007-monitor-data-on-a-branch.md).
+- CI and E2E tests never call the providers. They use synthetic fixtures, labelled as such.
 
 ## Data rules
 
 1. A number on the dashboard must come from a stored result file. If no file exists, the page shows an empty state ([ADR 0003](adr/0003-no-fake-data.md)).
 2. Every result records the commit, the date, the tool version and the environment.
-3. Results are validated with Zod at build time. An invalid file fails the build instead of rendering wrong numbers.
+3. Results are validated with Zod when they are written and again before they are shown. An invalid file is never rendered: the page says it could not be read.
 4. Sanity, when added, stores editorial content only. Test results never live in a CMS.
 
 ## Running tests from the dashboard (phase 4)

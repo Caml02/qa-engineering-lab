@@ -2,37 +2,34 @@
 
 _Last updated: 2026-12-16_
 
-**Current phase:** 1, Foundation.
+**Current phase:** 2, Results model and Live Monitors.
 
 ## Done
 
 - Phase 0: diagnosis and proposal approved.
-- Next.js 16 app created with `create-next-app`, configured as a static export.
-- pnpm workspace with `web/` and `tests/e2e/`.
-- Dashboard shell: sidebar with QA navigation, mobile menu, breadcrumb, metric cards, roadmap card and empty states.
-- Landing page with reduced-motion support.
-- 12 Vitest unit tests.
-- Playwright navigation, accessibility and screenshot specs (desktop and mobile).
-- Documentation, licenses (MIT and CC BY 4.0), community files and CI.
+- Phase 1: Next.js 16 static export in a pnpm workspace, dashboard shell with honest empty states, docs, licenses, community files and CI.
+- Site live on Vercel (Hobby plan): https://qa-engineering-lab.vercel.app
+- Phase 2 so far: `@qa-lab/results` schema, four monitors with contract, freshness and latency assertions, the scheduled workflow, and the Live Monitors page and overview card.
 
 ## Verified
 
 | Check | Result | Where |
 | --- | --- | --- |
 | Lint | Pass | local, CI |
-| Typecheck | Pass | local, CI |
-| Unit tests | 12 passed | local, CI |
-| Build (static export) | Pass, 15 pages | local, CI |
-| E2E and accessibility (desktop and mobile) | Pass | CI only (browsers are installed in CI) |
+| Typecheck (4 packages) | Pass | local, CI |
+| Unit tests | 59 passed (results 11, monitors 29, web 19) | local, CI |
+| Build (static export) | Pass, 15 pages | local, CI, Vercel |
+| E2E and accessibility (desktop and mobile) | See the latest CI run | CI only (browsers are installed in CI) |
+| Monitors against the real APIs | Not yet: the build environment cannot reach the providers | GitHub Actions |
 
 ## Known gaps
 
-- GitHub Actions are referenced by version tag, not by commit SHA yet. Dependabot will keep them current; pinning by SHA is planned for phase 4.
-- shadcn/ui components were written by hand following the shadcn conventions because the registry was not reachable from the build environment. `components.json` lets the shadcn CLI add more components later.
+- Live Monitor results are read from the `data` branch on GitHub, which only works once the repository is public ([ADR 0007](adr/0007-monitor-data-on-a-branch.md)).
+- GitHub Actions are referenced by version tag, not by commit SHA yet. Pinning by SHA is planned for phase 4.
+- shadcn/ui components were written by hand following the shadcn conventions because the registry was not reachable from the build environment.
 - Light theme is not implemented. The site is dark only.
-- The site is not published yet: GitHub Pages needs the repository to be public (planned for phase 4).
 - Dependabot opens pull requests for GitHub Actions; its npm update job still fails and needs a look.
 
 ## Next
 
-Phase 2: results schema and the first Live Monitors.
+Finish phase 2 with the first real monitor runs, then phase 3: the Playwright suite and the Test Theater.

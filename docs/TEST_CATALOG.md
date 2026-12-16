@@ -16,6 +16,16 @@ Status values: **active** (runs in CI), **planned** (written in the roadmap, not
 | U-006 | `web/src/content/navigation.test.ts` | Navigation slugs are unique and URL-safe | active |
 | U-007 | `web/src/content/navigation.test.ts` | Every section points at a phase that exists | active |
 | U-008 | `web/src/content/navigation.test.ts` | Links match the static export's trailing slashes | active |
+| U-009 | `packages/results/src/index.test.ts` | Result schemas accept valid checks and reject bad status, ids and timestamps | active |
+| U-010 | `packages/results/src/index.test.ts` | Percentiles, pass rate and snapshot building | active |
+| U-011 | `packages/monitors/src/core.test.ts` | A check passes, fails on HTTP errors, non-JSON and slow responses, and records network errors and timeouts | active |
+| U-012 | `packages/monitors/src/core.test.ts` | Requests send a generic user agent, no personal details | active |
+| U-013 | `packages/monitors/src/monitors/monitors.test.ts` | USGS feed: contract, event count, feed freshness, event age | active |
+| U-014 | `packages/monitors/src/monitors/monitors.test.ts` | USD/MXN: contract, base currency, plausible band, rate date | active |
+| U-015 | `packages/monitors/src/monitors/monitors.test.ts` | Gold spot: contract, currency, availability, staleness, band, price age | active |
+| U-016 | `packages/monitors/src/monitors/monitors.test.ts` | Pokémon TCG: contract, card id, price present, price age, Cardmarket then TCGplayer | active |
+| U-017 | `packages/monitors/src/store.test.ts` | History is capped, refuses other monitors' checks and round-trips through disk | active |
+| U-018 | `web/src/lib/monitors.test.ts` | The dashboard only shows a snapshot that matches the schema; formatting of values and times | active |
 
 ## End-to-end tests (Playwright)
 
@@ -26,17 +36,34 @@ Each spec runs in two projects: `chromium` (desktop) and `mobile` (Pixel 7 viewp
 | E-001 | `tests/e2e/specs/navigation.spec.ts` | Landing page introduces the lab and links to the dashboard | active |
 | E-002 | `tests/e2e/specs/navigation.spec.ts` | Landing page shows the real roadmap state | active |
 | E-003 | `tests/e2e/specs/navigation.spec.ts` | Overview never shows sample metrics before real results exist | active |
-| E-004 | `tests/e2e/specs/navigation.spec.ts` | Each of the 10 sections opens from the navigation, is marked current and shows an empty state with its phase | active |
+| E-004 | `tests/e2e/specs/navigation.spec.ts` | Each section without data opens from the navigation, is marked current and shows an empty state with its phase; Live Monitors opens too | active |
 | E-005 | `tests/e2e/specs/navigation.spec.ts` | Unknown pages return 404 with a helpful page | active |
-| A-001 | `tests/e2e/specs/accessibility.spec.ts` | No serious or critical axe violations on 4 key pages (WCAG 2.1 AA tags) | active |
+| M-001 | `tests/e2e/specs/monitors.spec.ts` | Monitor cards show status, value, pass rate and source from the published file | active |
+| M-002 | `tests/e2e/specs/monitors.spec.ts` | A failing assertion shows expected and actual values; an unreachable source says why | active |
+| M-003 | `tests/e2e/specs/monitors.spec.ts` | Before the first run the page says there are no results | active |
+| M-004 | `tests/e2e/specs/monitors.spec.ts` | A file that breaks the schema is refused, not shown | active |
+| M-005 | `tests/e2e/specs/monitors.spec.ts` | The overview lists each monitor's latest status and links to the page | active |
+| A-001 | `tests/e2e/specs/accessibility.spec.ts` | No serious or critical axe violations on 4 key pages (WCAG 2.1 AA tags), monitor cards included | active |
 | A-002 | `tests/e2e/specs/accessibility.spec.ts` | Skip link is the first focusable element and moves to the content | active |
-| V-001 | `tests/e2e/specs/visual.spec.ts` | Full-page screenshots of landing, overview and a section, attached to the report | active |
+| V-001 | `tests/e2e/specs/visual.spec.ts` | Full-page screenshots of landing, overview, a section and the monitors page (fixture), attached to the report | active |
+
+E2E tests never call outside services: `tests/e2e/specs/support.ts` answers the monitor results file with 404 unless a test serves the synthetic fixture in `tests/e2e/fixtures/`.
+
+## Scheduled monitors
+
+Not tests of this repository's code, but real checks of outside APIs. They run in `.github/workflows/monitors.yml` every three hours and store their results on the `data` branch.
+
+| Monitor | Source | Assertions |
+| --- | --- | --- |
+| `pokemon-tcg` | TCGdex | HTTP 200, JSON, under 3 s, card contract, requested card, price present, price under 7 days old |
+| `usgs-earthquakes` | USGS | HTTP 200, JSON, under 3 s, GeoJSON contract, count matches metadata, feed under 30 min old, events from the past day |
+| `gold-spot` | XAUS | HTTP 200, JSON, under 3 s, spot contract, USD, available, not stale, plausible band, price under 96 h old |
+| `usd-mxn` | Frankfurter | HTTP 200, JSON, under 3 s, rates contract, base USD, plausible band, rate under 5 days old |
 
 ## Planned
 
 | Area | Examples | Phase |
 | --- | --- | --- |
-| Monitors | Response schema, freshness and latency per data source | 2 |
 | Test Theater | Recorded run renders video, trace link and steps | 3 |
 | Run it yourself | Only allowlisted ids can be dispatched; rate limit responds correctly | 4 |
 | API | Newman collection with contract tests against mocks | 5 |

@@ -10,5 +10,7 @@ Architecture Decision Records (ADRs) explain why the project is built the way it
 | [0004](adr/0004-public-data-sources.md) | First public data sources for Live Monitors | Accepted |
 | [0005](adr/0005-mdx-before-sanity.md) | MDX first, Sanity later and only for editorial content | Accepted |
 | [0006](adr/0006-visitors-run-approved-tests.md) | Visitors run approved tests through CI, never arbitrary code | Accepted |
+| [0007](adr/0007-monitor-data-on-a-branch.md) | Live Monitor results live on a `data` branch and are read by the browser | Accepted |
+| [0008](adr/0008-host-on-vercel-hobby.md) | Host the site on Vercel's free Hobby plan | Accepted |
 
 Template for a new ADR: copy the newest file, increase the number and fill in Context, Decision and Consequences.
