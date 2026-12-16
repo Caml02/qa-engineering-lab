@@ -1,0 +1,18 @@
+{
+  "updated": "2026-12-16",
+  "phases": [
+    { "id": 0, "title": "Diagnosis and proposal", "status": "done", "summary": "Tool audit, architecture, costs and risks, approved before any code was written." },
+    { "id": 1, "title": "Foundation", "status": "in_progress", "summary": "Monorepo, Next.js app, dashboard shell with honest empty states, docs, licenses and CI." },
+    { "id": 2, "title": "Results model and Live Monitors", "status": "planned", "summary": "One schema for every result, plus monitors for Pokémon TCG prices, USGS earthquakes, gold and USD/MXN." },
+    { "id": 3, "title": "Playwright suite and Test Theater", "status": "planned", "summary": "Real end-to-end tests whose recorded runs (video, trace, steps, logs) can be replayed in the dashboard." },
+    { "id": 4, "title": "CI evidence and Run it yourself", "status": "planned", "summary": "Results published to GitHub Pages; visitors can start an approved test and watch its run finish." },
+    { "id": 5, "title": "API testing and Selenium side by side", "status": "planned", "summary": "Postman/Newman contract checks and the same scenarios in Selenium, compared with Playwright on real runs." },
+    { "id": 6, "title": "Accessibility and performance", "status": "planned", "summary": "axe-core checks, Lighthouse CI budgets and k6 load tests against this project's own app." },
+    { "id": 7, "title": "Bugs and traceability", "status": "planned", "summary": "Bug reports linked to failing tests, requirements and fixes." },
+    { "id": 8, "title": "Security testing", "status": "planned", "summary": "Dependency and code scanning, and a ZAP baseline against this project's own build only." },
+    { "id": 9, "title": "Docker, VPS and live runner", "status": "planned", "summary": "Containerized runner on a small VPS with streamed runs, a queue, rate limits and Telegram alerts." },
+    { "id": 10, "title": "Docs and CMS", "status": "planned", "summary": "Guides in MDX first, Sanity for editorial content only, never for test results." },
+    { "id": 11, "title": "Docs assistant", "status": "planned", "summary": "An assistant that answers questions about the lab from its own documentation." },
+    { "id": 12, "title": "Hardening and v1.0", "status": "planned", "summary": "Security review, performance pass and a stable release." }
+  ]
+}

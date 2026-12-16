@@ -1,0 +1,34 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { DashboardPage } from "@/components/dashboard/dashboard-page";
+import { EmptyState } from "@/components/dashboard/empty-state";
+import { findSection, sections } from "@/content/navigation";
+
+// Static export: only the sections listed in navigation exist.
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return sections.filter((section) => section.slug).map((section) => ({ section: section.slug }));
+}
+
+export async function generateMetadata({ params }: PageProps<"/dashboard/[section]">): Promise<Metadata> {
+  const { section } = await params;
+  return { title: findSection(section)?.title ?? "Not found" };
+}
+
+export default async function SectionPage({ params }: PageProps<"/dashboard/[section]">) {
+  const { section: slug } = await params;
+  const section = findSection(slug);
+  if (!section || !section.slug) notFound();
+
+  return (
+    <DashboardPage title={section.title} description={section.description}>
+      <EmptyState
+        icon={section.icon}
+        title="No results yet"
+        description="This page stays empty until a real result exists. It will never show sample numbers."
+        phase={section.phase}
+      />
+    </DashboardPage>
+  );
+}
