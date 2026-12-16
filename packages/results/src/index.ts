@@ -67,7 +67,7 @@ export const MonitorCheckSchema = z.object({
 });
 export type MonitorCheck = z.infer<typeof MonitorCheckSchema>;
 
-/** Reserved for phase 3, when the Playwright suite starts storing its results. */
+/** One test case result in the flat results history. Test Theater runs use TheaterRunSchema below. */
 export const TestCaseResultSchema = z.object({
   schemaVersion: z.literal(SCHEMA_VERSION),
   kind: z.literal("test-case"),
@@ -83,6 +83,97 @@ export const TestCaseResultSchema = z.object({
   runner: RunnerSchema,
 });
 export type TestCaseResult = z.infer<typeof TestCaseResultSchema>;
+
+/*
+ * Test Theater: one recorded run of the Playwright suite, with what a reviewer needs to replay
+ * each test: its steps, errors, console output, video, trace and screenshots. Written by
+ * @qa-lab/theater from Playwright's JSON report; file paths are relative to the run's folder.
+ */
+
+/** Playwright's own outcome for a test: flaky means it failed, then passed on a retry. */
+export const TheaterOutcomeSchema = z.enum(["passed", "failed", "flaky", "skipped"]);
+export type TheaterOutcome = z.infer<typeof TheaterOutcomeSchema>;
+
+export type TheaterStep = {
+  title: string;
+  durationMs: number;
+  passed: boolean;
+  error?: string;
+  steps: TheaterStep[];
+};
+export const TheaterStepSchema: z.ZodType<TheaterStep> = z.lazy(() =>
+  z.object({
+    title: z.string().min(1),
+    durationMs: z.number().nonnegative(),
+    passed: z.boolean(),
+    error: z.string().optional(),
+    steps: z.array(TheaterStepSchema),
+  }),
+);
+
+const relativePath = z
+  .string()
+  .regex(/^[a-z0-9][a-z0-9._/-]*$/i)
+  .refine((path) => !path.split("/").includes(".."), "must stay inside the run folder");
+
+export const TheaterTestSchema = z.object({
+  /** Playwright's stable test id plus the project, safe as a folder name. */
+  id: z.string().regex(/^[a-z0-9-]+$/),
+  title: z.string().min(1),
+  /** Describe blocks around the test, outermost first. */
+  path: z.array(z.string()),
+  file: z.string(),
+  line: z.number().int().nonnegative(),
+  project: z.string(),
+  outcome: TheaterOutcomeSchema,
+  durationMs: z.number().nonnegative(),
+  /** How many times the test was retried before this final attempt. */
+  retries: z.number().int().nonnegative(),
+  steps: z.array(TheaterStepSchema),
+  errors: z.array(z.string()),
+  /** Console errors and uncaught exceptions the page logged. */
+  console: z.array(z.string()),
+  video: relativePath.nullable(),
+  trace: relativePath.nullable(),
+  screenshots: z.array(z.object({ name: z.string(), path: relativePath })),
+});
+export type TheaterTest = z.infer<typeof TheaterTestSchema>;
+
+export const TheaterTotalsSchema = z.object({
+  passed: z.number().int().nonnegative(),
+  failed: z.number().int().nonnegative(),
+  flaky: z.number().int().nonnegative(),
+  skipped: z.number().int().nonnegative(),
+});
+export type TheaterTotals = z.infer<typeof TheaterTotalsSchema>;
+
+export const TheaterRunSummarySchema = z.object({
+  id: z.string().regex(/^[a-z0-9-]+$/),
+  startedAt: isoDateTime,
+  durationMs: z.number().nonnegative(),
+  /** pass when nothing failed; flaky tests are counted but do not fail the run. */
+  status: z.enum(["pass", "fail"]),
+  totals: TheaterTotalsSchema,
+  /** Playwright version that ran the suite. */
+  playwright: z.string(),
+  runner: RunnerSchema,
+});
+export type TheaterRunSummary = z.infer<typeof TheaterRunSummarySchema>;
+
+export const TheaterRunSchema = TheaterRunSummarySchema.extend({
+  schemaVersion: z.literal(SCHEMA_VERSION),
+  kind: z.literal("theater-run"),
+  tests: z.array(TheaterTestSchema),
+});
+export type TheaterRun = z.infer<typeof TheaterRunSchema>;
+
+/** theater/index.json on the data branch: the kept runs, newest first. */
+export const TheaterIndexSchema = z.object({
+  schemaVersion: z.literal(SCHEMA_VERSION),
+  generatedAt: isoDateTime,
+  runs: z.array(TheaterRunSummarySchema),
+});
+export type TheaterIndex = z.infer<typeof TheaterIndexSchema>;
 
 export const ResultSchema = z.discriminatedUnion("kind", [MonitorCheckSchema, TestCaseResultSchema]);
 export type Result = z.infer<typeof ResultSchema>;
