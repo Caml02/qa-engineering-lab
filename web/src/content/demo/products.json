@@ -1,0 +1,11 @@
+{
+  "_note": "Fictional products for the Lab Shop demo. Nothing here is for sale.",
+  "products": [
+    { "id": "assertion-mug", "name": "Assertion Mug", "category": "Desk", "priceCents": 1400, "stock": 12, "description": "Holds exactly one expected value: coffee." },
+    { "id": "flaky-test-net", "name": "Flaky Test Net", "category": "Tools", "priceCents": 2600, "stock": 4, "description": "Catches intermittent failures before they reach main." },
+    { "id": "locator-lamp", "name": "Locator Lamp", "category": "Desk", "priceCents": 3900, "stock": 7, "description": "Finds elements by role, label or text, never by XPath." },
+    { "id": "trace-notebook", "name": "Trace Notebook", "category": "Stationery", "priceCents": 900, "stock": 30, "description": "Every step written down, with a timestamp." },
+    { "id": "retry-stickers", "name": "Retry Stickers", "category": "Stationery", "priceCents": 500, "stock": 50, "description": "A pack of ten. Use once, then fix the test." },
+    { "id": "green-build-hoodie", "name": "Green Build Hoodie", "category": "Apparel", "priceCents": 5400, "stock": 0, "description": "Out of stock until the pipeline passes." }
+  ]
+}
