@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { navigation, sectionHref } from "@/content/navigation";
 import { cn } from "@/lib/utils";
+import { L } from "@/components/site/l";
 
 /** Grouped navigation for the dashboard. Shared by the desktop sidebar and the mobile sheet. */
 export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
@@ -13,8 +14,8 @@ export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <nav aria-label="Dashboard" className="flex flex-col gap-6">
       {navigation.map((group) => (
-        <div key={group.label} className="flex flex-col gap-1">
-          <p className="px-3 pb-1 text-xs font-medium tracking-wide text-muted-foreground uppercase">{group.label}</p>
+        <div key={group.label.en} className="flex flex-col gap-1">
+          <p className="px-3 pb-1 text-xs font-medium tracking-wide text-muted-foreground uppercase"><L {...group.label} /></p>
           <ul className="flex flex-col gap-0.5">
             {group.items.map((item) => {
               const href = sectionHref(item.slug);
@@ -32,7 +33,7 @@ export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
                     )}
                   >
                     <Icon className={cn("size-4", active ? "text-brand" : "text-muted-foreground")} aria-hidden="true" />
-                    {item.title}
+                    <L {...item.title} />
                   </Link>
                 </li>
               );

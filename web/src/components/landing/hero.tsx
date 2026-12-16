@@ -6,8 +6,10 @@ import { ArrowRight, GitBranch } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { site } from "@/content/site";
+import { L } from "@/components/site/l";
+import type { Text } from "@/lib/i18n";
 
-export function Hero({ phaseLabel }: { phaseLabel: string }) {
+export function Hero({ phaseLabel }: { phaseLabel: Text }) {
   const reduce = useReducedMotion();
   const rise = (delay: number) =>
     reduce
@@ -32,27 +34,32 @@ export function Hero({ phaseLabel }: { phaseLabel: string }) {
         <motion.div {...rise(0)}>
           <Badge variant="outline" className="gap-2 bg-background/60 backdrop-blur">
             <span className="size-1.5 rounded-full bg-warning" aria-hidden="true" />
-            {phaseLabel}
+            <L {...phaseLabel} />
           </Badge>
         </motion.div>
         <motion.h1 {...rise(0.05)} className="text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
-          Watch real tests run.{" "}
-          <span className="bg-gradient-to-r from-brand to-info bg-clip-text text-transparent">Read real evidence.</span>
+          <L en="Watch real tests run." es="Mira pruebas reales correr." />{" "}
+          <span className="bg-gradient-to-r from-brand to-info bg-clip-text text-transparent">
+            <L en="Read real evidence." es="Lee evidencia real." />
+          </span>
         </motion.h1>
         <motion.p {...rise(0.1)} className="max-w-2xl text-lg text-pretty text-muted-foreground">
-          {site.description}
+          <L
+            en={site.description}
+            es="Un laboratorio de QA de código abierto: pruebas end-to-end con Playwright, pruebas de API, monitores sintéticos y evidencia del CI, publicados en un dashboard público."
+          />
         </motion.p>
         <motion.div {...rise(0.15)} className="flex flex-wrap items-center justify-center gap-3">
           <Button asChild size="lg">
             <Link href="/dashboard/">
-              Open the dashboard
+              <L en="Open the dashboard" es="Abrir el dashboard" />
               <ArrowRight aria-hidden="true" />
             </Link>
           </Button>
           <Button asChild size="lg" variant="outline">
             <a href={site.repoUrl}>
               <GitBranch aria-hidden="true" />
-              View the source
+              <L en="View the source" es="Ver el código" />
             </a>
           </Button>
         </motion.div>

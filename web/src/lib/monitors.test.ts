@@ -49,10 +49,10 @@ describe("formatting", () => {
 
   it("formats relative times", () => {
     const now = new Date("2026-01-02T00:00:00Z");
-    expect(formatAgo("2026-01-02T00:00:20Z", now)).toBe("just now");
-    expect(formatAgo("2026-01-01T23:55:00Z", now)).toBe("5 min ago");
-    expect(formatAgo("2026-01-01T21:00:00Z", now)).toBe("3 h ago");
-    expect(formatAgo("2025-12-30T00:00:00Z", now)).toBe("3 days ago");
+    expect(formatAgo("2026-01-02T00:00:20Z", now)).toEqual({ en: "just now", es: "justo ahora" });
+    expect(formatAgo("2026-01-01T23:55:00Z", now)).toEqual({ en: "5 min ago", es: "hace 5 min" });
+    expect(formatAgo("2026-01-01T21:00:00Z", now)).toEqual({ en: "3 h ago", es: "hace 3 h" });
+    expect(formatAgo("2025-12-30T00:00:00Z", now)).toEqual({ en: "3 days ago", es: "hace 3 días" });
   });
 
   it("formats pass rates", () => {

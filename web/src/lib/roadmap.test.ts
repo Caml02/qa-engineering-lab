@@ -5,9 +5,9 @@ import { loadRoadmap, roadmapProgress } from "./roadmap";
 const base = {
   updated: "2026-12-16",
   phases: [
-    { id: 0, title: "Zero", status: "done", summary: "First" },
-    { id: 1, title: "One", status: "in_progress", summary: "Second" },
-    { id: 2, title: "Two", status: "planned", summary: "Third" },
+    { id: 0, title: "Zero", status: "done", summary: "First", es: { title: "Cero", summary: "Primera" } },
+    { id: 1, title: "One", status: "in_progress", summary: "Second", es: { title: "Uno", summary: "Segunda" } },
+    { id: 2, title: "Two", status: "planned", summary: "Third", es: { title: "Dos", summary: "Tercera" } },
   ],
 };
 

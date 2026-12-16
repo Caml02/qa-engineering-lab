@@ -2,11 +2,13 @@ import { CircleDashed } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
+import { L } from "@/components/site/l";
+import type { ReactNode } from "react";
 
 type EmptyStateProps = {
   icon?: LucideIcon;
-  title: string;
-  description: string;
+  title: ReactNode;
+  description: ReactNode;
   phase: number;
   className?: string;
 };
@@ -31,7 +33,9 @@ export function EmptyState({ icon: Icon = CircleDashed, title, description, phas
         <p className="font-medium">{title}</p>
         <p className="text-sm text-muted-foreground">{description}</p>
       </div>
-      <Badge variant="outline">Real data arrives in phase {phase}</Badge>
+      <Badge variant="outline">
+        <L en={`Real data arrives in phase ${phase}`} es={`Los datos reales llegan en la fase ${phase}`} />
+      </Badge>
     </div>
   );
 }

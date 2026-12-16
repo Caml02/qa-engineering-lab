@@ -27,7 +27,7 @@ describe("navigation", () => {
   });
 
   it("finds sections by slug", () => {
-    expect(findSection("api")?.title).toBe("API");
+    expect(findSection("api")?.title).toEqual({ en: "API", es: "API" });
     expect(findSection("nope")).toBeUndefined();
   });
 });

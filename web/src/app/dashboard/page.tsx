@@ -6,25 +6,34 @@ import { EmptyState } from "@/components/dashboard/empty-state";
 import { RoadmapCard } from "@/components/dashboard/roadmap-card";
 import { MonitorsSummary } from "@/components/monitors/monitors-summary";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { L } from "@/components/site/l";
 
 export const metadata: Metadata = { title: "Overview" };
 
 const metrics = [
-  { label: "Pass rate", icon: CheckCircle2, hint: "Share of tests that passed in the latest run" },
-  { label: "Tests executed", icon: PlayCircle, hint: "Tests run on the main branch, last 7 days" },
-  { label: "Flaky tests", icon: Shuffle, hint: "Tests that passed only after a retry" },
-  { label: "Median duration", icon: Timer, hint: "Median wall time of a full suite run" },
+  { id: "pass-rate", label: { en: "Pass rate", es: "Tasa de aprobación" }, icon: CheckCircle2, hint: { en: "Share of tests that passed in the latest run", es: "Porcentaje de pruebas que pasaron en la última corrida" } },
+  { id: "executed", label: { en: "Tests executed", es: "Pruebas ejecutadas" }, icon: PlayCircle, hint: { en: "Tests run on the main branch, last 7 days", es: "Pruebas corridas en la rama main, últimos 7 días" } },
+  { id: "flaky", label: { en: "Flaky tests", es: "Pruebas inestables" }, icon: Shuffle, hint: { en: "Tests that passed only after a retry", es: "Pruebas que pasaron solo al reintentar" } },
+  { id: "duration", label: { en: "Median duration", es: "Duración mediana" }, icon: Timer, hint: { en: "Median wall time of a full suite run", es: "Tiempo mediano de una corrida completa de la suite" } },
 ];
 
 export default function OverviewPage() {
   return (
     <DashboardPage
-      title="Overview"
-      description="Every number here comes from a stored test result. The frame is built in phase 1; the first real Playwright runs land in phase 3."
+      title={<L en="Overview" es="Resumen" />}
+      description={
+        <L
+          en="Every number here comes from a stored test result. The frame is built in phase 1; the first real Playwright runs land in phase 3."
+          es="Cada número aquí sale de un resultado de prueba guardado. La estructura se hizo en la fase 1; las primeras corridas reales de Playwright llegan en la fase 3."
+        />
+      }
     >
-      <section aria-label="Key metrics" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <section aria-labelledby="key-metrics" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <h2 id="key-metrics" className="sr-only">
+          <L en="Key metrics" es="Métricas clave" />
+        </h2>
         {metrics.map((metric) => (
-          <MetricCard key={metric.label} {...metric} value={null} />
+          <MetricCard key={metric.id} icon={metric.icon} label={<L {...metric.label} />} hint={<L {...metric.hint} />} value={null} />
         ))}
       </section>
 
@@ -33,15 +42,22 @@ export default function OverviewPage() {
           <CardHeader>
             <CardTitle>Test Theater</CardTitle>
             <CardDescription>
-              Replay a recorded Playwright run: the browser video, the trace, each step and its logs, linked to the commit
-              that ran it. Later you can start an approved test yourself and watch it finish.
+              <L
+                en="Replay a recorded Playwright run: the browser video, the trace, each step and its logs, linked to the commit that ran it. Later you can start an approved test yourself and watch it finish."
+                es="Repite una corrida grabada de Playwright: el video del navegador, el trace, cada paso y sus logs, ligados al commit que la corrió. Después podrás lanzar tú una prueba aprobada y ver cómo termina."
+              />
             </CardDescription>
           </CardHeader>
           <CardContent>
             <EmptyState
               icon={PlayCircle}
-              title="No recorded runs yet"
-              description="The first suite runs in CI and its recordings are published here."
+              title={<L en="No recorded runs yet" es="Aún no hay corridas grabadas" />}
+              description={
+                <L
+                  en="The first suite runs in CI and its recordings are published here."
+                  es="La primera suite corre en el CI y sus grabaciones se publican aquí."
+                />
+              }
               phase={3}
               className="py-10"
             />
@@ -50,8 +66,12 @@ export default function OverviewPage() {
 
         <Card className="xl:col-span-2">
           <CardHeader>
-            <CardTitle>Live Monitors</CardTitle>
-            <CardDescription>Scheduled checks against free public APIs, every three hours.</CardDescription>
+            <CardTitle>
+              <L en="Live Monitors" es="Monitores en vivo" />
+            </CardTitle>
+            <CardDescription>
+              <L en="Scheduled checks against free public APIs, every three hours." es="Revisiones programadas contra APIs públicas gratuitas, cada tres horas." />
+            </CardDescription>
           </CardHeader>
           <CardContent>
             <MonitorsSummary />

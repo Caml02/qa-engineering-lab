@@ -2,6 +2,7 @@ import { BookOpen, GitBranch } from "lucide-react";
 import { repoPath, site } from "@/content/site";
 import { Brand } from "./brand";
 import { SidebarNav } from "./sidebar-nav";
+import { L } from "@/components/site/l";
 
 export function AppSidebar() {
   return (
@@ -23,14 +24,14 @@ export function SidebarFooter() {
         className="flex items-center gap-2.5 rounded-md px-3 py-2 text-muted-foreground hover:bg-sidebar-accent hover:text-foreground"
       >
         <BookOpen className="size-4" aria-hidden="true" />
-        Documentation
+        <L en="Documentation" es="Documentación" />
       </a>
       <a
         href={site.repoUrl}
         className="flex items-center gap-2.5 rounded-md px-3 py-2 text-muted-foreground hover:bg-sidebar-accent hover:text-foreground"
       >
         <GitBranch className="size-4" aria-hidden="true" />
-        Source on GitHub
+        <L en="Source on GitHub" es="Código en GitHub" />
       </a>
     </div>
   );

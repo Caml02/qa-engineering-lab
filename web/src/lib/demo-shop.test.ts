@@ -15,6 +15,7 @@ describe("demo shop catalog", () => {
     expect(filterProducts(products, "mug", null).map((p) => p.id)).toEqual(["assertion-mug"]);
     expect(filterProducts(products, "", "Stationery").map((p) => p.id)).toEqual(["trace-notebook", "retry-stickers"]);
     expect(filterProducts(products, "lamp", "Apparel")).toEqual([]);
+    expect(filterProducts(products, "café", null).map((p) => p.id)).toEqual(["assertion-mug"]);
   });
 });
 

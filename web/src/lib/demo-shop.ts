@@ -1,4 +1,5 @@
 import data from "@/content/demo/products.json";
+import type { Text } from "./i18n";
 
 export type Product = {
   id: string;
@@ -7,12 +8,20 @@ export type Product = {
   priceCents: number;
   stock: number;
   description: string;
+  /** The same description in Spanish. Product names stay as they are in both languages. */
+  descriptionEs: string;
 };
 
 export type CartLine = { productId: string; quantity: number };
 
 export const products: Product[] = data.products;
 export const categories = [...new Set(products.map((product) => product.category))].sort();
+
+const categoryNames: Record<string, string> = { Apparel: "Ropa", Desk: "Escritorio", Stationery: "Papelería", Tools: "Herramientas" };
+
+export function categoryText(category: string): Text {
+  return { en: category, es: categoryNames[category] ?? category };
+}
 
 /** Most of one product a single order may hold. */
 export const MAX_QUANTITY = 5;
@@ -35,7 +44,10 @@ export function filterProducts(list: Product[], query: string, category: string 
   return list.filter(
     (product) =>
       (category === null || product.category === category) &&
-      (needle === "" || product.name.toLowerCase().includes(needle) || product.description.toLowerCase().includes(needle)),
+      (needle === "" ||
+        product.name.toLowerCase().includes(needle) ||
+        product.description.toLowerCase().includes(needle) ||
+        product.descriptionEs.toLowerCase().includes(needle)),
   );
 }
 
@@ -101,14 +113,15 @@ export function cartTotals(cart: CartLine[], coupon = ""): Totals {
 }
 
 export type CheckoutForm = { name: string; email: string; address: string; zip: string };
-export type CheckoutErrors = Partial<Record<keyof CheckoutForm, string>>;
+export type CheckoutErrors = Partial<Record<keyof CheckoutForm, Text>>;
 
 export function validateCheckout(form: CheckoutForm): CheckoutErrors {
   const errors: CheckoutErrors = {};
-  if (form.name.trim().length < 2) errors.name = "Enter your full name.";
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) errors.email = "Enter an email address like name@example.com.";
-  if (form.address.trim().length < 5) errors.address = "Enter a street address.";
-  if (!/^\d{5}$/.test(form.zip.trim())) errors.zip = "Enter a 5-digit ZIP code.";
+  if (form.name.trim().length < 2) errors.name = { en: "Enter your full name.", es: "Escribe tu nombre completo." };
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim()))
+    errors.email = { en: "Enter an email address like name@example.com.", es: "Escribe un correo como nombre@ejemplo.com." };
+  if (form.address.trim().length < 5) errors.address = { en: "Enter a street address.", es: "Escribe una dirección." };
+  if (!/^\d{5}$/.test(form.zip.trim())) errors.zip = { en: "Enter a 5-digit ZIP code.", es: "Escribe un código postal de 5 dígitos." };
   return errors;
 }
 

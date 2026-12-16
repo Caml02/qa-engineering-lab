@@ -4,31 +4,41 @@ import Link from "next/link";
 import { FlaskConical, ShoppingCart } from "lucide-react";
 import { cartTotals } from "@/lib/demo-shop";
 import { useCart } from "./use-cart";
+import { L } from "@/components/site/l";
+import { useLocale } from "@/components/site/use-preferences";
+import { SiteControls } from "@/components/site/site-controls";
 
 export function ShopHeader() {
   const { cart } = useCart();
   const { itemCount } = cartTotals(cart);
+  const { locale } = useLocale();
   return (
     <header className="border-b bg-card/40">
       <p className="bg-warning/15 px-4 py-1.5 text-center text-xs text-foreground">
-        Demo store for automated tests. Products are fictional and nothing is sold or charged.
+        <L
+          en="Demo store for automated tests. Products are fictional and nothing is sold or charged."
+          es="Tienda de demostración para pruebas automatizadas. Los productos son ficticios y no se vende ni se cobra nada."
+        />
       </p>
-      <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-4 px-4">
+      <div className="mx-auto flex min-h-14 max-w-5xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-2">
         <Link href="/demo/" className="flex items-center gap-2 font-semibold tracking-tight">
           <FlaskConical className="size-4 text-brand" aria-hidden="true" />
           Lab Shop
         </Link>
-        <nav aria-label="Shop" className="flex items-center gap-4 text-sm">
+        <nav aria-label={locale === "es" ? "Tienda" : "Shop"} className="flex flex-wrap items-center gap-2 text-sm sm:gap-4">
           <Link href="/dashboard/" className="text-muted-foreground hover:text-foreground">
-            Back to the dashboard
+            <L en="Dashboard" es="Dashboard" />
           </Link>
+          <SiteControls />
           <Link href="/demo/cart/" className="inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 hover:bg-accent">
             <ShoppingCart className="size-4" aria-hidden="true" />
-            Cart
+            <L en="Cart" es="Carrito" />
             <span data-testid="cart-count" className="rounded-full bg-primary px-1.5 text-xs text-primary-foreground">
               {itemCount}
             </span>
-            <span className="sr-only">{itemCount === 1 ? "item" : "items"}</span>
+            <span className="sr-only">
+              {locale === "es" ? (itemCount === 1 ? "artículo" : "artículos") : itemCount === 1 ? "item" : "items"}
+            </span>
           </Link>
         </nav>
       </div>

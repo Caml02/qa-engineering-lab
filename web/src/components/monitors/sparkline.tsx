@@ -1,9 +1,11 @@
 import type { MonitorPoint } from "@qa-lab/results";
+import { L } from "@/components/site/l";
+import type { Text } from "@/lib/i18n";
 
 type SparklineProps = {
   points: MonitorPoint[];
   /** Read out instead of the drawing, e.g. "Value over the last 8 checks". */
-  label: string;
+  label: Text;
   format: (value: number) => string;
 };
 
@@ -15,7 +17,11 @@ const PAD = 4;
 export function Sparkline({ points, label, format }: SparklineProps) {
   const values = points.map((p) => p.value).filter((v): v is number => v !== null);
   if (values.length < 2) {
-    return <p className="text-xs text-muted-foreground">The trend line appears after a few more checks.</p>;
+    return (
+      <p className="text-xs text-muted-foreground">
+        <L en="The trend line appears after a few more checks." es="La línea de tendencia aparece después de unas revisiones más." />
+      </p>
+    );
   }
   const min = Math.min(...values);
   const max = Math.max(...values);
@@ -53,9 +59,15 @@ export function Sparkline({ points, label, format }: SparklineProps) {
         ))}
       </svg>
       <figcaption className="flex justify-between text-xs text-muted-foreground tabular-nums">
-        <span className="sr-only">{label}: </span>
-        <span>Low {format(min)}</span>
-        <span>High {format(max)}</span>
+        <span className="sr-only">
+          <L en={`${label.en}: `} es={`${label.es}: `} />
+        </span>
+        <span>
+          <L en={`Low ${format(min)}`} es={`Mín. ${format(min)}`} />
+        </span>
+        <span>
+          <L en={`High ${format(max)}`} es={`Máx. ${format(max)}`} />
+        </span>
       </figcaption>
     </figure>
   );

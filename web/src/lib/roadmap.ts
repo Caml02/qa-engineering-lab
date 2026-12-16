@@ -9,6 +9,8 @@ export const phaseSchema = z.object({
   title: z.string().min(1),
   status: phaseStatus,
   summary: z.string().min(1),
+  /** Spanish title and summary, shown when the visitor picks Spanish. */
+  es: z.object({ title: z.string().min(1), summary: z.string().min(1) }),
 });
 export type Phase = z.infer<typeof phaseSchema>;
 

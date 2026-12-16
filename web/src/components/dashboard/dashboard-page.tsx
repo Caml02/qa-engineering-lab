@@ -2,8 +2,8 @@ import type { ReactNode } from "react";
 import { Topbar } from "./topbar";
 
 type DashboardPageProps = {
-  title: string;
-  description: string;
+  title: ReactNode;
+  description: ReactNode;
   children: ReactNode;
 };
 

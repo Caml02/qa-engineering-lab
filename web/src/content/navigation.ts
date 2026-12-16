@@ -12,45 +12,46 @@ import {
   Webhook,
   type LucideIcon,
 } from "lucide-react";
+import type { Text } from "@/lib/i18n";
 
 export type Section = {
   /** URL segment under /dashboard. Empty string is the overview. */
   slug: string;
-  title: string;
+  title: Text;
   icon: LucideIcon;
   /** What this page will show once its data exists. */
-  description: string;
+  description: Text;
   /** Roadmap phase that brings real data to this page. */
   phase: number;
 };
 
-export type NavGroup = { label: string; items: Section[] };
+export type NavGroup = { label: Text; items: Section[] };
 
 export const navigation: NavGroup[] = [
   {
-    label: "Quality",
+    label: { en: "Quality", es: "Calidad" },
     items: [
-      { slug: "", title: "Overview", icon: LayoutDashboard, phase: 3, description: "Pass rate, flaky tests and run duration across every suite." },
-      { slug: "runs", title: "Test runs", icon: PlayCircle, phase: 3, description: "Every recorded run with its video, trace, steps and logs, ready to replay." },
-      { slug: "test-cases", title: "Test cases", icon: ListChecks, phase: 3, description: "The catalog of approved tests, what each one covers and its latest result." },
-      { slug: "bugs", title: "Bugs", icon: Bug, phase: 7, description: "Bug reports linked to the failing test, the requirement and the fix." },
+      { slug: "", title: { en: "Overview", es: "Resumen" }, icon: LayoutDashboard, phase: 3, description: { en: "Pass rate, flaky tests and run duration across every suite.", es: "Tasa de aprobación, pruebas inestables y duración de las corridas de cada suite." } },
+      { slug: "runs", title: { en: "Test runs", es: "Corridas" }, icon: PlayCircle, phase: 3, description: { en: "Every recorded run with its video, trace, steps and logs, ready to replay.", es: "Cada corrida grabada con su video, trace, pasos y logs, lista para repetirse." } },
+      { slug: "test-cases", title: { en: "Test cases", es: "Casos de prueba" }, icon: ListChecks, phase: 3, description: { en: "The catalog of approved tests, what each one covers and its latest result.", es: "El catálogo de pruebas aprobadas, qué cubre cada una y su último resultado." } },
+      { slug: "bugs", title: { en: "Bugs", es: "Bugs" }, icon: Bug, phase: 7, description: { en: "Bug reports linked to the failing test, the requirement and the fix.", es: "Reportes de bugs ligados a la prueba que falla, el requisito y la corrección." } },
     ],
   },
   {
-    label: "Areas",
+    label: { en: "Areas", es: "Áreas" },
     items: [
-      { slug: "api", title: "API", icon: Webhook, phase: 5, description: "Contract and schema checks with Postman/Newman, compared run by run." },
-      { slug: "performance", title: "Performance", icon: Gauge, phase: 6, description: "Lighthouse budgets and k6 load results for this project's own app." },
-      { slug: "accessibility", title: "Accessibility", icon: Accessibility, phase: 6, description: "axe-core findings per page, grouped by impact." },
-      { slug: "security", title: "Security", icon: ShieldCheck, phase: 8, description: "Dependency, code and baseline scan results for this project only." },
+      { slug: "api", title: { en: "API", es: "API" }, icon: Webhook, phase: 5, description: { en: "Contract and schema checks with Postman/Newman, compared run by run.", es: "Pruebas de contrato y esquema con Postman/Newman, comparadas corrida por corrida." } },
+      { slug: "performance", title: { en: "Performance", es: "Rendimiento" }, icon: Gauge, phase: 6, description: { en: "Lighthouse budgets and k6 load results for this project's own app.", es: "Presupuestos de Lighthouse y pruebas de carga con k6 sobre la app de este proyecto." } },
+      { slug: "accessibility", title: { en: "Accessibility", es: "Accesibilidad" }, icon: Accessibility, phase: 6, description: { en: "axe-core findings per page, grouped by impact.", es: "Hallazgos de axe-core por página, agrupados por impacto." } },
+      { slug: "security", title: { en: "Security", es: "Seguridad" }, icon: ShieldCheck, phase: 8, description: { en: "Dependency, code and baseline scan results for this project only.", es: "Escaneos de dependencias, código y línea base, solo de este proyecto." } },
     ],
   },
   {
-    label: "Resources",
+    label: { en: "Resources", es: "Recursos" },
     items: [
-      { slug: "monitors", title: "Live Monitors", icon: Radar, phase: 2, description: "Scheduled checks against public APIs: Pokémon TCG prices, earthquakes, gold and USD/MXN." },
-      { slug: "reports", title: "Reports", icon: FileText, phase: 4, description: "HTML reports and artifacts published by CI for each commit." },
-      { slug: "activity", title: "Activity", icon: Activity, phase: 4, description: "What changed and what ran, commit by commit." },
+      { slug: "monitors", title: { en: "Live Monitors", es: "Monitores en vivo" }, icon: Radar, phase: 2, description: { en: "Scheduled checks against public APIs: Pokémon TCG prices, earthquakes, gold and USD/MXN.", es: "Revisiones programadas contra APIs públicas: precios de cartas Pokémon, sismos, oro y USD/MXN." } },
+      { slug: "reports", title: { en: "Reports", es: "Reportes" }, icon: FileText, phase: 4, description: { en: "HTML reports and artifacts published by CI for each commit.", es: "Reportes HTML y artefactos que publica el CI por cada commit." } },
+      { slug: "activity", title: { en: "Activity", es: "Actividad" }, icon: Activity, phase: 4, description: { en: "What changed and what ran, commit by commit.", es: "Qué cambió y qué corrió, commit por commit." } },
     ],
   },
 ];

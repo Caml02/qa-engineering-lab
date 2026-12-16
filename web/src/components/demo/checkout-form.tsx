@@ -8,14 +8,17 @@ import { cartTotals, orderNumber, validateCheckout, type CheckoutErrors, type Ch
 import { COUPON_KEY } from "./cart-view";
 import { OrderSummary } from "./order-summary";
 import { useCart } from "./use-cart";
+import { L } from "@/components/site/l";
+import { useLocale } from "@/components/site/use-preferences";
+import type { Text } from "@/lib/i18n";
 
 export const ORDER_KEY = "lab-shop:last-order";
 
-const fields: { name: keyof Form; label: string; type: string; autoComplete: string }[] = [
-  { name: "name", label: "Full name", type: "text", autoComplete: "name" },
-  { name: "email", label: "Email", type: "email", autoComplete: "email" },
-  { name: "address", label: "Street address", type: "text", autoComplete: "street-address" },
-  { name: "zip", label: "ZIP code", type: "text", autoComplete: "postal-code" },
+const fields: { name: keyof Form; label: Text; type: string; autoComplete: string }[] = [
+  { name: "name", label: { en: "Full name", es: "Nombre completo" }, type: "text", autoComplete: "name" },
+  { name: "email", label: { en: "Email", es: "Correo" }, type: "email", autoComplete: "email" },
+  { name: "address", label: { en: "Street address", es: "Dirección" }, type: "text", autoComplete: "street-address" },
+  { name: "zip", label: { en: "ZIP code", es: "Código postal" }, type: "text", autoComplete: "postal-code" },
 ];
 
 export function CheckoutForm() {
@@ -25,11 +28,16 @@ export function CheckoutForm() {
   const [errors, setErrors] = useState<CheckoutErrors>({});
   const coupon = typeof window === "undefined" ? "" : (window.sessionStorage.getItem(COUPON_KEY) ?? "");
   const totals = cartTotals(cart, coupon);
+  const { locale } = useLocale();
 
   if (cart.length === 0) {
     return (
       <p className="rounded-xl border border-dashed p-6">
-        Your cart is empty. <Link href="/demo/" className="text-brand underline underline-offset-4">Browse products</Link>.
+        <L en="Your cart is empty." es="Tu carrito está vacío." />{" "}
+        <Link href="/demo/" className="text-brand underline underline-offset-4">
+          <L en="Browse products" es="Ver productos" />
+        </Link>
+        .
       </p>
     );
   }
@@ -38,7 +46,7 @@ export function CheckoutForm() {
     <div className="grid gap-6 lg:grid-cols-[1fr_20rem]">
       <form
         noValidate
-        aria-label="Shipping details"
+        aria-label={locale === "es" ? "Datos de envío" : "Shipping details"}
         className="flex flex-col gap-4 rounded-xl border bg-card p-4"
         onSubmit={(event) => {
           event.preventDefault();
@@ -64,7 +72,7 @@ export function CheckoutForm() {
           return (
             <div key={field.name} className="flex flex-col gap-1.5">
               <label htmlFor={id} className="text-sm font-medium">
-                {field.label}
+                <L {...field.label} />
               </label>
               <input
                 id={id}
@@ -78,14 +86,21 @@ export function CheckoutForm() {
               />
               {error ? (
                 <p id={`${id}-error`} className="text-sm text-destructive">
-                  {error}
+                  <L {...error} />
                 </p>
               ) : null}
             </div>
           );
         })}
-        <p className="text-xs text-muted-foreground">No payment is taken. Placing the order only shows a confirmation.</p>
-        <Button type="submit">Place order</Button>
+        <p className="text-xs text-muted-foreground">
+          <L
+            en="No payment is taken. Placing the order only shows a confirmation."
+            es="No se cobra nada. Al hacer el pedido solo se muestra una confirmación."
+          />
+        </p>
+        <Button type="submit">
+          <L en="Place order" es="Hacer pedido" />
+        </Button>
       </form>
       <aside className="h-fit rounded-xl border bg-card p-4">
         <OrderSummary totals={totals} />

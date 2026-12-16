@@ -6,10 +6,40 @@
 /*
  * Design tokens follow the shadcn/ui convention (CSS variables + Tailwind theme),
  * so components from the shadcn registry can be added later without changes.
- * The site is dark-first, matching the dashboard reference design.
+ * Light tokens live on :root and dark ones on .dark; a script in <head> picks one before paint.
  */
+/* Light theme. The dark theme below matches the dashboard reference design. */
 :root {
   --radius: 0.75rem;
+  --background: oklch(0.985 0.002 286);
+  --foreground: oklch(0.2 0.01 286);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.2 0.01 286);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.2 0.01 286);
+  --primary: oklch(0.5 0.2 285);
+  --brand: oklch(0.46 0.19 285);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.95 0.005 286);
+  --secondary-foreground: oklch(0.2 0.01 286);
+  --muted: oklch(0.955 0.004 286);
+  --muted-foreground: oklch(0.46 0.015 286);
+  --accent: oklch(0.94 0.02 285);
+  --accent-foreground: oklch(0.2 0.01 286);
+  --destructive: oklch(0.5 0.19 25);
+  --success: oklch(0.46 0.12 155);
+  --warning: oklch(0.48 0.11 65);
+  --info: oklch(0.46 0.12 230);
+  --border: oklch(0 0 0 / 10%);
+  --input: oklch(0 0 0 / 14%);
+  --ring: oklch(0.46 0.19 285);
+  --sidebar: oklch(0.97 0.003 286);
+  --sidebar-foreground: oklch(0.27 0.01 286);
+  --sidebar-accent: oklch(0.93 0.01 286);
+  --sidebar-border: oklch(0 0 0 / 8%);
+}
+
+.dark {
   --background: oklch(0.145 0.004 286);
   --foreground: oklch(0.97 0.002 286);
   --card: oklch(0.18 0.006 286);
@@ -97,4 +127,13 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/*
+ * Bilingual text: <L> renders English and Spanish; only the one matching <html data-locale> shows.
+ * display:none also keeps the hidden copy out of the accessibility tree.
+ */
+html[data-locale="es"] [data-l="en"],
+html:not([data-locale="es"]) [data-l="es"] {
+  display: none !important;
 }

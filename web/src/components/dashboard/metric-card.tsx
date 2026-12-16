@@ -1,12 +1,14 @@
 import type { LucideIcon } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { L } from "@/components/site/l";
+import type { ReactNode } from "react";
 
 type MetricCardProps = {
-  label: string;
+  label: ReactNode;
   icon: LucideIcon;
   /** The measured value. Null until a stored result provides it. */
   value: string | null;
-  hint: string;
+  hint: ReactNode;
 };
 
 export function MetricCard({ label, icon: Icon, value, hint }: MetricCardProps) {
@@ -20,7 +22,9 @@ export function MetricCard({ label, icon: Icon, value, hint }: MetricCardProps) 
         {value === null ? (
           <p className="text-2xl font-semibold text-muted-foreground">
             <span aria-hidden="true">—</span>
-            <span className="sr-only">No data yet</span>
+            <span className="sr-only">
+              <L en="No data yet" es="Aún sin datos" />
+            </span>
           </p>
         ) : (
           <p className="text-2xl font-semibold tabular-nums">{value}</p>
