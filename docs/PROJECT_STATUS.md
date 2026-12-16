@@ -11,6 +11,7 @@ _Last updated: 2026-12-16_
 - Site live on Vercel (Hobby plan): https://qa-engineering-lab.vercel.app
 - Phase 2: `@qa-lab/results` schema, four monitors with contract, freshness and latency assertions, the scheduled workflow, and the Live Monitors page and overview card. All four monitors passed against the real APIs on 2026-12-16.
 - Site-wide: English and Spanish, light and dark themes, and a search box (Ctrl+K) in every top bar.
+- Editable content: Sanity Studio in `studio/` and the Case studies and Blog pages. They show empty states until something is published in Sanity (see [SANITY.md](SANITY.md)).
 - Phase 3 so far: Lab Shop (a demo store), a Playwright suite against it with page objects and steps, responsive checks of approved pages at three sizes, `@qa-lab/theater` (Playwright JSON report to Test Theater run), the Test Theater workflow and the Test runs page.
 
 ## Verified
@@ -19,8 +20,9 @@ _Last updated: 2026-12-16_
 | --- | --- | --- |
 | Lint | Pass | local, CI |
 | Typecheck (4 packages) | Pass | local, CI |
-| Unit tests | 87 passed (results 11, monitors 29, theater 10, web 37) | local, CI |
-| Build (static export) | Pass, 19 pages | local, CI, Vercel |
+| Unit tests | 101 passed (results 11, monitors 29, theater 10, studio 6, web 45) | local, CI |
+| Build (static export) | Pass, 23 pages | local, CI, Vercel |
+| Studio build | Pass | local, CI |
 | E2E and accessibility (desktop and mobile) | See the latest CI run | CI only (browsers are installed in CI) |
 | Monitors against the real APIs | Yes: first runs on 2026-12-16, all four monitors passed | GitHub Actions (Live Monitors workflow) |
 

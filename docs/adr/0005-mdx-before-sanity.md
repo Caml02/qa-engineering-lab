@@ -1,6 +1,6 @@
 # 0005. MDX first, Sanity later and only for editorial content
 
-- Status: Accepted
+- Status: Superseded in part by [0010](0010-sanity-for-editorial-content-now.md) (timing only)
 - Date: 2026-12-16
 
 ## Context

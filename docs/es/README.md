@@ -34,6 +34,7 @@ pnpm dev                 # http://localhost:3000
 pnpm check               # lint, tipos, pruebas unitarias y build
 pnpm --filter e2e exec playwright install --with-deps chromium
 pnpm test:e2e            # E2E contra el export estático (corre pnpm build antes)
+pnpm --filter studio dev # Sanity Studio para el perfil, los casos y el blog (docs/SANITY.md)
 ```
 
 ## Licencia

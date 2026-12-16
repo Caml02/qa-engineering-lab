@@ -31,6 +31,8 @@ Status values: **active** (runs in CI), **planned** (written in the roadmap, not
 | U-021 | `web/src/lib/theater.test.ts` | Test Theater files are only shown when they match the schema; file and trace links; failures listed first | active |
 | U-022 | `packages/theater/src/convert.test.ts` | A Playwright JSON report becomes a Test Theater run: final attempt, nested steps, errors without terminal colors, console errors, artifact paths | active |
 | U-023 | `packages/theater/src/publish.test.ts` | Publishing copies files, drops missing ones, keeps only the newest runs and recovers from a broken index | active |
+| U-024 | `web/src/sanity/content.test.ts` | Sanity content contract: complete documents pass, missing English text, non-https links, `javascript:` links, empty bodies and bad slugs fail with the field named | active |
+| U-025 | `studio/schemaTypes/schema.test.ts` | The Studio content model has the documents the site reads, every localized type in both languages, and no field named like a secret | active |
 
 ## End-to-end tests (Playwright)
 
@@ -67,6 +69,9 @@ Each spec runs in two projects: `chromium` (desktop) and `mobile` (Pixel 7 viewp
 | T-002 | `tests/e2e/specs/theater.spec.ts` | Each test links its video and opens its trace in Playwright Trace Viewer | active |
 | T-003 | `tests/e2e/specs/theater.spec.ts` | Test Theater with a run open has no serious or critical axe violations | active |
 | T-004 | `tests/e2e/specs/theater.spec.ts` | Before the first recording the page says there are no runs | active |
+| C-001 | `tests/e2e/specs/content.spec.ts` | Case studies and blog say nothing is published yet, in English and Spanish, with no console errors | active |
+| C-002 | `tests/e2e/specs/content.spec.ts` | An unknown article shows the not-found page, marked noindex | active |
+| C-003 | `tests/e2e/specs/content.spec.ts` | The top bar, or the menu on phones, reaches case studies and the blog | active |
 
 E2E tests never call outside services: `tests/e2e/specs/support.ts` answers the monitor results and Test Theater files with 404 unless a test serves a synthetic fixture from `tests/e2e/fixtures/`. It also attaches the page's console errors to every test's report.
 
