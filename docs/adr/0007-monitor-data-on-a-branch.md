@@ -19,3 +19,9 @@ Monitors run every three hours. The site is a static export hosted on Vercel's f
 - The raw file is only reachable while the repository is public. Until then the page shows "No monitor results yet".
 - GitHub disables scheduled workflows after 60 days without repository activity; a push re-enables them.
 - Visitors read a copy served by GitHub, not the providers' APIs, which respects their fair-use terms.
+
+## Note (2026-12-16)
+
+Vercel builds every branch it sees. The `data` branch has no `web/` folder, so each push failed with
+"Root Directory does not exist". The workflow now also writes `web/vercel.json` on the data branch with
+`git.deploymentEnabled.data = false`, so Vercel skips those commits.
