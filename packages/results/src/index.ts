@@ -175,6 +175,61 @@ export const TheaterIndexSchema = z.object({
 });
 export type TheaterIndex = z.infer<typeof TheaterIndexSchema>;
 
+/*
+ * CI evidence: what the CI workflow found for one commit on main, kept on the data branch as
+ * ci/index.json. Written by @qa-lab/evidence from the jobs' own reports; a job that did not
+ * produce a report is listed with its outcome and no counts.
+ */
+
+/** How a CI job ended, as GitHub Actions reports it in `needs.<job>.result`. */
+export const CiJobOutcomeSchema = z.enum(["success", "failure", "cancelled", "skipped"]);
+export type CiJobOutcome = z.infer<typeof CiJobOutcomeSchema>;
+
+export const CiCountsSchema = z.object({
+  passed: z.number().int().nonnegative(),
+  failed: z.number().int().nonnegative(),
+  flaky: z.number().int().nonnegative(),
+  skipped: z.number().int().nonnegative(),
+});
+export type CiCounts = z.infer<typeof CiCountsSchema>;
+
+export const CiSuiteSchema = z.object({
+  /** unit: Vitest in every package; e2e: Playwright end-to-end and accessibility. */
+  id: z.enum(["unit", "e2e"]),
+  durationMs: z.number().nonnegative(),
+  totals: CiCountsSchema,
+  /** Per package (unit) or per browser project (e2e). */
+  groups: z.array(CiCountsSchema.extend({ name: z.string().min(1) })),
+  /** Titles of the tests that failed, for the reader to look up in the run. */
+  failures: z.array(z.string()),
+});
+export type CiSuite = z.infer<typeof CiSuiteSchema>;
+
+export const CiRunSchema = z.object({
+  id: z.string().regex(/^[a-z0-9-]+$/),
+  startedAt: isoDateTime,
+  /** pass only when every job succeeded. */
+  status: z.enum(["pass", "fail"]),
+  commit: z.object({
+    sha: z.string().regex(/^[0-9a-f]{7,40}$/),
+    /** First line of the commit message. */
+    message: z.string(),
+    url: z.url().optional(),
+  }),
+  jobs: z.array(z.object({ name: z.string().min(1), outcome: CiJobOutcomeSchema })),
+  suites: z.array(CiSuiteSchema),
+  runner: RunnerSchema,
+});
+export type CiRun = z.infer<typeof CiRunSchema>;
+
+/** ci/index.json on the data branch: the kept CI runs on main, newest first. */
+export const CiIndexSchema = z.object({
+  schemaVersion: z.literal(SCHEMA_VERSION),
+  generatedAt: isoDateTime,
+  runs: z.array(CiRunSchema),
+});
+export type CiIndex = z.infer<typeof CiIndexSchema>;
+
 export const ResultSchema = z.discriminatedUnion("kind", [MonitorCheckSchema, TestCaseResultSchema]);
 export type Result = z.infer<typeof ResultSchema>;
 
