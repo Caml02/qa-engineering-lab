@@ -5,6 +5,9 @@ import { MONITOR_DATA, animationsSettled, expect, test } from "./support";
 // Synthetic results, see fixtures/README.md, so the monitor cards are checked too.
 const fixture = readFileSync(new URL("../fixtures/monitors-snapshot.json", import.meta.url), "utf8");
 
+// Axe reads colors as they are painted, so entrance animations must not be caught mid-fade.
+test.use({ contextOptions: { reducedMotion: "reduce" } });
+
 /** One line per violation, naming the elements and, for contrast, the colors axe measured. */
 function describe(v: { id: string; help: string; nodes: { target: unknown[]; any: { message: string }[] }[] }) {
   const nodes = v.nodes.map((n) => `${n.target.join(" ")} (${n.any[0]?.message ?? ""})`).join("; ");
