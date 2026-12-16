@@ -6,6 +6,13 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
+- Lab Shop, a demo store under `/demo` (search, categories, cart, QA10 coupon, free shipping from $50, checkout validation) for the end-to-end suite.
+- English and Spanish across the site, light and dark themes, and site search (Ctrl+K, ⌘K or /) in every top bar.
+- Playwright suite for Lab Shop with page objects, `test.step` blocks and console error capture.
+- Responsive checks of approved pages at phone, tablet and desktop sizes, with a guard that only allows this project's own hosts.
+- `@qa-lab/theater`: converts a Playwright JSON report into a Test Theater run and publishes it with its videos, traces and screenshots.
+- Test Theater workflow and the Test runs page: watch each test's video, follow its steps, read errors and console errors, open the trace.
+- axe checks in both themes and in Spanish.
 - `@qa-lab/results`: one Zod schema for monitor checks and, from phase 3, test case results.
 - `@qa-lab/monitors`: Live Monitors for TCGdex card prices, USGS earthquakes, XAUS gold and Frankfurter USD/MXN, each with contract, freshness and latency assertions.
 - Scheduled `Live Monitors` workflow that stores results on the `data` branch.

@@ -5,7 +5,7 @@
 Un laboratorio de QA Engineering de código abierto: pruebas end-to-end con Playwright, pruebas de API, monitores sintéticos y evidencia de CI, publicados como un dashboard público. Se construye en abierto como portafolio y como recurso para la comunidad QA.
 
 > [!NOTE]
-> El proyecto va en la **fase 2 (Modelo de resultados y Live Monitors)**. El sitio está en línea en https://qa-engineering-lab.vercel.app y muestra estados vacíos hasta que haya resultados reales. Consulta el [estado del proyecto](../PROJECT_STATUS.md) (en inglés).
+> El proyecto va en la **fase 3 (Suite de Playwright y Test Theater)**. El sitio está en línea en https://qa-engineering-lab.vercel.app en inglés y español, con tema claro y oscuro. Muestra estados vacíos hasta que haya resultados reales. Consulta el [estado del proyecto](../PROJECT_STATUS.md) (en inglés).
 
 ## Qué vas a poder hacer
 

@@ -26,6 +26,11 @@ Status values: **active** (runs in CI), **planned** (written in the roadmap, not
 | U-016 | `packages/monitors/src/monitors/monitors.test.ts` | Pokémon TCG: contract, card id, price present, price age, Cardmarket then TCGplayer | active |
 | U-017 | `packages/monitors/src/store.test.ts` | History is capped, refuses other monitors' checks and round-trips through disk | active |
 | U-018 | `web/src/lib/monitors.test.ts` | The dashboard only shows a snapshot that matches the schema; formatting of values and times | active |
+| U-019 | `web/src/lib/demo-shop.test.ts` | Lab Shop rules: search in both languages, stock and quantity limits, totals, QA10 coupon, free shipping from $50, checkout validation, order numbers | active |
+| U-020 | `web/src/lib/search.test.ts` | Site search covers every section, has text in both languages, ignores accents and ranks title matches first | active |
+| U-021 | `web/src/lib/theater.test.ts` | Test Theater files are only shown when they match the schema; file and trace links; failures listed first | active |
+| U-022 | `packages/theater/src/convert.test.ts` | A Playwright JSON report becomes a Test Theater run: final attempt, nested steps, errors without terminal colors, console errors, artifact paths | active |
+| U-023 | `packages/theater/src/publish.test.ts` | Publishing copies files, drops missing ones, keeps only the newest runs and recovers from a broken index | active |
 
 ## End-to-end tests (Playwright)
 
@@ -43,11 +48,33 @@ Each spec runs in two projects: `chromium` (desktop) and `mobile` (Pixel 7 viewp
 | M-003 | `tests/e2e/specs/monitors.spec.ts` | Before the first run the page says there are no results | active |
 | M-004 | `tests/e2e/specs/monitors.spec.ts` | A file that breaks the schema is refused, not shown | active |
 | M-005 | `tests/e2e/specs/monitors.spec.ts` | The overview lists each monitor's latest status and links to the page | active |
-| A-001 | `tests/e2e/specs/accessibility.spec.ts` | No serious or critical axe violations on 4 key pages (WCAG 2.1 AA tags), monitor cards included | active |
+| A-001 | `tests/e2e/specs/accessibility.spec.ts` | No serious or critical axe violations on 6 key pages in the light and dark themes (WCAG 2.1 AA tags), monitor cards and Lab Shop included | active |
+| A-003 | `tests/e2e/specs/accessibility.spec.ts` | The Spanish version has no serious or critical axe violations | active |
 | A-002 | `tests/e2e/specs/accessibility.spec.ts` | Skip link is the first focusable element and moves to the content | active |
-| V-001 | `tests/e2e/specs/visual.spec.ts` | Full-page screenshots of landing, overview, a section and the monitors page (fixture), attached to the report | active |
+| V-001 | `tests/e2e/specs/visual.spec.ts` | Full-page screenshots of landing, overview, a section, the monitors page (fixture) and Lab Shop, attached to the report | active |
+| P-001 | `tests/e2e/specs/preferences.spec.ts` | The language button switches the site between English and Spanish and keeps the choice after a reload | active |
+| P-002 | `tests/e2e/specs/preferences.spec.ts` | A browser set to Spanish opens the site in Spanish | active |
+| P-003 | `tests/e2e/specs/preferences.spec.ts` | The theme follows the system, then the button, and keeps the choice after a reload | active |
+| P-004 | `tests/e2e/specs/preferences.spec.ts` | Search finds a page and opens it; Ctrl+K opens it; no match is announced; Spanish words match without accents | active |
+| S-001 | `tests/e2e/specs/shop.spec.ts` | Lab Shop search, empty result and category filter, with no console errors | active |
+| S-002 | `tests/e2e/specs/shop.spec.ts` | A sold-out product cannot be added | active |
+| S-003 | `tests/e2e/specs/shop.spec.ts` | The cart stops at the stock limit and survives a reload | active |
+| S-004 | `tests/e2e/specs/shop.spec.ts` | Full order: totals, invalid and valid coupon, free-shipping threshold, checkout validation with focus on the first error, confirmation | active |
+| S-005 | `tests/e2e/specs/shop.spec.ts` | Quantity menu updates the subtotal and the header count | active |
+| R-001 | `tests/e2e/specs/responsive.spec.ts` | Each approved page at phone, tablet and desktop sizes: HTTP 200, title, one h1, nothing past the right edge, image alt text, menu or dashboard link visible, screenshot, no console errors | active |
+| R-002 | `tests/e2e/specs/responsive.spec.ts` | The base URL guard only accepts localhost and this project's Vercel site, and page entries must be site paths | active |
+| T-001 | `tests/e2e/specs/theater.spec.ts` | Test Theater opens on the newest run with the failing test first, its error and console errors | active |
+| T-002 | `tests/e2e/specs/theater.spec.ts` | Each test links its video and opens its trace in Playwright Trace Viewer | active |
+| T-003 | `tests/e2e/specs/theater.spec.ts` | Test Theater with a run open has no serious or critical axe violations | active |
+| T-004 | `tests/e2e/specs/theater.spec.ts` | Before the first recording the page says there are no runs | active |
 
-E2E tests never call outside services: `tests/e2e/specs/support.ts` answers the monitor results file with 404 unless a test serves the synthetic fixture in `tests/e2e/fixtures/`.
+E2E tests never call outside services: `tests/e2e/specs/support.ts` answers the monitor results and Test Theater files with 404 unless a test serves a synthetic fixture from `tests/e2e/fixtures/`. It also attaches the page's console errors to every test's report.
+
+The Lab Shop specs use page objects in `tests/e2e/pages/shop.ts`. The responsive check only opens pages listed in `tests/e2e/approved-pages.json`, and `BASE_URL` is refused unless it is localhost or `qa-engineering-lab.vercel.app`.
+
+## Test Theater recordings
+
+`.github/workflows/theater.yml` runs `shop.spec.ts` in desktop Chromium with `tests/e2e/theater.config.ts` (video, trace and screenshots on for every test), then `@qa-lab/theater` publishes the run to `theater/` on the `data` branch. The five newest runs are kept. It runs daily, on demand and when the shop or its tests change.
 
 ## Scheduled monitors
 
@@ -64,7 +91,6 @@ Not tests of this repository's code, but real checks of outside APIs. They run i
 
 | Area | Examples | Phase |
 | --- | --- | --- |
-| Test Theater | Recorded run renders video, trace link and steps | 3 |
 | Run it yourself | Only allowlisted ids can be dispatched; rate limit responds correctly | 4 |
 | API | Newman collection with contract tests against mocks | 5 |
 | Selenium | Same scenarios as E-001 to E-004 in Selenium WebDriver | 5 |

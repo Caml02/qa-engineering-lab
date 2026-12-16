@@ -1,18 +1,135 @@
 {
   "updated": "2026-12-16",
   "phases": [
-    {"id": 0, "title": "Diagnosis and proposal", "status": "done", "summary": "Tool audit, architecture, costs and risks, approved before any code was written.", "es": {"title": "Diagnóstico y propuesta", "summary": "Revisión de herramientas, arquitectura, costos y riesgos, aprobada antes de escribir código."}},
-    {"id": 1, "title": "Foundation", "status": "done", "summary": "Monorepo, Next.js app, dashboard shell with honest empty states, docs, licenses and CI.", "es": {"title": "Base", "summary": "Monorepo, app en Next.js, estructura del dashboard con estados vacíos honestos, documentación, licencias y CI."}},
-    {"id": 2, "title": "Results model and Live Monitors", "status": "in_progress", "summary": "One schema for every result, plus monitors for Pokémon TCG prices, USGS earthquakes, gold and USD/MXN.", "es": {"title": "Modelo de resultados y monitores en vivo", "summary": "Un esquema para cada resultado, más monitores de precios de cartas Pokémon, sismos del USGS, oro y USD/MXN."}},
-    {"id": 3, "title": "Playwright suite and Test Theater", "status": "planned", "summary": "Real end-to-end tests whose recorded runs (video, trace, steps, logs) can be replayed in the dashboard.", "es": {"title": "Suite de Playwright y Test Theater", "summary": "Pruebas end-to-end reales cuyas corridas grabadas (video, trace, pasos, logs) se pueden repetir en el dashboard."}},
-    {"id": 4, "title": "CI evidence and Run it yourself", "status": "planned", "summary": "Results published to GitHub Pages; visitors can start an approved test and watch its run finish.", "es": {"title": "Evidencia del CI y Pruébalo tú", "summary": "Resultados publicados por el CI; los visitantes pueden lanzar una prueba aprobada y ver cómo termina."}},
-    {"id": 5, "title": "API testing and Selenium side by side", "status": "planned", "summary": "Postman/Newman contract checks and the same scenarios in Selenium, compared with Playwright on real runs.", "es": {"title": "Pruebas de API y Selenium lado a lado", "summary": "Pruebas de contrato con Postman/Newman y los mismos escenarios en Selenium, comparados con Playwright en corridas reales."}},
-    {"id": 6, "title": "Accessibility and performance", "status": "planned", "summary": "axe-core checks, Lighthouse CI budgets and k6 load tests against this project's own app.", "es": {"title": "Accesibilidad y rendimiento", "summary": "Revisiones con axe-core, presupuestos de Lighthouse CI y pruebas de carga con k6 sobre la app de este proyecto."}},
-    {"id": 7, "title": "Bugs and traceability", "status": "planned", "summary": "Bug reports linked to failing tests, requirements and fixes.", "es": {"title": "Bugs y trazabilidad", "summary": "Reportes de bugs ligados a las pruebas que fallan, los requisitos y las correcciones."}},
-    {"id": 8, "title": "Security testing", "status": "planned", "summary": "Dependency and code scanning, and a ZAP baseline against this project's own build only.", "es": {"title": "Pruebas de seguridad", "summary": "Escaneo de dependencias y código, y una línea base de ZAP solo contra la build de este proyecto."}},
-    {"id": 9, "title": "Docker, VPS and live runner", "status": "planned", "summary": "Containerized runner on a small VPS with streamed runs, a queue, rate limits and Telegram alerts.", "es": {"title": "Docker, VPS y runner en vivo", "summary": "Runner en contenedor en un VPS pequeño, con corridas en vivo, cola, límites de uso y alertas por Telegram."}},
-    {"id": 10, "title": "Docs and CMS", "status": "planned", "summary": "Guides in MDX first, Sanity for editorial content only, never for test results.", "es": {"title": "Documentación y CMS", "summary": "Guías primero en MDX; Sanity solo para contenido editorial, nunca para resultados de pruebas."}},
-    {"id": 11, "title": "Docs assistant", "status": "planned", "summary": "An assistant that answers questions about the lab from its own documentation.", "es": {"title": "Asistente de documentación", "summary": "Un asistente que responde preguntas sobre el laboratorio a partir de su propia documentación."}},
-    {"id": 12, "title": "Hardening and v1.0", "status": "planned", "summary": "Security review, performance pass and a stable release.", "es": {"title": "Endurecimiento y v1.0", "summary": "Revisión de seguridad, mejora de rendimiento y una versión estable."}}
+    {
+      "id": 0,
+      "title": "Diagnosis and proposal",
+      "status": "done",
+      "summary": "Tool audit, architecture, costs and risks, approved before any code was written.",
+      "es": {
+        "title": "Diagnóstico y propuesta",
+        "summary": "Revisión de herramientas, arquitectura, costos y riesgos, aprobada antes de escribir código."
+      }
+    },
+    {
+      "id": 1,
+      "title": "Foundation",
+      "status": "done",
+      "summary": "Monorepo, Next.js app, dashboard shell with honest empty states, docs, licenses and CI.",
+      "es": {
+        "title": "Base",
+        "summary": "Monorepo, app en Next.js, estructura del dashboard con estados vacíos honestos, documentación, licencias y CI."
+      }
+    },
+    {
+      "id": 2,
+      "title": "Results model and Live Monitors",
+      "status": "done",
+      "summary": "One schema for every result, plus monitors for Pokémon TCG prices, USGS earthquakes, gold and USD/MXN.",
+      "es": {
+        "title": "Modelo de resultados y monitores en vivo",
+        "summary": "Un esquema para cada resultado, más monitores de precios de cartas Pokémon, sismos del USGS, oro y USD/MXN."
+      }
+    },
+    {
+      "id": 3,
+      "title": "Playwright suite and Test Theater",
+      "status": "in_progress",
+      "summary": "Real end-to-end tests whose recorded runs (video, trace, steps, logs) can be replayed in the dashboard.",
+      "es": {
+        "title": "Suite de Playwright y Test Theater",
+        "summary": "Pruebas end-to-end reales cuyas corridas grabadas (video, trace, pasos, logs) se pueden repetir en el dashboard."
+      }
+    },
+    {
+      "id": 4,
+      "title": "CI evidence and Run it yourself",
+      "status": "planned",
+      "summary": "Results published to GitHub Pages; visitors can start an approved test and watch its run finish.",
+      "es": {
+        "title": "Evidencia del CI y Pruébalo tú",
+        "summary": "Resultados publicados por el CI; los visitantes pueden lanzar una prueba aprobada y ver cómo termina."
+      }
+    },
+    {
+      "id": 5,
+      "title": "API testing and Selenium side by side",
+      "status": "planned",
+      "summary": "Postman/Newman contract checks and the same scenarios in Selenium, compared with Playwright on real runs.",
+      "es": {
+        "title": "Pruebas de API y Selenium lado a lado",
+        "summary": "Pruebas de contrato con Postman/Newman y los mismos escenarios en Selenium, comparados con Playwright en corridas reales."
+      }
+    },
+    {
+      "id": 6,
+      "title": "Accessibility and performance",
+      "status": "planned",
+      "summary": "axe-core checks, Lighthouse CI budgets and k6 load tests against this project's own app.",
+      "es": {
+        "title": "Accesibilidad y rendimiento",
+        "summary": "Revisiones con axe-core, presupuestos de Lighthouse CI y pruebas de carga con k6 sobre la app de este proyecto."
+      }
+    },
+    {
+      "id": 7,
+      "title": "Bugs and traceability",
+      "status": "planned",
+      "summary": "Bug reports linked to failing tests, requirements and fixes.",
+      "es": {
+        "title": "Bugs y trazabilidad",
+        "summary": "Reportes de bugs ligados a las pruebas que fallan, los requisitos y las correcciones."
+      }
+    },
+    {
+      "id": 8,
+      "title": "Security testing",
+      "status": "planned",
+      "summary": "Dependency and code scanning, and a ZAP baseline against this project's own build only.",
+      "es": {
+        "title": "Pruebas de seguridad",
+        "summary": "Escaneo de dependencias y código, y una línea base de ZAP solo contra la build de este proyecto."
+      }
+    },
+    {
+      "id": 9,
+      "title": "Docker, VPS and live runner",
+      "status": "planned",
+      "summary": "Containerized runner on a small VPS with streamed runs, a queue, rate limits and Telegram alerts.",
+      "es": {
+        "title": "Docker, VPS y runner en vivo",
+        "summary": "Runner en contenedor en un VPS pequeño, con corridas en vivo, cola, límites de uso y alertas por Telegram."
+      }
+    },
+    {
+      "id": 10,
+      "title": "Docs and CMS",
+      "status": "planned",
+      "summary": "Guides in MDX first, Sanity for editorial content only, never for test results.",
+      "es": {
+        "title": "Documentación y CMS",
+        "summary": "Guías primero en MDX; Sanity solo para contenido editorial, nunca para resultados de pruebas."
+      }
+    },
+    {
+      "id": 11,
+      "title": "Docs assistant",
+      "status": "planned",
+      "summary": "An assistant that answers questions about the lab from its own documentation.",
+      "es": {
+        "title": "Asistente de documentación",
+        "summary": "Un asistente que responde preguntas sobre el laboratorio a partir de su propia documentación."
+      }
+    },
+    {
+      "id": 12,
+      "title": "Hardening and v1.0",
+      "status": "planned",
+      "summary": "Security review, performance pass and a stable release.",
+      "es": {
+        "title": "Endurecimiento y v1.0",
+        "summary": "Revisión de seguridad, mejora de rendimiento y una versión estable."
+      }
+    }
   ]
 }
