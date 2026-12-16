@@ -1,13 +1,12 @@
-import Link from "next/link";
 import { Eye, PlayCircle, Radar, ShieldCheck } from "lucide-react";
 import { Hero } from "@/components/landing/hero";
-import { Brand } from "@/components/dashboard/brand";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { RoadmapCard } from "@/components/dashboard/roadmap-card";
 import { loadRoadmap, roadmapProgress } from "@/lib/roadmap";
-import { site } from "@/content/site";
 import { L } from "@/components/site/l";
-import { SiteControls } from "@/components/site/site-controls";
+import { SiteFooter, SiteHeader } from "@/components/site/site-header";
+import { ProfileSection } from "@/components/content/profile-section";
+import { getProfile } from "@/sanity/content";
 
 const pillars = [
   {
@@ -44,7 +43,8 @@ const pillars = [
   },
 ];
 
-export default function HomePage() {
+export default async function HomePage() {
+  const profile = await getProfile();
   const progress = roadmapProgress(loadRoadmap());
   const phaseLabel = progress.current
     ? {
@@ -55,25 +55,7 @@ export default function HomePage() {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-40 border-b bg-background/70 backdrop-blur">
-        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
-          <Brand />
-          <div className="flex items-center gap-3">
-            <nav aria-label="Main" className="hidden items-center gap-5 text-sm text-muted-foreground sm:flex">
-              <Link href="/dashboard/" className="hover:text-foreground">
-                Dashboard
-              </Link>
-              <Link href="/demo/" className="hover:text-foreground">
-                Lab Shop
-              </Link>
-              <a href={site.repoUrl} className="hover:text-foreground">
-                GitHub
-              </a>
-            </nav>
-            <SiteControls />
-          </div>
-        </div>
-      </header>
+      <SiteHeader floating />
       <main id="main">
         <Hero phaseLabel={phaseLabel} />
         <section aria-labelledby="pillars" className="mx-auto max-w-6xl px-6 pb-20">
@@ -98,23 +80,12 @@ export default function HomePage() {
             ))}
           </ul>
         </section>
+        {profile ? <ProfileSection profile={profile} /> : null}
         <section aria-label="Project roadmap" className="mx-auto max-w-3xl px-6 pb-24">
           <RoadmapCard />
         </section>
       </main>
-      <footer className="border-t">
-        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-6 py-8 text-sm text-muted-foreground sm:flex-row sm:justify-between">
-          <p>
-            <L
-              en={`Built by ${site.author}. Code under MIT, docs under CC BY 4.0.`}
-              es={`Hecho por ${site.author}. Código bajo MIT, documentación bajo CC BY 4.0.`}
-            />
-          </p>
-          <a href={site.repoUrl} className="hover:text-foreground">
-            <L en="Contribute on GitHub" es="Contribuye en GitHub" />
-          </a>
-        </div>
-      </footer>
+      <SiteFooter />
     </>
   );
 }

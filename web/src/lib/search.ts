@@ -26,6 +26,22 @@ export const searchIndex: SearchEntry[] = [
     group: pages,
     keywords: "landing roadmap",
   },
+  {
+    id: "work",
+    title: { en: "Case studies", es: "Casos" },
+    description: { en: "QA projects written up, from the lab's CMS.", es: "Proyectos de QA contados, desde el CMS del laboratorio." },
+    href: "/work/",
+    group: pages,
+    keywords: "portfolio portafolio projects proyectos work trabajo",
+  },
+  {
+    id: "blog",
+    title: { en: "Blog", es: "Blog" },
+    description: { en: "Notes and guides on QA engineering.", es: "Notas y guías sobre QA." },
+    href: "/blog/",
+    group: pages,
+    keywords: "posts articles articulos guides guias",
+  },
   ...navigation.flatMap((group) =>
     group.items.map((section) => ({
       id: `section-${section.slug || "overview"}`,

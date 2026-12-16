@@ -9,7 +9,8 @@ type EmptyStateProps = {
   icon?: LucideIcon;
   title: ReactNode;
   description: ReactNode;
-  phase: number;
+  /** The roadmap phase that brings the data. Leave out for content that is written, not measured. */
+  phase?: number;
   className?: string;
 };
 
@@ -33,9 +34,11 @@ export function EmptyState({ icon: Icon = CircleDashed, title, description, phas
         <p className="font-medium">{title}</p>
         <p className="text-sm text-muted-foreground">{description}</p>
       </div>
-      <Badge variant="outline">
-        <L en={`Real data arrives in phase ${phase}`} es={`Los datos reales llegan en la fase ${phase}`} />
-      </Badge>
+      {phase === undefined ? null : (
+        <Badge variant="outline">
+          <L en={`Real data arrives in phase ${phase}`} es={`Los datos reales llegan en la fase ${phase}`} />
+        </Badge>
+      )}
     </div>
   );
 }
