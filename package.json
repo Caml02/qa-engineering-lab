@@ -12,8 +12,9 @@
     "build": "pnpm --filter web build",
     "lint": "pnpm --filter web lint",
     "typecheck": "pnpm -r typecheck",
-    "test": "pnpm --filter web test",
+    "test": "pnpm -r --filter \"!e2e\" test",
     "test:e2e": "pnpm --filter e2e test",
-    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm build"
+    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm build",
+    "monitors": "pnpm --filter @qa-lab/monitors monitors"
   }
 }
