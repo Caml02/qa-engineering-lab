@@ -67,7 +67,7 @@ for (const approved of approvedPages) {
         const menu = page.getByRole("button", { name: "Open menu" });
         if (await menu.isVisible()) {
           await menu.click();
-          await expect(page.getByRole("navigation", { name: "Dashboard" }).last()).toBeVisible();
+          await expect(page.getByRole("dialog").getByRole("navigation")).toBeVisible();
           await page.keyboard.press("Escape");
         } else {
           await expect(page.locator('a[href="/dashboard/"]:visible').first()).toBeVisible();
