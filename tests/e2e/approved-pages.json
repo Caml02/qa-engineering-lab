@@ -1,0 +1,16 @@
+{
+  "_note": "The only pages the responsive check opens. They all belong to this project. Visitors pick from this list; there is no way to type a URL.",
+  "allowedHosts": ["localhost", "127.0.0.1", "qa-engineering-lab.vercel.app"],
+  "viewports": [
+    { "name": "mobile", "width": 390, "height": 844 },
+    { "name": "tablet", "width": 820, "height": 1180 },
+    { "name": "desktop", "width": 1440, "height": 900 }
+  ],
+  "pages": [
+    { "id": "landing", "path": "/", "title": "QA Engineering Lab" },
+    { "id": "overview", "path": "/dashboard/", "title": "Overview" },
+    { "id": "monitors", "path": "/dashboard/monitors/", "title": "Live Monitors" },
+    { "id": "shop", "path": "/demo/", "title": "Lab Shop" },
+    { "id": "cart", "path": "/demo/cart/", "title": "Cart" }
+  ]
+}
