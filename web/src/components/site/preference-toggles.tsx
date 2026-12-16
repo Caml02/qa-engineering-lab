@@ -12,7 +12,7 @@ export function LanguageToggle() {
       variant="ghost"
       size="sm"
       onClick={() => setLocale(next)}
-      aria-label={locale === "en" ? "Ver en español" : "View in English"}
+      aria-label={locale === "en" ? "ES, ver en español" : "EN, view in English"}
       lang={next}
       data-testid="language-toggle"
     >

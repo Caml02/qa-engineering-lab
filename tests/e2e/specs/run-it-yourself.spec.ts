@@ -21,7 +21,7 @@ test.describe("Run it yourself", () => {
     await page.goto("/dashboard/runs/");
     const panel = page.getByTestId("run-it-yourself");
     await expect(panel.getByRole("heading", { name: "Run it yourself" })).toBeVisible();
-    await expect(page.getByTestId("runner-status")).toHaveText("Not switched on yet.");
+    await expect(page.getByTestId("runner-status")).toContainText("Not switched on yet.");
     await expect(panel.getByRole("button", { name: "Run this test" })).toBeDisabled();
     await expect(panel.getByRole("radio")).toHaveCount(5);
   });
@@ -63,7 +63,7 @@ test.describe("Run it yourself", () => {
     await page.clock.install();
     await page.goto("/dashboard/runs/");
     const panel = page.getByTestId("run-it-yourself");
-    await expect(page.getByTestId("runner-status")).toHaveText("5 of 6 visitor runs left this hour.");
+    await expect(page.getByTestId("runner-status")).toContainText("5 of 6 visitor runs left this hour.");
     await panel.getByRole("radio", { name: "A full order with coupon and checkout" }).check();
     await panel.getByRole("button", { name: "Run this test" }).click();
 

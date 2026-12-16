@@ -9,7 +9,7 @@ test.describe("language", () => {
     await page.getByTestId("language-toggle").click();
     await expect(page.locator("html")).toHaveAttribute("lang", "es");
     await expect(page.getByRole("heading", { level: 1, name: "Resumen" })).toBeVisible();
-    await expect(page.getByTestId("language-toggle")).toHaveAccessibleName("View in English");
+    await expect(page.getByTestId("language-toggle")).toHaveAccessibleName("EN, view in English");
 
     await page.reload();
     await expect(page.getByRole("heading", { level: 1, name: "Resumen" })).toBeVisible();
