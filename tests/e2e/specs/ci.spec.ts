@@ -22,7 +22,8 @@ test.describe("CI evidence", () => {
     await expect(unit.getByRole("row")).toHaveCount(3);
 
     const e2e = page.getByTestId("ci-suite-e2e");
-    await expect(e2e).toContainText("9 passed · 1 failed · 1 flaky · 2 skipped · 1 min 1 s");
+    await expect(e2e).toContainText("9 passed · 1 failed · 1 flaky · 2 skipped");
+    await expect(e2e).toContainText("1 min 1 s");
     await expect(e2e.getByTestId("ci-failures")).toHaveText(
       "[chromium] shop.spec.ts › a full order: cart, coupon, free shipping and checkout",
     );
