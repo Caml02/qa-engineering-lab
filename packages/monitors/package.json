@@ -1,0 +1,22 @@
+{
+  "name": "@qa-lab/monitors",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Scheduled synthetic checks against free public APIs. Run by GitHub Actions; results go to the data branch.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "monitors": "node src/cli.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@qa-lab/results": "workspace:*",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}
