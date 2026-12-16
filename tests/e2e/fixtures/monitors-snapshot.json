@@ -1,0 +1,318 @@
+{
+  "_note": "Synthetic test fixture for e2e tests only. Never published.",
+  "schemaVersion": 1,
+  "generatedAt": "2026-03-10T12:01:00.000Z",
+  "monitors": [
+    {
+      "monitor": {
+        "id": "pokemon-tcg",
+        "name": "Pokémon TCG prices",
+        "description": "Fixture card price.",
+        "source": {
+          "name": "TCGdex",
+          "url": "https://tcgdex.dev/"
+        },
+        "endpoint": "https://api.tcgdex.net/v2/en/cards/test",
+        "schedule": "Every 3 hours"
+      },
+      "latest": {
+        "schemaVersion": 1,
+        "kind": "monitor-check",
+        "monitorId": "pokemon-tcg",
+        "startedAt": "2026-03-10T12:00:00.000Z",
+        "durationMs": 210,
+        "httpStatus": 200,
+        "status": "pass",
+        "assertions": [
+          {
+            "name": "Responds with HTTP 200",
+            "passed": true
+          },
+          {
+            "name": "Returns a JSON body",
+            "passed": true
+          },
+          {
+            "name": "Responds within 3000 ms",
+            "passed": true
+          },
+          {
+            "name": "Has a market price",
+            "passed": true
+          }
+        ],
+        "observation": {
+          "label": "Fixture card, Fixture set",
+          "value": 0.5,
+          "unit": "EUR",
+          "asOf": "2026-03-10T00:00:00.000Z",
+          "detail": "Cardmarket trend",
+          "link": "https://tcgdex.dev/"
+        },
+        "runner": {
+          "kind": "github-actions",
+          "runId": "1",
+          "runUrl": "https://github.com/example/example/actions/runs/1",
+          "commit": "0000000"
+        }
+      },
+      "stats": {
+        "checks": 8,
+        "passed": 8,
+        "passRate": 1,
+        "p50Ms": 205,
+        "p95Ms": 230,
+        "since": "2026-03-09T12:00:00.000Z"
+      },
+      "recent": [
+        {
+          "t": "2026-03-10T00:00:00.000Z",
+          "status": "pass",
+          "durationMs": 200,
+          "value": 0.4
+        },
+        {
+          "t": "2026-03-10T03:00:00.000Z",
+          "status": "pass",
+          "durationMs": 201,
+          "value": 0.45
+        },
+        {
+          "t": "2026-03-10T06:00:00.000Z",
+          "status": "pass",
+          "durationMs": 202,
+          "value": 0.5
+        },
+        {
+          "t": "2026-03-10T09:00:00.000Z",
+          "status": "pass",
+          "durationMs": 203,
+          "value": 0.5
+        }
+      ]
+    },
+    {
+      "monitor": {
+        "id": "usgs-earthquakes",
+        "name": "Earthquakes",
+        "description": "Fixture feed.",
+        "source": {
+          "name": "USGS",
+          "url": "https://earthquake.usgs.gov/earthquakes/feed/"
+        },
+        "endpoint": "https://earthquake.usgs.gov/test",
+        "schedule": "Every 3 hours"
+      },
+      "latest": {
+        "schemaVersion": 1,
+        "kind": "monitor-check",
+        "monitorId": "usgs-earthquakes",
+        "startedAt": "2026-03-10T12:00:00.000Z",
+        "durationMs": 210,
+        "httpStatus": 200,
+        "status": "fail",
+        "assertions": [
+          {
+            "name": "Responds with HTTP 200",
+            "passed": true
+          },
+          {
+            "name": "Returns a JSON body",
+            "passed": true
+          },
+          {
+            "name": "Responds within 3000 ms",
+            "passed": true
+          },
+          {
+            "name": "Feed was generated recently",
+            "passed": false,
+            "expected": "≤ 30 min",
+            "actual": "3.0 h"
+          }
+        ],
+        "observation": {
+          "label": "M4.5+ earthquakes in the past day",
+          "value": 7,
+          "unit": "events",
+          "asOf": "2026-03-10T11:59:00.000Z"
+        },
+        "runner": {
+          "kind": "github-actions",
+          "runId": "1",
+          "runUrl": "https://github.com/example/example/actions/runs/1",
+          "commit": "0000000"
+        }
+      },
+      "stats": {
+        "checks": 8,
+        "passed": 7,
+        "passRate": 0.875,
+        "p50Ms": 180,
+        "p95Ms": 400,
+        "since": "2026-03-09T12:00:00.000Z"
+      },
+      "recent": [
+        {
+          "t": "2026-03-10T00:00:00.000Z",
+          "status": "pass",
+          "durationMs": 200,
+          "value": 5
+        },
+        {
+          "t": "2026-03-10T03:00:00.000Z",
+          "status": "pass",
+          "durationMs": 201,
+          "value": 6
+        },
+        {
+          "t": "2026-03-10T06:00:00.000Z",
+          "status": "pass",
+          "durationMs": 202,
+          "value": null
+        },
+        {
+          "t": "2026-03-10T09:00:00.000Z",
+          "status": "pass",
+          "durationMs": 203,
+          "value": 7
+        }
+      ]
+    },
+    {
+      "monitor": {
+        "id": "gold-spot",
+        "name": "Gold spot price",
+        "description": "Fixture price.",
+        "source": {
+          "name": "XAUS",
+          "url": "https://xaus.com/"
+        },
+        "endpoint": "https://xaus.com/test",
+        "schedule": "Every 3 hours"
+      },
+      "latest": {
+        "schemaVersion": 1,
+        "kind": "monitor-check",
+        "monitorId": "gold-spot",
+        "startedAt": "2026-03-10T12:00:00.000Z",
+        "durationMs": 15000,
+        "httpStatus": null,
+        "status": "error",
+        "assertions": [
+          {
+            "name": "Source responds",
+            "passed": false,
+            "expected": "an HTTP response",
+            "actual": "No response within 15000 ms"
+          }
+        ],
+        "observation": null,
+        "runner": {
+          "kind": "github-actions",
+          "runId": "1",
+          "runUrl": "https://github.com/example/example/actions/runs/1",
+          "commit": "0000000"
+        },
+        "error": "No response within 15000 ms"
+      },
+      "stats": {
+        "checks": 8,
+        "passed": 6,
+        "passRate": 0.75,
+        "p50Ms": 300,
+        "p95Ms": 900,
+        "since": "2026-03-09T12:00:00.000Z"
+      },
+      "recent": [
+        {
+          "t": "2026-03-10T00:00:00.000Z",
+          "status": "pass",
+          "durationMs": 200,
+          "value": 3000
+        },
+        {
+          "t": "2026-03-10T03:00:00.000Z",
+          "status": "pass",
+          "durationMs": 201,
+          "value": 3010
+        },
+        {
+          "t": "2026-03-10T06:00:00.000Z",
+          "status": "pass",
+          "durationMs": 202,
+          "value": null
+        }
+      ]
+    },
+    {
+      "monitor": {
+        "id": "usd-mxn",
+        "name": "USD/MXN",
+        "description": "Fixture rate.",
+        "source": {
+          "name": "Frankfurter",
+          "url": "https://frankfurter.dev/"
+        },
+        "endpoint": "https://api.frankfurter.dev/test",
+        "schedule": "Every 3 hours"
+      },
+      "latest": {
+        "schemaVersion": 1,
+        "kind": "monitor-check",
+        "monitorId": "usd-mxn",
+        "startedAt": "2026-03-10T12:00:00.000Z",
+        "durationMs": 210,
+        "httpStatus": 200,
+        "status": "pass",
+        "assertions": [
+          {
+            "name": "Responds with HTTP 200",
+            "passed": true
+          },
+          {
+            "name": "Returns a JSON body",
+            "passed": true
+          },
+          {
+            "name": "Responds within 3000 ms",
+            "passed": true
+          },
+          {
+            "name": "Base currency is USD",
+            "passed": true
+          }
+        ],
+        "observation": {
+          "label": "US dollar in Mexican pesos",
+          "value": 18.5,
+          "unit": "MXN",
+          "asOf": null,
+          "detail": "Reference rate for 2026-03-09"
+        },
+        "runner": {
+          "kind": "github-actions",
+          "runId": "1",
+          "runUrl": "https://github.com/example/example/actions/runs/1",
+          "commit": "0000000"
+        }
+      },
+      "stats": {
+        "checks": 1,
+        "passed": 1,
+        "passRate": 1,
+        "p50Ms": 190,
+        "p95Ms": 190,
+        "since": "2026-03-10T12:00:00.000Z"
+      },
+      "recent": [
+        {
+          "t": "2026-03-10T00:00:00.000Z",
+          "status": "pass",
+          "durationMs": 200,
+          "value": 18.5
+        }
+      ]
+    }
+  ]
+}

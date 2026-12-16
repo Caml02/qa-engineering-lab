@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./support";
 
 const sections = [
   "Test runs",
@@ -8,7 +8,6 @@ const sections = [
   "Performance",
   "Accessibility",
   "Security",
-  "Live Monitors",
   "Reports",
   "Activity",
 ];
@@ -42,6 +41,13 @@ test.describe("dashboard overview", () => {
     await expect(metrics).not.toContainText(/\d+(\.\d+)?\s?%/);
     await expect(page.getByText("No recorded runs yet")).toBeVisible();
   });
+});
+
+test("Live Monitors opens from the navigation", async ({ page, isMobile }) => {
+  await page.goto("/dashboard/");
+  if (isMobile) await page.getByRole("button", { name: "Open menu" }).click();
+  await page.getByRole("navigation", { name: "Dashboard" }).last().getByRole("link", { name: "Live Monitors", exact: true }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Live Monitors" })).toBeVisible();
 });
 
 test.describe("dashboard sections", () => {
