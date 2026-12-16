@@ -5,7 +5,18 @@ import type { CiRun } from "@qa-lab/results";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { L } from "@/components/site/l";
-import { countsLine, jobLabel, jobOutcomeLabel, jobOutcomeVariant, runUrl, shortSha, suiteLabel } from "@/lib/ci";
+import {
+  countsLine,
+  jobLabel,
+  jobOutcomeLabel,
+  jobOutcomeVariant,
+  runUrl,
+  runVerdict,
+  runVerdictLabel,
+  runVerdictVariant,
+  shortSha,
+  suiteLabel,
+} from "@/lib/ci";
 import { formatAgo } from "@/lib/monitors";
 import { formatDuration } from "@/lib/theater";
 import { CiEmpty, CiLoading } from "./ci-states";
@@ -30,8 +41,8 @@ function LatestCiRun({ run }: { run: CiRun }) {
           <h2 id="ci-latest" className="font-medium">
             <L en="Latest run on main" es="Última corrida en main" />
           </h2>
-          <Badge variant={run.status === "pass" ? "success" : "danger"}>
-            {run.status === "pass" ? <L en="Passed" es="Pasó" /> : <L en="Failed" es="Falló" />}
+          <Badge variant={runVerdictVariant[runVerdict(run)]}>
+            <L {...runVerdictLabel[runVerdict(run)]} />
           </Badge>
           <time dateTime={run.startedAt} title={run.startedAt} className="text-sm text-muted-foreground">
             <L {...formatAgo(run.startedAt, new Date())} />

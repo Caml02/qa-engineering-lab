@@ -3,7 +3,17 @@
 import { Activity, ExternalLink } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { L } from "@/components/site/l";
-import { countsLine, jobLabel, jobOutcomeLabel, jobOutcomeVariant, runUrl, suiteLabel } from "@/lib/ci";
+import {
+  countsLine,
+  jobLabel,
+  jobOutcomeLabel,
+  jobOutcomeVariant,
+  runUrl,
+  runVerdict,
+  runVerdictLabel,
+  runVerdictVariant,
+  suiteLabel,
+} from "@/lib/ci";
 import { formatAgo } from "@/lib/monitors";
 import { CiEmpty, CiLoading } from "./ci-states";
 import { CommitLink } from "./ci-reports";
@@ -25,8 +35,8 @@ export function CiActivity() {
         return (
           <li key={run.id} className="flex flex-col gap-2 px-4 py-3">
             <div className="flex flex-wrap items-center gap-3">
-              <Badge variant={run.status === "pass" ? "success" : "danger"}>
-                {run.status === "pass" ? <L en="Passed" es="Pasó" /> : <L en="Failed" es="Falló" />}
+              <Badge variant={runVerdictVariant[runVerdict(run)]}>
+                <L {...runVerdictLabel[runVerdict(run)]} />
               </Badge>
               <p className="min-w-0 flex-1 text-sm">
                 <CommitLink run={run} /> <span className="font-medium">{run.commit.message}</span>

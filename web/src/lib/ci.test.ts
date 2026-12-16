@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { countsLine, loadCiIndex, runUrl, shortSha } from "./ci";
+import { countsLine, loadCiIndex, runUrl, runVerdict, shortSha } from "./ci";
 import type { CiRun } from "@qa-lab/results";
 
 const respond = (body: unknown, status = 200) =>
@@ -31,5 +31,28 @@ describe("CI evidence data", () => {
     expect(shortSha(run.commit.sha)).toBe("460ca62");
     expect(runUrl(run)).toBe("https://github.com/o/r/actions/runs/1");
     expect(runUrl({ ...run, runner: { kind: "local" } })).toBeUndefined();
+  });
+
+  it("calls a run with a cancelled job and no failure incomplete, not failed", () => {
+    expect(runVerdict(run)).toBe("passed");
+    const cancelled: CiRun = {
+      ...run,
+      status: "fail",
+      jobs: [
+        { name: "quality", outcome: "success" },
+        { name: "e2e", outcome: "cancelled" },
+      ],
+    };
+    expect(runVerdict(cancelled)).toBe("incomplete");
+    expect(runVerdict({ ...cancelled, jobs: [...cancelled.jobs, { name: "x", outcome: "failure" }] })).toBe("failed");
+    const failedTest = {
+      id: "e2e" as const,
+      durationMs: 1,
+      totals: { passed: 1, failed: 1, flaky: 0, skipped: 0 },
+      groups: [],
+      failures: ["t"],
+    };
+    expect(runVerdict({ ...cancelled, suites: [failedTest] })).toBe("failed");
+    expect(runVerdict({ ...cancelled, jobs: [] })).toBe("failed");
   });
 });

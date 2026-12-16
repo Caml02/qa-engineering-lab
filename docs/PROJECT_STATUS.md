@@ -23,7 +23,7 @@ _Last updated: 2026-12-16_
 | --- | --- | --- |
 | Lint | Pass | local, CI |
 | Typecheck (all packages) | Pass | local, CI |
-| Unit tests | 120 passed (results 11, monitors 29, theater 10, evidence 6, runner 6, studio 6, web 52) | local, CI |
+| Unit tests | 121 passed (results 11, monitors 29, theater 10, evidence 6, runner 6, studio 6, web 53) | local, CI |
 | Build (static export) | Pass, 23 pages | local, CI, Vercel |
 | Studio build | Pass | local, CI |
 | E2E and accessibility (desktop and mobile) | See the latest CI run | CI only (browsers are installed in CI) |

@@ -49,4 +49,29 @@ export function runUrl(run: CiRun): string | undefined {
   return run.runner.kind === "github-actions" ? run.runner.runUrl : undefined;
 }
 
+/**
+ * How the run reads at a glance. A run where nothing failed but a job was cancelled or skipped
+ * (usually a newer push replaced it) did not pass, and it did not fail either.
+ */
+export type CiRunVerdict = "passed" | "failed" | "incomplete";
+
+export function runVerdict(run: CiRun): CiRunVerdict {
+  if (run.status === "pass") return "passed";
+  const failed =
+    run.jobs.some((job) => job.outcome === "failure") || run.suites.some((suite) => suite.totals.failed > 0);
+  return failed || run.jobs.length === 0 ? "failed" : "incomplete";
+}
+
+export const runVerdictLabel: Record<CiRunVerdict, Text> = {
+  passed: { en: "Passed", es: "Pasó" },
+  failed: { en: "Failed", es: "Falló" },
+  incomplete: { en: "Incomplete", es: "Incompleta" },
+};
+
+export const runVerdictVariant: Record<CiRunVerdict, "success" | "danger" | "warning"> = {
+  passed: "success",
+  failed: "danger",
+  incomplete: "warning",
+};
+
 export const shortSha = (sha: string) => sha.slice(0, 7);

@@ -4,6 +4,10 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Changed
+
+- Reports and Activity call a CI run with a cancelled job and no failure Incomplete instead of Failed, since a newer push usually replaced it.
+
 ### Added
 
 - Run it yourself: visitors pick one of five Lab Shop tests on the Test runs page and watch GitHub Actions record it. A Vercel Function (`runner/`) checks a Turnstile token and an hourly limit and starts the Visitor run workflow; it stays off until the maintainer adds its keys.
