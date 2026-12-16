@@ -8,11 +8,30 @@ export const MONITOR_DATA = "**/monitors/latest.json";
  * file answers 404, like before the first scheduled run; a test can route it again
  * to serve a fixture (later routes take precedence).
  */
-export const test = base.extend<{ isolateNetwork: void }>({
+export const test = base.extend<{ isolateNetwork: void; consoleErrors: string[] }>({
   isolateNetwork: [
     async ({ page }, use) => {
       await page.route(MONITOR_DATA, (route) => route.fulfill({ status: 404, body: "Not found" }));
       await use();
+    },
+    { auto: true },
+  ],
+
+  /**
+   * Console errors and uncaught exceptions from the page, in order. Every test gets them attached to
+   * its report as "console-errors"; a test that asserts on them uses this fixture.
+   */
+  consoleErrors: [
+    async ({ page }, use, testInfo) => {
+      const errors: string[] = [];
+      page.on("console", (message) => {
+        if (message.type() === "error") errors.push(message.text());
+      });
+      page.on("pageerror", (error) => errors.push(`Uncaught: ${error.message}`));
+      await use(errors);
+      if (errors.length > 0) {
+        await testInfo.attach("console-errors", { body: errors.join("\n"), contentType: "text/plain" });
+      }
     },
     { auto: true },
   ],
