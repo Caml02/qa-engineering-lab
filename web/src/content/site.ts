@@ -13,6 +13,14 @@ export const site = {
     process.env.NEXT_PUBLIC_MONITOR_DATA_URL ??
     "https://raw.githubusercontent.com/Caml02/qa-engineering-lab/data/monitors/latest.json",
   monitorWorkflowUrl: "https://github.com/Caml02/qa-engineering-lab/actions/workflows/monitors.yml",
+  /**
+   * Test Theater recordings on the `data` branch: index.json plus one folder per run.
+   * Override with NEXT_PUBLIC_THEATER_DATA_URL, e.g. for a fork.
+   */
+  theaterDataUrl:
+    process.env.NEXT_PUBLIC_THEATER_DATA_URL ??
+    "https://raw.githubusercontent.com/Caml02/qa-engineering-lab/data/theater",
+  theaterWorkflowUrl: "https://github.com/Caml02/qa-engineering-lab/actions/workflows/theater.yml",
 } as const;
 
 export function repoPath(path: string) {

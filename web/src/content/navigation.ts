@@ -59,7 +59,7 @@ export const navigation: NavGroup[] = [
 export const sections: Section[] = navigation.flatMap((group) => group.items);
 
 /** Sections with a page of their own instead of the generic empty state. */
-export const builtSections = new Set(["monitors"]);
+export const builtSections = new Set(["monitors", "runs"]);
 
 export function findSection(slug: string): Section | undefined {
   return sections.find((section) => section.slug === slug);
