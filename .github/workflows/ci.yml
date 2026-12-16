@@ -44,6 +44,7 @@ jobs:
             web/vitest-report.json
             packages/*/vitest-report.json
             studio/vitest-report.json
+            runner/vitest-report.json
           retention-days: 14
           if-no-files-found: ignore
       - name: Build static site
@@ -157,7 +158,7 @@ jobs:
           E2E: ${{ needs.e2e.result }}
         run: |
           unit=()
-          for pkg in web packages/results packages/monitors packages/theater packages/evidence studio; do
+          for pkg in web packages/results packages/monitors packages/theater packages/evidence studio runner; do
             unit+=(--unit "$(basename "$pkg")=$GITHUB_WORKSPACE/reports/unit/$pkg/vitest-report.json")
           done
           pnpm --filter @qa-lab/evidence evidence \

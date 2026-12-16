@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { cleanText, convertReport, slug } from "./convert.ts";
+import { triggerFrom } from "./cli.ts";
+import { summarize } from "./publish.ts";
 import { ReportSchema, type Report } from "./report.ts";
 
 const runner = { kind: "local" } as const;
@@ -7,7 +9,15 @@ const runner = { kind: "local" } as const;
 function report(overrides: Partial<Report["stats"]> = {}): Report {
   return ReportSchema.parse({
     config: { version: "1.66.0" },
-    stats: { startTime: "2026-12-16T06:00:00.000Z", duration: 12_345.6, expected: 1, unexpected: 1, flaky: 0, skipped: 0, ...overrides },
+    stats: {
+      startTime: "2026-12-16T06:00:00.000Z",
+      duration: 12_345.6,
+      expected: 1,
+      unexpected: 1,
+      flaky: 0,
+      skipped: 0,
+      ...overrides,
+    },
     suites: [
       {
         title: "shop.spec.ts",
@@ -27,22 +37,33 @@ function report(overrides: Partial<Report["stats"]> = {}): Report {
                     projectName: "chromium",
                     status: "unexpected",
                     results: [
-                      { retry: 0, status: "failed", duration: 900, startTime: "2026-12-16T06:00:01.000Z", errors: [], attachments: [] },
+                      {
+                        retry: 0,
+                        status: "failed",
+                        duration: 900,
+                        startTime: "2026-12-16T06:00:01.000Z",
+                        errors: [],
+                        attachments: [],
+                      },
                       {
                         retry: 1,
                         status: "failed",
                         duration: 1_000,
                         startTime: "2026-12-16T06:00:03.000Z",
-                        errors: [{ message: "\u001b[31mExpected: \"$60.30\"\u001b[39m" }],
+                        errors: [{ message: '\u001b[31mExpected: "$60.30"\u001b[39m' }],
                         steps: [
                           { title: "add two mugs", duration: 300, steps: [{ title: "click", duration: 20 }] },
-                          { title: "QA10 takes 10% off", duration: 500, error: { message: "Expected: \"$60.30\"" } },
+                          { title: "QA10 takes 10% off", duration: 500, error: { message: 'Expected: "$60.30"' } },
                         ],
                         attachments: [
                           { name: "video", contentType: "video/webm", path: "/tmp/r/video.webm" },
                           { name: "trace", contentType: "application/zip", path: "/tmp/r/trace.zip" },
                           { name: "screenshot", contentType: "image/png", path: "/tmp/r/test-failed-1.png" },
-                          { name: "console-errors", contentType: "text/plain", body: Buffer.from("boom\nUncaught: bad").toString("base64") },
+                          {
+                            name: "console-errors",
+                            contentType: "text/plain",
+                            body: Buffer.from("boom\nUncaught: bad").toString("base64"),
+                          },
                         ],
                       },
                     ],
@@ -58,7 +79,22 @@ function report(overrides: Partial<Report["stats"]> = {}): Report {
             title: "opens the shop",
             file: "shop.spec.ts",
             line: 5,
-            tests: [{ projectName: "chromium", status: "expected", results: [{ retry: 0, status: "passed", duration: 200, startTime: "2026-12-16T06:00:00.500Z", errors: [], attachments: [] }] }],
+            tests: [
+              {
+                projectName: "chromium",
+                status: "expected",
+                results: [
+                  {
+                    retry: 0,
+                    status: "passed",
+                    duration: 200,
+                    startTime: "2026-12-16T06:00:00.500Z",
+                    errors: [],
+                    attachments: [],
+                  },
+                ],
+              },
+            ],
           },
         ],
       },
@@ -84,11 +120,22 @@ describe("convertReport", () => {
 
   it("keeps the final attempt with its steps, errors, console and describe path", () => {
     const order = run.tests.find((t) => t.title === "a full order")!;
-    expect(order).toMatchObject({ id: "abc123-chromium", path: ["Lab Shop"], outcome: "failed", retries: 1, durationMs: 1_000 });
+    expect(order).toMatchObject({
+      id: "abc123-chromium",
+      path: ["Lab Shop"],
+      outcome: "failed",
+      retries: 1,
+      durationMs: 1_000,
+    });
     expect(order.errors).toEqual(['Expected: "$60.30"']);
     expect(order.console).toEqual(["boom", "Uncaught: bad"]);
     expect(order.steps).toEqual([
-      { title: "add two mugs", durationMs: 300, passed: true, steps: [{ title: "click", durationMs: 20, passed: true, steps: [] }] },
+      {
+        title: "add two mugs",
+        durationMs: 300,
+        passed: true,
+        steps: [{ title: "click", durationMs: 20, passed: true, steps: [] }],
+      },
       { title: "QA10 takes 10% off", durationMs: 500, passed: false, error: 'Expected: "$60.30"', steps: [] },
     ]);
   });
@@ -107,6 +154,13 @@ describe("convertReport", () => {
 
   it("passes a run whose only problems are flaky tests", () => {
     expect(convertReport(report({ unexpected: 0, flaky: 2 }), { id: "x", runner }).run.status).toBe("pass");
+    // A visitor's run keeps its trigger in the run and in the index summary.
+    const visitor = convertReport(report(), { id: "v", runner, trigger: "visitor" }).run;
+    expect(visitor.trigger).toBe("visitor");
+    expect(summarize(visitor).trigger).toBe("visitor");
+    expect(triggerFrom(undefined, { GITHUB_EVENT_NAME: "schedule" })).toBe("schedule");
+    expect(triggerFrom("visitor", { GITHUB_EVENT_NAME: "workflow_dispatch" })).toBe("visitor");
+    expect(() => triggerFrom("anything", {})).toThrow();
   });
 
   it("rejects a report that is not Playwright's JSON format", () => {

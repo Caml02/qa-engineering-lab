@@ -147,6 +147,9 @@ export const TheaterTotalsSchema = z.object({
 });
 export type TheaterTotals = z.infer<typeof TheaterTotalsSchema>;
 
+export const TheaterTriggerSchema = z.enum(["schedule", "push", "manual", "visitor"]);
+export type TheaterTrigger = z.infer<typeof TheaterTriggerSchema>;
+
 export const TheaterRunSummarySchema = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),
   startedAt: isoDateTime,
@@ -157,6 +160,8 @@ export const TheaterRunSummarySchema = z.object({
   /** Playwright version that ran the suite. */
   playwright: z.string(),
   runner: RunnerSchema,
+  /** What started the recording; "visitor" is the dashboard's Run it yourself button. */
+  trigger: TheaterTriggerSchema.optional(),
 });
 export type TheaterRunSummary = z.infer<typeof TheaterRunSummarySchema>;
 

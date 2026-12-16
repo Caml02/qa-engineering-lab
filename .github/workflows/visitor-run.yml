@@ -1,0 +1,136 @@
+name: Visitor run
+
+# Started only by the dashboard's "Run it yourself" button, through the qa-lab-runner function
+# (runner/api/run.ts), which checks a human-verification token and an hourly limit first.
+# The visitor picks a test id from a fixed list; GitHub rejects any other value, and the id is
+# mapped to a test title below. Nothing a visitor sends becomes a command.
+on:
+  workflow_dispatch:
+    inputs:
+      test:
+        description: Lab Shop test to record
+        required: true
+        type: choice
+        options:
+          - search
+          - sold-out
+          - stock-limit
+          - full-order
+          - quantity-menu
+
+permissions:
+  contents: read
+
+jobs:
+  record:
+    name: Record the chosen test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # One visitor run at a time; the function also refuses while one is going.
+    concurrency:
+      group: visitor-run
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - name: Pick the test
+        env:
+          TEST_ID: ${{ inputs.test }}
+        run: |
+          case "$TEST_ID" in
+            search) TITLE="a shopper finds products by search and category" ;;
+            sold-out) TITLE="a sold-out product cannot be added" ;;
+            stock-limit) TITLE="the cart stops at the stock limit and the header count follows it" ;;
+            full-order) TITLE="a full order: cart, coupon, free shipping and checkout" ;;
+            quantity-menu) TITLE="the cart can be changed with the quantity menu" ;;
+            *) echo "::error::Unknown test id"; exit 1 ;;
+          esac
+          echo "TEST_TITLE=$TITLE" >> "$GITHUB_ENV"
+          echo "### Visitor run: $TITLE" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Build the site
+        run: pnpm --filter web build
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+
+      - name: Install Chromium
+        run: pnpm --filter e2e exec playwright install --with-deps chromium
+
+      - name: Record the test
+        continue-on-error: true
+        run: pnpm --filter e2e exec playwright test -c theater.config.ts --grep "$TEST_TITLE"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: visitor-recording
+          path: tests/e2e/theater-results
+          retention-days: 3
+          if-no-files-found: error
+
+  publish:
+    name: Publish to Test Theater
+    needs: record
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      # Needed only to push the recording to the data branch.
+      contents: write
+    # Shared with every workflow that writes to the data branch.
+    concurrency:
+      group: data-branch
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: visitor-recording
+          # The JSON report holds absolute paths from the record job, which used this same workspace path.
+          path: tests/e2e/theater-results
+
+      - name: Open the data branch
+        run: |
+          if git ls-remote --exit-code --heads origin data > /dev/null; then
+            git fetch --depth=1 origin data
+            echo "DATA_SHA=$(git rev-parse FETCH_HEAD)" >> "$GITHUB_ENV"
+            git worktree add data-branch FETCH_HEAD
+          else
+            git worktree add --orphan -b data data-branch
+          fi
+
+      - name: Publish the run
+        run: >
+          pnpm --filter @qa-lab/theater theater
+          --report "$GITHUB_WORKSPACE/tests/e2e/theater-results/results.json"
+          --out "$GITHUB_WORKSPACE/data-branch/theater"
+          --trigger visitor
+          --keep 5
+
+      - name: Save to the data branch
+        working-directory: data-branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p web
+          printf '{\n  "git": { "deploymentEnabled": { "data": false } }\n}\n' > web/vercel.json
+          git add -A theater web/vercel.json
+          git commit -q -m "data: visitor run $GITHUB_RUN_ID" || true
+          squashed=$(git commit-tree "HEAD^{tree}" -m "data: monitors, Test Theater and CI evidence, $(date -u +%Y-%m-%dT%H:%MZ)")
+          if [ -n "${DATA_SHA:-}" ]; then
+            git push --force-with-lease="data:$DATA_SHA" origin "$squashed:refs/heads/data"
+          else
+            git push origin "$squashed:refs/heads/data"
+          fi

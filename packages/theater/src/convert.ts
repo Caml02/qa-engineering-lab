@@ -11,6 +11,7 @@ import {
   type TheaterRun,
   type TheaterStep,
   type TheaterTest,
+  type TheaterTrigger,
 } from "@qa-lab/results";
 import type { Report, ReportResult, ReportSpec, ReportStep, ReportSuite, ReportTest } from "./report.ts";
 
@@ -84,7 +85,8 @@ function convertTest(spec: ReportSpec, test: ReportTest, path: string[], files: 
   const screenshots: TheaterTest["screenshots"] = [];
   for (const attachment of result.attachments) {
     if (!attachment.path) continue;
-    if (attachment.name === "video" && video === null) video = artifact(attachment.path, `video${extname(attachment.path) || ".webm"}`);
+    if (attachment.name === "video" && video === null)
+      video = artifact(attachment.path, `video${extname(attachment.path) || ".webm"}`);
     else if (attachment.name === "trace" && trace === null) trace = artifact(attachment.path, "trace.zip");
     else if (attachment.contentType === "image/png") {
       const name = `${slug(attachment.name)}-${screenshots.length + 1}.png`;
@@ -116,7 +118,10 @@ function walk(suite: ReportSuite, path: string[], visit: (spec: ReportSpec, path
   for (const child of suite.suites ?? []) walk(child, [...path, child.title], visit);
 }
 
-export function convertReport(report: Report, options: { id: string; runner: Runner }): { run: TheaterRun; files: FileCopy[] } {
+export function convertReport(
+  report: Report,
+  options: { id: string; runner: Runner; trigger?: TheaterTrigger },
+): { run: TheaterRun; files: FileCopy[] } {
   const files: FileCopy[] = [];
   const tests: TheaterTest[] = [];
   for (const fileSuite of report.suites) {
@@ -143,6 +148,7 @@ export function convertReport(report: Report, options: { id: string; runner: Run
     totals,
     playwright: report.config.version,
     runner: options.runner,
+    ...(options.trigger ? { trigger: options.trigger } : {}),
     tests,
   });
   return { run, files };

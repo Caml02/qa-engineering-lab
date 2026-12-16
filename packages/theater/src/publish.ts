@@ -23,8 +23,8 @@ import type { FileCopy } from "./convert.ts";
 export const MAX_FILE_BYTES = 25 * 1024 * 1024;
 
 export function summarize(run: TheaterRun): TheaterRunSummary {
-  const { id, startedAt, durationMs, status, totals, playwright, runner } = run;
-  return { id, startedAt, durationMs, status, totals, playwright, runner };
+  const { id, startedAt, durationMs, status, totals, playwright, runner, trigger } = run;
+  return { id, startedAt, durationMs, status, totals, playwright, runner, ...(trigger ? { trigger } : {}) };
 }
 
 async function size(path: string): Promise<number | null> {
