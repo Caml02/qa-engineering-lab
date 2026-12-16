@@ -1,0 +1,32 @@
+{
+  "name": "studio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Sanity Studio for the QA Engineering Lab's editable content: profile, case studies and blog posts.",
+  "type": "module",
+  "scripts": {
+    "dev": "sanity dev",
+    "build": "sanity build",
+    "deploy": "sanity deploy",
+    "schema:deploy": "sanity schemas deploy",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@sanity/icons": "^5.4.1",
+    "@sanity/vision": "7.1.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "sanity": "7.1.0",
+    "styled-components": "^6.7.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "typescript": "^5",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=22.21"
+  }
+}

@@ -11,7 +11,9 @@
     "test:watch": "vitest"
   },
   "dependencies": {
+    "@portabletext/react": "^8.0.2",
     "@qa-lab/results": "workspace:*",
+    "@sanity/client": "^7.28.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "geist": "^1.10.0",
