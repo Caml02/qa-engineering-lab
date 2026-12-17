@@ -6,6 +6,9 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Changed
 
+- The dashboard sidebar is grouped as Tests, Learn, Areas and Monitoring. Everything you can run, practise or check lives in the dashboard; the landing page only presents the lab.
+- Test catalog ids: the practice and locator end-to-end tests are now Q-001 to Q-007, and the Run it yourself ones Y-001 to Y-003.
+
 - The runner's own address (qa-lab-runner.vercel.app) now sends visitors to the site instead of showing a 404. Only `/api/run` lives there.
 - While Run it yourself is off, its panel says so and offers the recorded runs and the `pnpm lab:run <id>` command for the picked test, instead of a disabled button.
 - The landing hero describes the lab in plain words: a practice store, tests that use it like a shopper and a dashboard that shows every run.
@@ -16,6 +19,12 @@ All notable changes to this project are documented here. The format follows [Kee
 - Reports and Activity call a CI run with a cancelled job and no failure Incomplete instead of Failed, since a newer push usually replaced it.
 
 ### Added
+
+- Test inventory: a dashboard page that lists all 109 test cases (96 automated, 13 manual) by type (unit, integration, end-to-end, API, accessibility, visual, responsive, manual), each with its file and its result in the last CI run, filterable by type and by what failed. A unit test keeps it in step with the test catalog and the spec files.
+- The overview shows how many tests the app has, automated and manual, by type, next to the last CI run: how many cases passed and failed, and for each failure the test, its file and why it failed.
+- Manual tests: 13 written cases with what to set up, the steps and the expected result, which visitors can mark passed, failed or blocked; the tally stays in the browser.
+- Integration tests: the evidence command run end to end on real report files, and a full Lab Shop order (sign-in, cart, coupon, shipping, stock) across page reloads.
+- CI evidence now records, for each failed test, its file and the first line of its error.
 
 - How a test works: a dashboard page that reads the sign-in test one line at a time next to what it does on screen and why, with a four-question quiz. A unit test keeps every line shown in step with the real test files.
 - QA practice: original multiple-choice questions on the six chapters of the ISTQB Foundation Level syllabus, filtered by chapter, each answer explained. Not official exam questions.

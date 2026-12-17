@@ -12,52 +12,131 @@
         "url": "https://github.com/Caml02/qa-engineering-lab/commit/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
       },
       "jobs": [
-        { "name": "quality", "outcome": "success" },
-        { "name": "e2e", "outcome": "failure" }
+        {
+          "name": "quality",
+          "outcome": "success"
+        },
+        {
+          "name": "e2e",
+          "outcome": "failure"
+        }
       ],
       "suites": [
         {
           "id": "unit",
           "durationMs": 4200,
-          "totals": { "passed": 12, "failed": 0, "flaky": 0, "skipped": 0 },
+          "totals": {
+            "passed": 12,
+            "failed": 0,
+            "flaky": 0,
+            "skipped": 0
+          },
           "groups": [
-            { "name": "web", "passed": 8, "failed": 0, "flaky": 0, "skipped": 0 },
-            { "name": "results", "passed": 4, "failed": 0, "flaky": 0, "skipped": 0 }
+            {
+              "name": "web",
+              "passed": 8,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0
+            },
+            {
+              "name": "results",
+              "passed": 4,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0
+            }
           ],
-          "failures": []
+          "failures": [],
+          "details": []
         },
         {
           "id": "e2e",
           "durationMs": 61000,
-          "totals": { "passed": 9, "failed": 1, "flaky": 1, "skipped": 2 },
+          "totals": {
+            "passed": 9,
+            "failed": 1,
+            "flaky": 1,
+            "skipped": 2
+          },
           "groups": [
-            { "name": "chromium", "passed": 5, "failed": 1, "flaky": 1, "skipped": 0 },
-            { "name": "mobile", "passed": 4, "failed": 0, "flaky": 0, "skipped": 2 }
+            {
+              "name": "chromium",
+              "passed": 5,
+              "failed": 1,
+              "flaky": 1,
+              "skipped": 0
+            },
+            {
+              "name": "mobile",
+              "passed": 4,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 2
+            }
           ],
-          "failures": ["[chromium] shop.spec.ts › a full order: cart, coupon, free shipping and checkout"]
+          "failures": [
+            "[chromium] shop.spec.ts \u203a a full order: cart, coupon, free shipping and checkout"
+          ],
+          "details": [
+            {
+              "title": "[chromium] shop.spec.ts \u203a a full order: cart, coupon, free shipping and checkout",
+              "file": "tests/e2e/specs/shop.spec.ts",
+              "reason": "Timed out 5000ms waiting for expect(locator).toHaveText(\"$40.50\")"
+            }
+          ]
         }
       ],
-      "runner": { "kind": "github-actions", "runId": "2", "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/2" }
+      "runner": {
+        "kind": "github-actions",
+        "runId": "2",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/2"
+      }
     },
     {
       "id": "fixture-ci-1",
       "startedAt": "2026-12-15T21:00:00.000Z",
       "status": "pass",
-      "commit": { "sha": "aaaaaaa", "message": "docs: fixture commit that passes" },
+      "commit": {
+        "sha": "aaaaaaa",
+        "message": "docs: fixture commit that passes"
+      },
       "jobs": [
-        { "name": "quality", "outcome": "success" },
-        { "name": "e2e", "outcome": "success" }
+        {
+          "name": "quality",
+          "outcome": "success"
+        },
+        {
+          "name": "e2e",
+          "outcome": "success"
+        }
       ],
       "suites": [
         {
           "id": "unit",
           "durationMs": 4100,
-          "totals": { "passed": 12, "failed": 0, "flaky": 0, "skipped": 0 },
-          "groups": [{ "name": "web", "passed": 12, "failed": 0, "flaky": 0, "skipped": 0 }],
+          "totals": {
+            "passed": 12,
+            "failed": 0,
+            "flaky": 0,
+            "skipped": 0
+          },
+          "groups": [
+            {
+              "name": "web",
+              "passed": 12,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0
+            }
+          ],
           "failures": []
         }
       ],
-      "runner": { "kind": "github-actions", "runId": "1" }
+      "runner": {
+        "kind": "github-actions",
+        "runId": "1"
+      }
     }
   ]
 }

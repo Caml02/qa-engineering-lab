@@ -27,6 +27,8 @@ const pages = [
   "/dashboard/practice/",
   "/dashboard/exam/",
   "/dashboard/locators/",
+  "/dashboard/tests/",
+  "/dashboard/manual/",
   "/work/qa-engineering-lab/",
 ];
 

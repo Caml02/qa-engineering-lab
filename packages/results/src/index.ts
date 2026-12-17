@@ -198,6 +198,13 @@ export const CiCountsSchema = z.object({
 });
 export type CiCounts = z.infer<typeof CiCountsSchema>;
 
+export const CiFailureSchema = z.object({
+  title: z.string().min(1),
+  file: z.string(),
+  reason: z.string(),
+});
+export type CiFailure = z.infer<typeof CiFailureSchema>;
+
 export const CiSuiteSchema = z.object({
   /** unit: Vitest in every package; e2e: Playwright end-to-end and accessibility. */
   id: z.enum(["unit", "e2e"]),
@@ -207,6 +214,11 @@ export const CiSuiteSchema = z.object({
   groups: z.array(CiCountsSchema.extend({ name: z.string().min(1) })),
   /** Titles of the tests that failed, for the reader to look up in the run. */
   failures: z.array(z.string()),
+  /**
+   * Each failed test with its file, as a path from the repository root, and the first line of its
+   * error. Optional: runs published before it existed only have the titles.
+   */
+  details: z.array(CiFailureSchema).optional(),
 });
 export type CiSuite = z.infer<typeof CiSuiteSchema>;
 

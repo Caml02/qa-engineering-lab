@@ -11,7 +11,7 @@ test.describe("Locator practice", () => {
     const input = playground.getByTestId("playground-input");
 
     await input.fill(".menu .item");
-    await expect(playground.getByTestId("locator-count")).toHaveText("2 elements match");
+    await expect(playground.getByTestId("locator-count")).toHaveText("2 elements match", { useInnerText: true });
     await expect(page.getByTestId("sandbox-preview").locator("[data-match]")).toHaveCount(2);
     await expect(page.getByTestId("sandbox-source").locator("[data-match]")).toHaveCount(2);
 
@@ -21,7 +21,7 @@ test.describe("Locator practice", () => {
 
     await playground.getByRole("button", { name: "Playwright" }).click();
     await input.fill("page.getByRole('button', { name: 'Cancel' }).click()");
-    await expect(playground.getByTestId("locator-count")).toHaveText("3 elements match");
+    await expect(playground.getByTestId("locator-count")).toHaveText("3 elements match", { useInnerText: true });
     await expect(playground.getByTestId("locator-strict")).toContainText("strict mode violation");
     expect(consoleErrors).toEqual([]);
   });

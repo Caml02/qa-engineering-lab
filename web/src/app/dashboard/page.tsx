@@ -3,6 +3,8 @@ import { DashboardPage } from "@/components/dashboard/dashboard-page";
 import { RoadmapCard } from "@/components/dashboard/roadmap-card";
 import { StartHere } from "@/components/dashboard/start-here";
 import { MonitorsSummary } from "@/components/monitors/monitors-summary";
+import { InventorySummary } from "@/components/tests/inventory-summary";
+import { LatestCiResult } from "@/components/tests/latest-ci-result";
 import { LatestRun, TheaterMetrics } from "@/components/theater/theater-overview";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { L } from "@/components/site/l";
@@ -15,12 +17,17 @@ export default function OverviewPage() {
       title={<L en="Overview" es="Resumen" />}
       description={
         <L
-          en="Every number here comes from a recorded Playwright run or a stored monitor check. Nothing is sample data."
-          es="Cada número aquí sale de una corrida grabada de Playwright o de una revisión guardada de un monitor. Nada son datos de ejemplo."
+          en="How many tests this app has and of which type, what the last CI run passed and failed and why, plus recorded runs and live monitors. Every number comes from the test files, CI or a stored check. Nothing is sample data."
+          es="Cuántas pruebas tiene esta app y de qué tipo, qué pasó y qué falló en la última corrida del CI y por qué, más las corridas grabadas y los monitores en vivo. Cada número sale de los archivos de prueba, del CI o de una revisión guardada. Nada son datos de ejemplo."
         />
       }
     >
       <StartHere />
+
+      <div className="grid gap-4 xl:grid-cols-2">
+        <InventorySummary />
+        <LatestCiResult />
+      </div>
 
       <TheaterMetrics />
 

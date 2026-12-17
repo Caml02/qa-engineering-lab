@@ -73,7 +73,7 @@ async function main() {
     unitReports.push({ name, report: VitestReportSchema.parse(JSON.parse(await readFile(path, "utf8"))) });
   }
   const suites: CiSuite[] = [];
-  if (unitReports.length > 0) suites.push(unitSuite(unitReports));
+  if (unitReports.length > 0) suites.push(unitSuite(unitReports, process.env.GITHUB_WORKSPACE));
   if (values.e2e && (await exists(values.e2e))) {
     suites.push(e2eSuite(PlaywrightReportSchema.parse(JSON.parse(await readFile(values.e2e, "utf8")))));
   }

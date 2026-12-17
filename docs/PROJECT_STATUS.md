@@ -25,8 +25,8 @@ _Last updated: 2026-12-17_
 | --- | --- | --- |
 | Lint | Pass | local, CI |
 | Typecheck (all packages) | Pass | local, CI |
-| Unit tests | 133 passed (results 11, monitors 29, theater 10, evidence 6, runner 6, web 71) | local, CI |
-| Build (static export) | Pass, 22 pages | local, CI, Vercel |
+| Unit tests | 149 passed (results 11, monitors 29, theater 10, evidence 9, runner 6, web 84), 5 of them integration tests | local, CI |
+| Build (static export) | Pass, 28 pages | local, CI, Vercel |
 | E2E and accessibility (desktop and mobile) | See the latest CI run | CI only (browsers are installed in CI) |
 | Monitors against the real APIs | Yes: first runs on 2026-12-16, all four monitors passed | GitHub Actions (Live Monitors workflow) |
 

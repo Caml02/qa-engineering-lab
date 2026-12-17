@@ -9,6 +9,8 @@
   "pages": [
     { "id": "landing", "path": "/", "title": "QA Engineering Lab" },
     { "id": "overview", "path": "/dashboard/", "title": "Overview" },
+    { "id": "test-inventory", "path": "/dashboard/tests/", "title": "Test inventory" },
+    { "id": "manual-tests", "path": "/dashboard/manual/", "title": "Manual tests" },
     { "id": "monitors", "path": "/dashboard/monitors/", "title": "Live Monitors" },
     { "id": "shop", "path": "/demo/", "title": "Lab Shop" },
     { "id": "cart", "path": "/demo/cart/", "title": "Cart" },

@@ -16,6 +16,7 @@ export const VitestReportSchema = z.object({
         z.object({
           fullName: z.string(),
           status: z.enum(["passed", "failed", "skipped", "pending", "todo", "disabled"]),
+          failureMessages: z.array(z.string()).nullish(),
         }),
       ),
     }),
@@ -23,11 +24,18 @@ export const VitestReportSchema = z.object({
 });
 export type VitestReport = z.infer<typeof VitestReportSchema>;
 
+export type PlaywrightTest = {
+  projectName: string;
+  status: "expected" | "unexpected" | "flaky" | "skipped";
+  /** One entry per attempt; the last one says why the test finally failed. */
+  results?: { error?: { message?: string } }[];
+};
+
 export type PlaywrightSuite = {
   title: string;
   specs?: {
     title: string;
-    tests: { projectName: string; status: "expected" | "unexpected" | "flaky" | "skipped" }[];
+    tests: PlaywrightTest[];
   }[];
   suites?: PlaywrightSuite[];
 };
@@ -42,6 +50,9 @@ const PlaywrightSuiteSchema: z.ZodType<PlaywrightSuite> = z.lazy(() =>
             z.object({
               projectName: z.string(),
               status: z.enum(["expected", "unexpected", "flaky", "skipped"]),
+              results: z
+                .array(z.object({ error: z.object({ message: z.string().optional() }).optional() }))
+                .optional(),
             }),
           ),
         }),
