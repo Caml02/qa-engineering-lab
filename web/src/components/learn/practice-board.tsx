@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { L } from "@/components/site/l";
 import { chapters, practiceQuestions } from "@/content/learn/practice";
@@ -9,6 +9,20 @@ import { Quiz } from "./quiz";
 /** ISTQB Foundation Level practice: pick a chapter, or all of them, and answer. */
 export function PracticeBoard() {
   const [chapter, setChapter] = useState<number | null>(null);
+
+  // The level check links here as #chapter-N to open that chapter.
+  useEffect(() => {
+    const fromHash = () => {
+      const id = Number(/^#chapter-(\d)$/.exec(window.location.hash)?.[1]);
+      if (chapters.some((c) => c.id === id)) setChapter(id);
+    };
+    const frame = window.requestAnimationFrame(fromHash);
+    window.addEventListener("hashchange", fromHash);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("hashchange", fromHash);
+    };
+  }, []);
   const questions = chapter === null ? practiceQuestions : practiceQuestions.filter((q) => q.chapter === chapter);
 
   return (

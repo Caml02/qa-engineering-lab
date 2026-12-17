@@ -17,7 +17,7 @@ _Last updated: 2026-12-17_
 - The repository is public, so the site reads Live Monitor results and Test Theater recordings from the `data` branch.
 - Phase 4, first part: the CI workflow publishes each run on `main` (job results, unit counts per package, end-to-end counts per browser, failed tests) to `ci/` on the `data` branch with `@qa-lab/evidence`; the Reports and Activity pages read it.
 - Phase 4, Run it yourself: the panel on the Test runs page, the `qa-lab-runner` function on Vercel (Hobby) and the Visitor run workflow. Until its keys are added it says so and offers the recordings and the local command ([RUN_IT_YOURSELF.md](RUN_IT_YOURSELF.md)).
-- Phase 4, learning: a plain-words section on the landing page, a "New here?" card on the overview, How a test works (the sign-in test line by line with a quiz), QA practice (ISTQB Foundation Level practice questions) and [LEARN_AUTOMATION.md](LEARN_AUTOMATION.md).
+- Phase 4, learning: a plain-words section on the landing page, a "New here?" card on the overview, How a test works (the sign-in test line by line with a quiz), QA practice (ISTQB Foundation Level practice questions), the QA level check (a graded exam with a score per chapter and progress kept in the browser) and [LEARN_AUTOMATION.md](LEARN_AUTOMATION.md).
 
 ## Verified
 
@@ -25,7 +25,7 @@ _Last updated: 2026-12-17_
 | --- | --- | --- |
 | Lint | Pass | local, CI |
 | Typecheck (all packages) | Pass | local, CI |
-| Unit tests | 125 passed (results 11, monitors 29, theater 10, evidence 6, runner 6, web 63) | local, CI |
+| Unit tests | 129 passed (results 11, monitors 29, theater 10, evidence 6, runner 6, web 67) | local, CI |
 | Build (static export) | Pass, 22 pages | local, CI, Vercel |
 | E2E and accessibility (desktop and mobile) | See the latest CI run | CI only (browsers are installed in CI) |
 | Monitors against the real APIs | Yes: first runs on 2026-12-16, all four monitors passed | GitHub Actions (Live Monitors workflow) |
