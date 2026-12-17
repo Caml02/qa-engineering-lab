@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { DashboardPage } from "@/components/dashboard/dashboard-page";
 import { RoadmapCard } from "@/components/dashboard/roadmap-card";
+import { StartHere } from "@/components/dashboard/start-here";
 import { MonitorsSummary } from "@/components/monitors/monitors-summary";
 import { LatestRun, TheaterMetrics } from "@/components/theater/theater-overview";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -19,6 +20,8 @@ export default function OverviewPage() {
         />
       }
     >
+      <StartHere />
+
       <TheaterMetrics />
 
       <div className="grid gap-4 xl:grid-cols-5">

@@ -75,6 +75,8 @@ Each spec runs in two projects: `chromium` (desktop) and `mobile` (Pixel 7 viewp
 | S-008 | `tests/e2e/specs/shop.spec.ts` | Three wrong passwords lock sign-in, the lock survives a reload, and after a reset the right password works | active |
 | L-001 | `tests/e2e/specs/lab.spec.ts` | The Lab page lists all eight scenarios with steps, the local command and a by-hand link | active |
 | L-002 | `tests/e2e/specs/lab.spec.ts` | Run on the site opens Run it yourself with that scenario picked | active |
+| O-001 | `tests/e2e/specs/orientation.spec.ts` | The landing page explains the lab in plain words, defines four terms and links to the store, the runs and the scenarios | active |
+| O-002 | `tests/e2e/specs/orientation.spec.ts` | The dashboard overview points a first-time visitor to the scenarios, the runs and Lab Shop | active |
 | R-001 | `tests/e2e/specs/responsive.spec.ts` | Each approved page at phone, tablet and desktop sizes: HTTP 200, title, one h1, nothing past the right edge, image alt text, menu or dashboard link visible, screenshot, no console errors | active |
 | R-002 | `tests/e2e/specs/responsive.spec.ts` | The base URL guard only accepts localhost and this project's Vercel site, and page entries must be site paths | active |
 | T-001 | `tests/e2e/specs/theater.spec.ts` | Test Theater opens on the newest run with the failing test first, its error and console errors | active |
@@ -84,7 +86,7 @@ Each spec runs in two projects: `chromium` (desktop) and `mobile` (Pixel 7 viewp
 | T-005 | `tests/e2e/specs/theater.spec.ts` | The overview computes its metrics and latest run from the recorded runs and links to the recording | active |
 | T-006 | `tests/e2e/specs/theater.spec.ts` | Test cases lists each test of the latest run with its result | active |
 | T-007 | `tests/e2e/specs/ci.spec.ts` | Reports shows the newest run on main: commit link, job results, each suite's counts per package or browser, failed tests, the CI run link, no serious axe violations | active |
-| V-001 | `tests/e2e/specs/run-it-yourself.spec.ts` | Run it yourself stays off until the function is set up | active |
+| V-001 | `tests/e2e/specs/run-it-yourself.spec.ts` | While Run it yourself is off, it says so and offers the recordings and the local command for the picked test | active |
 | V-002 | `tests/e2e/specs/run-it-yourself.spec.ts` | Run it yourself sends only the chosen test id and a human-check token, then links to the recording marked as started by a visitor | active |
 | V-003 | `tests/e2e/specs/run-it-yourself.spec.ts` | A refusal is explained and links to the run already going | active |
 | T-008 | `tests/e2e/specs/ci.spec.ts` | Activity lists each run on main, newest first, with its status and commit | active |

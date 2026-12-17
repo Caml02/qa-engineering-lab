@@ -14,7 +14,7 @@ Nothing a visitor sends becomes a command: the test id is checked against the li
 
 ## Switching it on (maintainer)
 
-The function says "Not switched on yet" until all three values below are set. Keys never go in the repository, an issue or a chat.
+Until all three values below are set, the panel says it is not switched on yet and offers the recorded runs and the `pnpm lab:run <id>` command for the picked test instead. Keys never go in the repository, an issue or a chat.
 
 1. **Turnstile (free).** In the Cloudflare dashboard, open Turnstile, add a widget named `QA Engineering Lab`, hostname `qa-engineering-lab.vercel.app`, mode Managed. Copy the site key and the secret key.
 2. **GitHub token.** In GitHub, Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token. Repository access: only `Caml02/qa-engineering-lab`. Permissions: Actions, read and write (Metadata read is added by GitHub). Pick an expiration and note it.

@@ -17,13 +17,17 @@ const fakeTurnstile = `window.turnstile = {
 };`;
 
 test.describe("Run it yourself", () => {
-  test("stays off until the function is set up", async ({ page }) => {
+  test("while it is off, explains why and offers the recordings and the local command", async ({ page }) => {
     await page.goto("/dashboard/runs/");
     const panel = page.getByTestId("run-it-yourself");
     await expect(panel.getByRole("heading", { name: "Run it yourself" })).toBeVisible();
-    await expect(page.getByTestId("runner-status")).toContainText("Not switched on yet.");
-    await expect(panel.getByRole("button", { name: "Run this test" })).toBeDisabled();
+    await expect(page.getByTestId("runner-status")).toContainText("isn't switched on yet");
+    await expect(panel.getByRole("button", { name: "Run this test" })).toHaveCount(0);
     await expect(panel.getByRole("radio")).toHaveCount(8);
+    const command = page.getByTestId("local-command");
+    await expect(command).toContainText("pnpm lab:run search");
+    await panel.getByRole("radio", { name: "Three wrong passwords lock the sign-in" }).check();
+    await expect(command).toContainText("pnpm lab:run lockout");
   });
 
   test("sends only the chosen test id and a human-check token, then opens the recording", async ({ page }) => {

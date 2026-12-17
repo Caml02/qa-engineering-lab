@@ -60,8 +60,8 @@ export function Hero({ phaseLabel }: { phaseLabel: Text }) {
             className="max-w-xl text-lg text-pretty text-muted-foreground"
           >
             <L
-              en={site.description}
-              es="Un laboratorio de QA de código abierto: pruebas end-to-end con Playwright, pruebas de API, monitores sintéticos y evidencia del CI, publicados en un dashboard público."
+              en="A practice online store, automated tests that use it like a real shopper, and a public dashboard where every run is recorded and shown, failures included."
+              es="Una tienda en línea de práctica, pruebas automáticas que la usan como un cliente real y un dashboard público donde cada corrida queda grabada y a la vista, incluidas las fallas."
             />
           </motion.p>
           <motion.div

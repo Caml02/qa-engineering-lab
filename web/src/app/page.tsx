@@ -5,6 +5,7 @@ import {
   FinalCta,
   PillarsSection,
   PipelineSection,
+  PlainWordsSection,
   StackSection,
 } from "@/components/landing/sections";
 import { SiteFooter, SiteHeader } from "@/components/site/site-header";
@@ -25,6 +26,7 @@ export default function HomePage() {
       <SiteHeader floating />
       <main id="main">
         <Hero phaseLabel={phaseLabel} />
+        <PlainWordsSection />
         <PillarsSection />
         <PipelineSection />
         <CaseStudiesSection studies={getCaseStudies()} />

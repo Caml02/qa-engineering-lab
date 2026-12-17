@@ -1,9 +1,152 @@
 import Link from "next/link";
-import { ArrowRight, Eye, PlayCircle, Radar, ShieldCheck } from "lucide-react";
+import {
+  ArrowRight,
+  Eye,
+  FlaskConical,
+  ListChecks,
+  PlayCircle,
+  Radar,
+  ShieldCheck,
+  ShoppingBag,
+  Bot,
+  Video,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { L } from "@/components/site/l";
 import type { Text } from "@/lib/i18n";
 import { SectionHeading } from "./section-heading";
+
+const plainSteps: { icon: typeof PlayCircle; title: Text; text: Text }[] = [
+  {
+    icon: ShoppingBag,
+    title: { en: "A practice store", es: "Una tienda de práctica" },
+    text: {
+      en: "Lab Shop is a small online store made only to be tested. Nothing is sold and nothing is charged.",
+      es: "Lab Shop es una tienda en línea pequeña hecha solo para probarse. No se vende ni se cobra nada.",
+    },
+  },
+  {
+    icon: Bot,
+    title: { en: "Tests that act like a shopper", es: "Pruebas que actúan como un cliente" },
+    text: {
+      en: "Scripts open a real browser, then search, sign in, fill the cart and check out, and confirm the store did the right thing at every step.",
+      es: "Unos scripts abren un navegador real, buscan, inician sesión, llenan el carrito y pagan, y confirman que la tienda hizo lo correcto en cada paso.",
+    },
+  },
+  {
+    icon: Video,
+    title: { en: "Proof you can watch", es: "Pruebas que puedes ver" },
+    text: {
+      en: "Every run is recorded with video and each step, and the dashboard publishes the result as it came out, failures included.",
+      es: "Cada corrida se graba con video y cada paso, y el dashboard publica el resultado tal como salió, incluidas las fallas.",
+    },
+  },
+];
+
+const glossary: { term: Text; meaning: Text }[] = [
+  {
+    term: { en: "End-to-end test", es: "Prueba end-to-end" },
+    meaning: {
+      en: "A script that uses the site the way a person would, from start to finish.",
+      es: "Un script que usa el sitio como lo haría una persona, de principio a fin.",
+    },
+  },
+  {
+    term: { en: "Trace", es: "Trace" },
+    meaning: {
+      en: "A step-by-step record of a run: each click, what the page showed and what it loaded.",
+      es: "Un registro paso a paso de una corrida: cada clic, lo que mostró la página y lo que cargó.",
+    },
+  },
+  {
+    term: { en: "Monitor", es: "Monitor" },
+    meaning: {
+      en: "A check that runs on a schedule against a live service and keeps its history.",
+      es: "Una revisión que corre con horario contra un servicio en vivo y guarda su historial.",
+    },
+  },
+  {
+    term: { en: "CI", es: "CI" },
+    meaning: {
+      en: "Continuous integration: checks that run by themselves on every change to the code.",
+      es: "Integración continua: revisiones que corren solas con cada cambio al código.",
+    },
+  },
+];
+
+const tours: { href: string; icon: typeof PlayCircle; label: Text }[] = [
+  { href: "/demo/", icon: FlaskConical, label: { en: "Try the store", es: "Probar la tienda" } },
+  { href: "/dashboard/runs/", icon: PlayCircle, label: { en: "Watch a recorded run", es: "Ver una corrida grabada" } },
+  { href: "/dashboard/lab/", icon: ListChecks, label: { en: "See the scenarios", es: "Ver los escenarios" } },
+];
+
+/** What the lab is, in plain words, for a visitor who does not work in QA. */
+export function PlainWordsSection() {
+  return (
+    <section aria-labelledby="plain-title" className="border-b py-20" data-testid="plain-words">
+      <div className={shell}>
+        <SectionHeading
+          id="plain-title"
+          index="01"
+          eyebrow={{ en: "In plain words", es: "En palabras simples" }}
+          title={{
+            en: "What you are looking at",
+            es: "Qué estás viendo",
+          }}
+          intro={{
+            en: "This is a working example of how software gets tested before people use it. Three pieces fit together:",
+            es: "Es un ejemplo funcionando de cómo se prueba el software antes de que la gente lo use. Son tres piezas que encajan:",
+          }}
+        />
+        <ol className="mt-12 grid gap-px overflow-hidden rounded-xl border bg-border md:grid-cols-3">
+          {plainSteps.map(({ icon: Icon, title, text }, i) => (
+            <li key={title.en} className="flex flex-col gap-3 bg-background p-6">
+              <div className="flex items-center justify-between">
+                <Icon className="size-5 text-brand" aria-hidden="true" />
+                <span className="font-mono text-xs text-muted-foreground" aria-hidden="true">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+              </div>
+              <h3 className="font-semibold">
+                <L {...title} />
+              </h3>
+              <p className="text-sm text-muted-foreground">
+                <L {...text} />
+              </p>
+            </li>
+          ))}
+        </ol>
+        <div className="mt-6 flex flex-wrap gap-3">
+          {tours.map(({ href, icon: Icon, label }) => (
+            <Button key={href} asChild variant="outline">
+              <Link href={href}>
+                <Icon aria-hidden="true" />
+                <L {...label} />
+              </Link>
+            </Button>
+          ))}
+        </div>
+        <div className="mt-12 rounded-xl border bg-card/40 p-6">
+          <h3 className="font-mono text-xs tracking-widest text-muted-foreground uppercase">
+            <L en="Words you will see" es="Palabras que verás" />
+          </h3>
+          <dl className="mt-4 grid gap-x-8 gap-y-4 sm:grid-cols-2">
+            {glossary.map(({ term, meaning }) => (
+              <div key={term.en} className="flex flex-col gap-1">
+                <dt className="font-medium">
+                  <L {...term} />
+                </dt>
+                <dd className="text-sm text-muted-foreground">
+                  <L {...meaning} />
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+    </section>
+  );
+}
 
 const pillars: { icon: typeof PlayCircle; title: Text; text: Text }[] = [
   {
@@ -49,7 +192,7 @@ export function PillarsSection() {
       <div className={shell}>
         <SectionHeading
           id="inside-title"
-          index="01"
+          index="02"
           eyebrow={{ en: "Inside the lab", es: "Dentro del laboratorio" }}
           title={{
             en: "A QA practice you can inspect",
@@ -139,7 +282,7 @@ export function PipelineSection() {
       <div className={shell}>
         <SectionHeading
           id="pipeline-title"
-          index="02"
+          index="03"
           eyebrow={{ en: "How it works", es: "Cómo funciona" }}
           title={{
             en: "From a push to public evidence",
@@ -189,7 +332,7 @@ export function StackSection() {
       <div className={shell}>
         <SectionHeading
           id="stack-title"
-          index="04"
+          index="05"
           eyebrow={{ en: "Stack", es: "Herramientas" }}
           title={{
             en: "Built and tested with",

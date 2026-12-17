@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ExternalLink, FlaskConical, Loader2 } from "lucide-react";
+import { ExternalLink, FlaskConical, Loader2, Terminal } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { L } from "@/components/site/l";
 import { useLocale } from "@/components/site/use-preferences";
@@ -121,6 +121,8 @@ export function RunItYourself() {
   }, [started]);
 
   const ready = status?.configured === true && !status.activeRunUrl && status.remaining !== 0 && !status.error;
+  // Switched off or out of reach: say so, and offer the recordings and the local command instead.
+  const off = status?.configured === false || status?.configured === "unreachable";
   const busyPhase = phase.name === "verifying" || phase.name === "starting";
 
   async function run() {
@@ -172,7 +174,10 @@ export function RunItYourself() {
         </p>
       </div>
 
-      <fieldset className="flex flex-col gap-2" disabled={!ready || busyPhase || phase.name === "started"}>
+      <fieldset
+        className="flex flex-col gap-2"
+        disabled={(!ready && !off) || busyPhase || phase.name === "started"}
+      >
         <legend className="sr-only">
           <L en="Test to run" es="Prueba a correr" />
         </legend>
@@ -191,15 +196,45 @@ export function RunItYourself() {
         ))}
       </fieldset>
 
-      <div className="flex flex-wrap items-center gap-3">
-        <Button type="button" onClick={run} disabled={!ready || busyPhase || phase.name === "started"}>
-          {busyPhase ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : null}
-          <L en="Run this test" es="Correr esta prueba" />
-        </Button>
-        <p className="text-sm text-muted-foreground" aria-live="polite" data-testid="runner-status">
-          <StatusLine status={status} />
-        </p>
-      </div>
+      {off ? (
+        <div className="flex flex-col gap-3 rounded-lg border border-dashed p-4" data-testid="runner-offline">
+          <p className="text-sm" aria-live="polite" data-testid="runner-status">
+            <StatusLine status={status} />
+          </p>
+          <ol className="flex list-decimal flex-col gap-3 pl-5 text-sm text-muted-foreground">
+            <li>
+              <L
+                en="Watch a recorded run of the Lab Shop tests below: the video, every step and its trace."
+                es="Mira abajo una corrida grabada de las pruebas de Lab Shop: el video, cada paso y su trace."
+              />
+            </li>
+            <li className="flex flex-col gap-2">
+              <span className="flex items-center gap-2">
+                <Terminal className="size-4" aria-hidden="true" />
+                <L
+                  en="Or run the test you picked on your own computer, in a browser you can see:"
+                  es="O corre en tu computadora la prueba que elegiste, en un navegador que puedes ver:"
+                />
+              </span>
+              <pre className="overflow-x-auto rounded-md border bg-muted/50 px-3 py-2 font-mono text-xs text-foreground">
+                <code data-testid="local-command">
+                  {`git clone ${site.repoUrl}\ncd qa-engineering-lab\npnpm install\npnpm lab:run ${test}`}
+                </code>
+              </pre>
+            </li>
+          </ol>
+        </div>
+      ) : (
+        <div className="flex flex-wrap items-center gap-3">
+          <Button type="button" onClick={run} disabled={!ready || busyPhase || phase.name === "started"}>
+            {busyPhase ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : null}
+            <L en="Run this test" es="Correr esta prueba" />
+          </Button>
+          <p className="text-sm text-muted-foreground" aria-live="polite" data-testid="runner-status">
+            <StatusLine status={status} />
+          </p>
+        </div>
+      )}
 
       <div ref={widget} data-testid="human-check" />
 
@@ -261,8 +296,19 @@ function ActionsLink({ href }: { href: string }) {
 function StatusLine({ status }: { status: RunnerStatus | null }) {
   if (status === null) return <L en="Checking the run service…" es="Revisando el servicio de corridas…" />;
   if (status.configured === "unreachable")
-    return <L en="The run service can't be reached right now." es="El servicio de corridas no responde ahora." />;
-  if (status.configured === false) return <L en="Not switched on yet." es="Aún no está activado." />;
+    return (
+      <L
+        en="Starting a test from the site isn't available right now. Meanwhile:"
+        es="Iniciar una prueba desde el sitio no está disponible ahora. Mientras tanto:"
+      />
+    );
+  if (status.configured === false)
+    return (
+      <L
+        en="Starting a test from the site isn't switched on yet. Meanwhile:"
+        es="Iniciar una prueba desde el sitio aún no está activado. Mientras tanto:"
+      />
+    );
   if (status.error) return <L en="GitHub can't be reached right now." es="GitHub no responde ahora." />;
   if (status.activeRunUrl) {
     return (

@@ -24,7 +24,7 @@ export function CaseStudiesSection({ studies }: { studies: CaseStudy[] }) {
       <div className="mx-auto max-w-6xl px-6">
         <SectionHeading
           id="case-studies-title"
-          index="03"
+          index="04"
           eyebrow={{ en: "Work", es: "Trabajo" }}
           title={{ en: "Case studies", es: "Casos de estudio" }}
           intro={{
