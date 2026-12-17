@@ -81,9 +81,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          mkdir -p web
+          mkdir -p web runner
           printf '{\n  "git": { "deploymentEnabled": { "data": false } }\n}\n' > web/vercel.json
-          git add -A theater web/vercel.json
+          cp web/vercel.json runner/vercel.json
+          git add -A theater web/vercel.json runner/vercel.json
           # Videos and traces would pile up in history, so the branch is rewritten as a
           # single commit holding only the current files. Nothing else lives on it.
           git commit -q -m "data: Test Theater run $GITHUB_RUN_ID" || true

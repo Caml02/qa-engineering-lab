@@ -49,10 +49,11 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # The data branch holds no site. Vercel reads web/vercel.json from each commit,
-          # so this file stops it from trying to deploy the branch every three hours.
-          mkdir -p web
+          # so this file (and its copy for the runner project) stops it from deploying the branch.
+          mkdir -p web runner
           printf '{\n  "git": { "deploymentEnabled": { "data": false } }\n}\n' > web/vercel.json
-          git add monitors web/vercel.json
+          cp web/vercel.json runner/vercel.json
+          git add monitors web/vercel.json runner/vercel.json
           if git diff --cached --quiet; then
             echo "Nothing to save."
             exit 0

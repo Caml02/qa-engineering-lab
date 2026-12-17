@@ -173,9 +173,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          mkdir -p web
+          mkdir -p web runner
           printf '{\n  "git": { "deploymentEnabled": { "data": false } }\n}\n' > web/vercel.json
-          git add -A ci web/vercel.json
+          cp web/vercel.json runner/vercel.json
+          git add -A ci web/vercel.json runner/vercel.json
           git commit -q -m "data: CI evidence $GITHUB_RUN_ID" || true
           squashed=$(git commit-tree "HEAD^{tree}" -m "data: monitors, Test Theater and CI evidence, $(date -u +%Y-%m-%dT%H:%MZ)")
           if [ -n "${DATA_SHA:-}" ]; then
