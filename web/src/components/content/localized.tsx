@@ -44,7 +44,7 @@ const components: PortableTextComponents = {
   },
   types: {
     codeBlock: ({ value }: { value: { code: string; language?: string | null } }) => (
-      <pre className="overflow-x-auto rounded-lg border bg-muted/50 p-4 text-sm">
+      <pre tabIndex={0} className="overflow-x-auto rounded-lg border bg-muted/50 p-4 text-sm">
         <code data-language={value.language ?? undefined}>{value.code}</code>
       </pre>
     ),

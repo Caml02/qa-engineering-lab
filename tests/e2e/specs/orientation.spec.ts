@@ -19,7 +19,7 @@ test.describe("First visit", () => {
     const start = page.getByTestId("start-here");
     await expect(start.getByRole("heading", { name: "New here? Start with these three" })).toBeVisible();
     await expect(start.getByRole("link")).toHaveCount(3);
-    await start.getByRole("link", { name: /Lab Shop/ }).click();
+    await start.getByRole("link", { name: /^Lab Shop/ }).click();
     await expect(page).toHaveURL(/\/demo\/$/);
   });
 });

@@ -62,7 +62,7 @@ export function LabBoard() {
             es: "Clona el repositorio, instala y corre cualquier escenario en un navegador visible, con su video y trace.",
           }}
         >
-          <pre className="overflow-x-auto rounded-md border bg-muted/50 px-3 py-2 font-mono text-xs">
+          <pre tabIndex={0} className="overflow-x-auto rounded-md border bg-muted/50 px-3 py-2 font-mono text-xs">
             <code>{"pnpm install\npnpm lab:run"}</code>
           </pre>
         </Way>

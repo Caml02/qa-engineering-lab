@@ -216,7 +216,10 @@ export function RunItYourself() {
                   es="O corre en tu computadora la prueba que elegiste, en un navegador que puedes ver:"
                 />
               </span>
-              <pre className="overflow-x-auto rounded-md border bg-muted/50 px-3 py-2 font-mono text-xs text-foreground">
+              <pre
+                tabIndex={0}
+                className="overflow-x-auto rounded-md border bg-muted/50 px-3 py-2 font-mono text-xs text-foreground"
+              >
                 <code data-testid="local-command">
                   {`git clone ${site.repoUrl}\ncd qa-engineering-lab\npnpm install\npnpm lab:run ${test}`}
                 </code>
