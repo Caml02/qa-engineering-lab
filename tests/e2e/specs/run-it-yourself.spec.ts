@@ -23,7 +23,7 @@ test.describe("Run it yourself", () => {
     await expect(panel.getByRole("heading", { name: "Run it yourself" })).toBeVisible();
     await expect(page.getByTestId("runner-status")).toContainText("Not switched on yet.");
     await expect(panel.getByRole("button", { name: "Run this test" })).toBeDisabled();
-    await expect(panel.getByRole("radio")).toHaveCount(5);
+    await expect(panel.getByRole("radio")).toHaveCount(8);
   });
 
   test("sends only the chosen test id and a human-check token, then opens the recording", async ({ page }) => {

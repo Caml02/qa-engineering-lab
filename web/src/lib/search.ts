@@ -68,6 +68,14 @@ export const searchIndex: SearchEntry[] = [
     keywords: "form formulario",
   },
   {
+    id: "shop-sign-in",
+    title: { en: "Sign in", es: "Iniciar sesión" },
+    description: { en: "The demo account, with a lock after three wrong passwords.", es: "La cuenta de demostración, con bloqueo tras tres contraseñas incorrectas." },
+    href: "/demo/login/",
+    group: shop,
+    keywords: "login log in password contraseña lockout bloqueo account cuenta",
+  },
+  {
     id: "doc-strategy",
     title: { en: "Testing strategy", es: "Estrategia de pruebas" },
     description: { en: "How the lab decides what to test and with which tool.", es: "Cómo decide el laboratorio qué probar y con qué herramienta." },

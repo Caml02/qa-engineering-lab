@@ -17,6 +17,9 @@ on:
           - stock-limit
           - full-order
           - quantity-menu
+          - sign-in
+          - wrong-password
+          - lockout
 
 permissions:
   contents: read
@@ -51,6 +54,9 @@ jobs:
             stock-limit) TITLE="the cart stops at the stock limit and the header count follows it" ;;
             full-order) TITLE="a full order: cart, coupon, free shipping and checkout" ;;
             quantity-menu) TITLE="the cart can be changed with the quantity menu" ;;
+            sign-in) TITLE="a shopper signs in with the demo account" ;;
+            wrong-password) TITLE="a wrong password is refused and says how many tries are left" ;;
+            lockout) TITLE="three wrong passwords lock the sign-in" ;;
             *) echo "::error::Unknown test id"; exit 1 ;;
           esac
           echo "TEST_TITLE=$TITLE" >> "$GITHUB_ENV"

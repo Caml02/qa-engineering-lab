@@ -31,8 +31,10 @@ Status values: **active** (runs in CI), **planned** (written in the roadmap, not
 | U-021 | `web/src/lib/theater.test.ts` | Test Theater files are only shown when they match the schema; file and trace links; failures listed first | active |
 | U-022 | `packages/theater/src/convert.test.ts` | A Playwright JSON report becomes a Test Theater run: final attempt, nested steps, errors without terminal colors, console errors, artifact paths | active |
 | U-023 | `packages/theater/src/publish.test.ts` | Publishing copies files, drops missing ones, keeps only the newest runs and recovers from a broken index | active |
+| U-031 | `web/src/lib/demo-account.test.ts` | Lab Shop demo account: signs in ignoring email case and spaces, counts wrong passwords and locks after three, a malformed email or empty password is not a try, a sign-in clears earlier tries, stored state is read defensively | active |
+| U-032 | `web/src/content/scenarios.test.ts` | The Lab page shows every visitor test once with steps, and `pnpm lab:run` offers the same ids and titles as the site | active |
 | U-024 | `web/src/lib/content/content.test.ts` | Case studies as code: the Markdown subset becomes rich-text blocks, only https and site links become links, every shipped case study loads in both languages, and a missing field, missing translation or bad folder name stops the build with the problem named | active |
-| U-030 | `web/src/lib/runner.test.ts` | Run it yourself on the page offers the same five tests as the function and the workflow, reads the function's status, explains each refusal, and finds the visitor's recording | active |
+| U-030 | `web/src/lib/runner.test.ts` | Run it yourself on the page offers the same eight tests as the function and the workflow, reads the function's status, explains each refusal, and finds the visitor's recording | active |
 | U-029 | `runner/test/run.test.ts` | The Run it yourself function: off until its keys exist and never shows a secret; starts the workflow only with an approved test id after a valid human check from the lab's own site; one run at a time and six per hour; same list as the workflow and the Lab Shop spec | active |
 | U-028 | `web/src/lib/ci.test.ts` | CI evidence loads only when it matches the schema; counts, short commit and the CI run link are formatted for the Reports and Activity pages; a run with a cancelled job and no failure reads as incomplete, not failed | active |
 | U-027 | `packages/evidence/src/convert.test.ts` | Vitest and Playwright JSON reports become CI evidence: counts per package and per browser, failed test names, pass only when every job passed, UTC start times, newest runs kept | active |
@@ -68,6 +70,11 @@ Each spec runs in two projects: `chromium` (desktop) and `mobile` (Pixel 7 viewp
 | S-003 | `tests/e2e/specs/shop.spec.ts` | The cart stops at the stock limit and survives a reload | active |
 | S-004 | `tests/e2e/specs/shop.spec.ts` | Full order: totals, invalid and valid coupon, free-shipping threshold, checkout validation with focus on the first error, confirmation | active |
 | S-005 | `tests/e2e/specs/shop.spec.ts` | Quantity menu updates the subtotal and the header count | active |
+| S-006 | `tests/e2e/specs/shop.spec.ts` | Sign in with the demo account read from the page; the header shows the account after a reload; sign out | active |
+| S-007 | `tests/e2e/specs/shop.spec.ts` | An incomplete email is caught; a wrong password is refused and says 2 tries are left | active |
+| S-008 | `tests/e2e/specs/shop.spec.ts` | Three wrong passwords lock sign-in, the lock survives a reload, and after a reset the right password works | active |
+| L-001 | `tests/e2e/specs/lab.spec.ts` | The Lab page lists all eight scenarios with steps, the local command and a by-hand link | active |
+| L-002 | `tests/e2e/specs/lab.spec.ts` | Run on the site opens Run it yourself with that scenario picked | active |
 | R-001 | `tests/e2e/specs/responsive.spec.ts` | Each approved page at phone, tablet and desktop sizes: HTTP 200, title, one h1, nothing past the right edge, image alt text, menu or dashboard link visible, screenshot, no console errors | active |
 | R-002 | `tests/e2e/specs/responsive.spec.ts` | The base URL guard only accepts localhost and this project's Vercel site, and page entries must be site paths | active |
 | T-001 | `tests/e2e/specs/theater.spec.ts` | Test Theater opens on the newest run with the failing test first, its error and console errors | active |

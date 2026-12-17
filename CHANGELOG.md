@@ -6,6 +6,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Changed
 
+- The top bar keeps only Dashboard and GitHub; Lab Shop is reached from the dashboard's new Scenarios page.
 - The landing page presents the lab in numbered sections on a dark, technical layout: a hero with a terminal card of the commands the lab runs, what is inside, how a push becomes public evidence, the case studies, the stack and the roadmap.
 - Content as code: case studies are Markdown and JSON files in the repository, shown as a section of the landing page (ADR 0011). The Sanity Studio, the Case studies list and the empty Blog are removed, and the top bar no longer links to them.
 
@@ -13,6 +14,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
+- Scenarios: a dashboard page under Lab that shows every Lab Shop test with what it proves and its steps, and three ways to run it: by hand, on the site (Run it yourself, with that test picked) or locally with `pnpm lab:run <id>`, which records it in a visible browser.
+- Lab Shop sign-in with a demo account printed on the page, a wrong-password message with the tries left and a lock after three wrong passwords, plus three end-to-end tests for it that visitors can also start.
 - Run it yourself: visitors pick one of five Lab Shop tests on the Test runs page and watch GitHub Actions record it. A Vercel Function (`runner/`) checks a Turnstile token and an hourly limit and starts the Visitor run workflow; it stays off until the maintainer adds its keys.
 - CI evidence: after every push to `main`, the CI workflow publishes its unit and end-to-end results to the `data` branch (`@qa-lab/evidence`), and the Reports and Activity pages show them, failures included.
 - Overview metrics (pass rate, tests executed, flaky tests, median duration) and its Test Theater card now come from the recorded runs; Test cases lists each test with its latest result.

@@ -32,6 +32,21 @@ export const visitorTests = [
     title: "the cart can be changed with the quantity menu",
     label: { en: "Change the cart with the quantity menu", es: "Cambiar el carrito con el menú de cantidad" },
   },
+  {
+    id: "sign-in",
+    title: "a shopper signs in with the demo account",
+    label: { en: "Sign in with the demo account", es: "Iniciar sesión con la cuenta de demostración" },
+  },
+  {
+    id: "wrong-password",
+    title: "a wrong password is refused and says how many tries are left",
+    label: { en: "A wrong password is refused", es: "Una contraseña incorrecta se rechaza" },
+  },
+  {
+    id: "lockout",
+    title: "three wrong passwords lock the sign-in",
+    label: { en: "Three wrong passwords lock the sign-in", es: "Tres contraseñas incorrectas bloquean el acceso" },
+  },
 ] as const satisfies readonly { id: string; title: string; label: Text }[];
 
 export type VisitorTestId = (typeof visitorTests)[number]["id"];

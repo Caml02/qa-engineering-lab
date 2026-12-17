@@ -11,6 +11,7 @@ _Last updated: 2026-12-17_
 - Site live on Vercel (Hobby plan): https://qa-engineering-lab.vercel.app
 - Phase 2: `@qa-lab/results` schema, four monitors with contract, freshness and latency assertions, the scheduled workflow, and the Live Monitors page and overview card. All four monitors passed against the real APIs on 2026-12-16.
 - Site-wide: English and Spanish, light and dark themes, and a search box (Ctrl+K) in every top bar.
+- Scenarios: the dashboard's Lab section lists the eight Lab Shop tests (search, stock, checkout and the new demo sign-in, wrong password and lockout) with their steps; each runs by hand, on the site through Run it yourself, or locally with `pnpm lab:run <id>`.
 - Content as code: case studies are files in `web/src/content/case-studies`, shown as a section of the landing page and at `/work/<slug>/` (ADR 0011). The first one, about this lab, is published. Sanity and the Studio were removed.
 - Phase 3: Lab Shop (a demo store), a Playwright suite against it with page objects and steps, responsive checks of approved pages at three sizes, `@qa-lab/theater` (Playwright JSON report to Test Theater run), the Test Theater workflow, the Test runs page, and the Overview and Test cases pages built from the recorded runs. The first recorded run (2026-12-16) passed 5 of 5.
 - The repository is public, so the site reads Live Monitor results and Test Theater recordings from the `data` branch.

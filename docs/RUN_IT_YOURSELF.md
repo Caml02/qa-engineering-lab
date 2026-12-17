@@ -5,9 +5,9 @@ The **Run it yourself** panel on the Test runs page lets a visitor pick one Lab 
 ## How it works
 
 1. The page asks the function (`runner/api/run.ts`, Vercel project `qa-lab-runner`, Hobby plan) whether it is switched on and how many visitor runs are left this hour.
-2. The visitor picks a test from a fixed list of five and passes a Cloudflare Turnstile check.
+2. The visitor picks a test from a fixed list of eight and passes a Cloudflare Turnstile check.
 3. The function verifies the Turnstile token with Cloudflare (it must come from the lab's own site, with the action `run-test`), refuses while another visitor run is going or when six have started in the last hour, and starts `.github/workflows/visitor-run.yml` with the test id.
-4. The workflow accepts only the same five ids (GitHub rejects anything else), records the test with video and trace, and publishes it to Test Theater, marked "Started by a visitor".
+4. The workflow accepts only the same eight ids (GitHub rejects anything else), records the test with video and trace, and publishes it to Test Theater, marked "Started by a visitor".
 5. The page waits for the recording and links to it. The live log is public on GitHub Actions while it runs.
 
 Nothing a visitor sends becomes a command: the test id is checked against the list three times (page, function, workflow) and mapped to a test title inside the workflow. See [ADR 0006](adr/0006-visitors-run-approved-tests.md).

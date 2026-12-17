@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { FlaskConical, ShoppingCart } from "lucide-react";
+import { FlaskConical, ShoppingCart, UserRound } from "lucide-react";
 import { cartTotals } from "@/lib/demo-shop";
 import { useCart } from "./use-cart";
+import { useAccount } from "./use-account";
 import { L } from "@/components/site/l";
 import { useLocale } from "@/components/site/use-preferences";
 import { SiteControls } from "@/components/site/site-controls";
@@ -12,6 +13,7 @@ export function ShopHeader() {
   const { cart } = useCart();
   const { itemCount } = cartTotals(cart);
   const { locale } = useLocale();
+  const { account } = useAccount();
   return (
     <header className="border-b bg-card/40">
       <p className="bg-warning/15 px-4 py-1.5 text-center text-xs text-foreground">
@@ -30,6 +32,10 @@ export function ShopHeader() {
             <L en="Dashboard" es="Dashboard" />
           </Link>
           <SiteControls />
+          <Link href="/demo/login/" className="inline-flex items-center gap-1.5 text-muted-foreground hover:text-foreground">
+            <UserRound className="size-4" aria-hidden="true" />
+            {account.signedIn ? <L en="Account" es="Cuenta" /> : <L en="Sign in" es="Iniciar sesión" />}
+          </Link>
           <Link href="/demo/cart/" className="inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 hover:bg-accent">
             <ShoppingCart className="size-4" aria-hidden="true" />
             <L en="Cart" es="Carrito" />

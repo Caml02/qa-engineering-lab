@@ -17,7 +17,16 @@ export const WORKFLOW = "visitor-run.yml";
 export const MAX_RUNS_PER_HOUR = 6;
 export const ALLOWED_ORIGINS = ["https://qa-engineering-lab.vercel.app"];
 /** Must match the choice list in .github/workflows/visitor-run.yml (checked by a unit test). */
-export const ALLOWED_TESTS = ["search", "sold-out", "stock-limit", "full-order", "quantity-menu"] as const;
+export const ALLOWED_TESTS = [
+  "search",
+  "sold-out",
+  "stock-limit",
+  "full-order",
+  "quantity-menu",
+  "sign-in",
+  "wrong-password",
+  "lockout",
+] as const;
 export type AllowedTest = (typeof ALLOWED_TESTS)[number];
 
 type Env = Partial<

@@ -42,6 +42,7 @@ pnpm --filter e2e exec playwright install --with-deps chromium
 pnpm test:e2e            # E2E against the static export (run pnpm build first)
 pnpm --filter e2e report # open the HTML report
 pnpm monitors --out tmp/monitors # run the Live Monitors once against the real APIs
+pnpm lab:run             # list the Lab Shop scenarios; pnpm lab:run sign-in runs one in a visible browser
 ```
 
 ## Repository layout

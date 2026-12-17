@@ -15,6 +15,7 @@
     "test": "pnpm -r --filter \"!e2e\" test",
     "test:e2e": "pnpm --filter e2e test",
     "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm build",
-    "monitors": "pnpm --filter @qa-lab/monitors monitors"
+    "monitors": "pnpm --filter @qa-lab/monitors monitors",
+    "lab:run": "node tests/e2e/lab-run.mjs"
   }
 }

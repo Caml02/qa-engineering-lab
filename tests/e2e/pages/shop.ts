@@ -108,3 +108,36 @@ export class CheckoutPage {
     await this.form.getByRole("button", { name: "Place order" }).click();
   }
 }
+
+export class SignInPage {
+  readonly form: Locator;
+  readonly email: Locator;
+  readonly password: Locator;
+  readonly alert: Locator;
+
+  constructor(readonly page: Page) {
+    this.form = page.getByRole("form", { name: "Sign in" });
+    this.email = this.form.getByLabel("Email");
+    this.password = this.form.getByLabel("Password");
+    this.alert = this.form.getByRole("alert");
+  }
+
+  async goto() {
+    await this.page.goto("/demo/login/");
+    await expect(this.page.getByRole("heading", { level: 1, name: "Sign in" })).toBeVisible();
+  }
+
+  /** The demo credentials, read from the page the way a person would. */
+  async demoCredentials() {
+    return {
+      email: await this.page.getByTestId("demo-email").innerText(),
+      password: await this.page.getByTestId("demo-password").innerText(),
+    };
+  }
+
+  async signIn(email: string, password: string) {
+    await this.email.fill(email);
+    await this.password.fill(password);
+    await this.form.getByRole("button", { name: "Sign in" }).click();
+  }
+}

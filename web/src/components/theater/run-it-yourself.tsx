@@ -80,6 +80,16 @@ export function RunItYourself() {
   const widget = useRef<HTMLDivElement>(null);
   const widgetId = useRef<string | null>(null);
 
+  // The Lab page links here with ?test=<id> to preselect a scenario.
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => {
+      const wanted = new URLSearchParams(window.location.search).get("test");
+      const match = visitorTests.find((t) => t.id === wanted);
+      if (match) setTest(match.id);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
   useEffect(() => {
     let active = true;
     loadRunnerStatus(site.runnerUrl).then((value) => {

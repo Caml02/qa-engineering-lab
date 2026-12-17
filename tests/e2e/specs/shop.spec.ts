@@ -1,4 +1,4 @@
-import { CartPage, CheckoutPage, ShopPage } from "../pages/shop";
+import { CartPage, CheckoutPage, ShopPage, SignInPage } from "../pages/shop";
 import { expect, test } from "./support";
 
 /*
@@ -140,5 +140,81 @@ test.describe("Lab Shop", () => {
     await cart.setQuantity("trace-notebook", 5);
     await expect(cart.total("subtotal")).toHaveText("$45.00", { useInnerText: true });
     await expect(shop.cartCount).toHaveText("5", { useInnerText: true });
+  });
+});
+
+test.describe("Lab Shop sign-in", () => {
+  test("a shopper signs in with the demo account", async ({ page, consoleErrors }) => {
+    const signIn = new SignInPage(page);
+    await test.step("open the sign-in page from the shop", async () => {
+      await new ShopPage(page).goto();
+      await page.getByRole("link", { name: "Sign in" }).click();
+      await expect(page.getByRole("heading", { level: 1, name: "Sign in" })).toBeVisible();
+    });
+
+    await test.step("sign in with the demo account shown on the page", async () => {
+      const { email, password } = await signIn.demoCredentials();
+      await signIn.signIn(email, password);
+      await expect(page).toHaveURL(/\/demo\/$/);
+    });
+
+    await test.step("the header shows the account, and it survives a reload", async () => {
+      await expect(page.getByRole("link", { name: "Account" })).toBeVisible();
+      await page.reload();
+      await expect(page.getByRole("link", { name: "Account" })).toBeVisible();
+    });
+
+    await test.step("signing out returns to a signed-out header", async () => {
+      await page.getByRole("link", { name: "Account" }).click();
+      await page.getByRole("button", { name: "Sign out" }).click();
+      await expect(page.getByRole("link", { name: "Sign in" })).toBeVisible();
+    });
+
+    expect(consoleErrors).toEqual([]);
+  });
+
+  test("a wrong password is refused and says how many tries are left", async ({ page }) => {
+    const signIn = new SignInPage(page);
+    await signIn.goto();
+    const { email } = await signIn.demoCredentials();
+
+    await test.step("an incomplete email is caught before it counts as a try", async () => {
+      await signIn.signIn("tester@", "anything");
+      await expect(signIn.alert).toHaveText("Enter a valid email.", { useInnerText: true });
+    });
+
+    await test.step("a wrong password leaves 2 tries", async () => {
+      await signIn.signIn(email, "not-the-password");
+      await expect(signIn.alert).toHaveText("Wrong email or password. 2 tries left before sign-in locks.", {
+        useInnerText: true,
+      });
+      await expect(signIn.password).toHaveAttribute("aria-invalid", "true");
+      await expect(page).toHaveURL(/\/demo\/login\/$/);
+    });
+  });
+
+  test("three wrong passwords lock the sign-in", async ({ page }) => {
+    const signIn = new SignInPage(page);
+    await signIn.goto();
+    const { email, password } = await signIn.demoCredentials();
+
+    await test.step("three wrong passwords in a row lock the form", async () => {
+      for (const attempt of ["wrong-1", "wrong-2", "wrong-3"]) await signIn.signIn(email, attempt);
+      await expect(signIn.alert).toContainText("Sign-in is locked after 3 wrong passwords in a row.", { useInnerText: true });
+      await expect(signIn.email).toBeDisabled();
+      await expect(signIn.form.getByRole("button", { name: "Sign in" })).toBeDisabled();
+    });
+
+    await test.step("the lock survives a reload", async () => {
+      await page.reload();
+      await expect(signIn.email).toBeDisabled();
+    });
+
+    await test.step("after the demo lock is reset, the right password works", async () => {
+      await signIn.form.getByRole("button", { name: "Reset the demo lock" }).click();
+      await signIn.signIn(email, password);
+      await expect(page).toHaveURL(/\/demo\/$/);
+      await expect(page.getByRole("link", { name: "Account" })).toBeVisible();
+    });
   });
 });
