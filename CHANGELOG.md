@@ -6,6 +6,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Changed
 
+- The landing page presents the lab in numbered sections on a dark, technical layout: a hero with a terminal card of the commands the lab runs, what is inside, how a push becomes public evidence, the case studies, the stack and the roadmap.
 - Content as code: case studies are Markdown and JSON files in the repository, shown as a section of the landing page (ADR 0011). The Sanity Studio, the Case studies list and the empty Blog are removed, and the top bar no longer links to them.
 
 - Reports and Activity call a CI run with a cancelled job and no failure Incomplete instead of Failed, since a newer push usually replaced it.

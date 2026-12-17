@@ -1,47 +1,15 @@
-import { Eye, PlayCircle, Radar, ShieldCheck } from "lucide-react";
 import { Hero } from "@/components/landing/hero";
-import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { RoadmapCard } from "@/components/dashboard/roadmap-card";
 import { loadRoadmap, roadmapProgress } from "@/lib/roadmap";
-import { L } from "@/components/site/l";
+import {
+  FinalCta,
+  PillarsSection,
+  PipelineSection,
+  StackSection,
+} from "@/components/landing/sections";
 import { SiteFooter, SiteHeader } from "@/components/site/site-header";
 import { CaseStudiesSection } from "@/components/landing/case-studies-section";
 import { getCaseStudies } from "@/lib/content/case-studies";
-
-const pillars = [
-  {
-    icon: PlayCircle,
-    title: { en: "Playwright in action", es: "Playwright en acción" },
-    text: {
-      en: "Replay recorded runs with video, trace and every step, then start an approved test yourself and watch it finish.",
-      es: "Repite corridas grabadas con video, trace y cada paso, y luego lanza tú una prueba aprobada y mira cómo termina.",
-    },
-  },
-  {
-    icon: Radar,
-    title: { en: "Live Monitors", es: "Monitores en vivo" },
-    text: {
-      en: "Scheduled checks against public APIs: Pokémon TCG prices, earthquakes, gold and USD/MXN, with their history.",
-      es: "Revisiones programadas contra APIs públicas: precios de cartas Pokémon, sismos, oro y USD/MXN, con su historial.",
-    },
-  },
-  {
-    icon: ShieldCheck,
-    title: { en: "Evidence, not claims", es: "Evidencia, no promesas" },
-    text: {
-      en: "Every report, trace and artifact comes from CI and links back to the commit that produced it.",
-      es: "Cada reporte, trace y artefacto sale del CI y enlaza al commit que lo produjo.",
-    },
-  },
-  {
-    icon: Eye,
-    title: { en: "Honest by design", es: "Honesto por diseño" },
-    text: {
-      en: "No sample numbers. Until a real result exists, the dashboard shows an empty state that says when data arrives.",
-      es: "Sin números de ejemplo. Hasta que exista un resultado real, el dashboard muestra un estado vacío que dice cuándo llegan los datos.",
-    },
-  },
-];
 
 export default function HomePage() {
   const progress = roadmapProgress(loadRoadmap());
@@ -57,32 +25,17 @@ export default function HomePage() {
       <SiteHeader floating />
       <main id="main">
         <Hero phaseLabel={phaseLabel} />
-        <section aria-labelledby="pillars" className="mx-auto max-w-6xl px-6 pb-20">
-          <h2 id="pillars" className="sr-only">
-            <L en="What the lab does" es="Qué hace el laboratorio" />
-          </h2>
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {pillars.map(({ icon: Icon, title, text }) => (
-              <li key={title.en}>
-                <Card className="h-full transition-colors hover:border-primary/40">
-                  <Icon className="size-5 text-brand" aria-hidden="true" />
-                  <CardHeader>
-                    <CardTitle className="text-base">
-                      <L {...title} />
-                    </CardTitle>
-                    <CardDescription>
-                      <L {...text} />
-                    </CardDescription>
-                  </CardHeader>
-                </Card>
-              </li>
-            ))}
-          </ul>
-        </section>
+        <PillarsSection />
+        <PipelineSection />
         <CaseStudiesSection studies={getCaseStudies()} />
-        <section aria-label="Project roadmap" className="mx-auto max-w-3xl px-6 pb-24">
+        <StackSection />
+        <section
+          aria-label="Project roadmap"
+          className="mx-auto max-w-3xl px-6 pt-20"
+        >
           <RoadmapCard />
         </section>
+        <FinalCta />
       </main>
       <SiteFooter />
     </>
