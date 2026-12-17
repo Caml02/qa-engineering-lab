@@ -23,6 +23,8 @@ const pages = [
   "/demo/cart/",
   "/dashboard/lab/",
   "/demo/login/",
+  "/dashboard/how-it-works/",
+  "/dashboard/practice/",
   "/work/qa-engineering-lab/",
 ];
 

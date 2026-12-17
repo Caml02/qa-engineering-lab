@@ -1,6 +1,7 @@
 import Link from "next/link";
 import {
   ArrowRight,
+  BookOpen,
   Eye,
   FlaskConical,
   ListChecks,
@@ -78,6 +79,7 @@ const tours: { href: string; icon: typeof PlayCircle; label: Text }[] = [
   { href: "/demo/", icon: FlaskConical, label: { en: "Try the store", es: "Probar la tienda" } },
   { href: "/dashboard/runs/", icon: PlayCircle, label: { en: "Watch a recorded run", es: "Ver una corrida grabada" } },
   { href: "/dashboard/lab/", icon: ListChecks, label: { en: "See the scenarios", es: "Ver los escenarios" } },
+  { href: "/dashboard/how-it-works/", icon: BookOpen, label: { en: "Read a test line by line", es: "Leer una prueba línea por línea" } },
 ];
 
 /** What the lab is, in plain words, for a visitor who does not work in QA. */

@@ -33,6 +33,7 @@ Status values: **active** (runs in CI), **planned** (written in the roadmap, not
 | U-023 | `packages/theater/src/publish.test.ts` | Publishing copies files, drops missing ones, keeps only the newest runs and recovers from a broken index | active |
 | U-031 | `web/src/lib/demo-account.test.ts` | Lab Shop demo account: signs in ignoring email case and spaces, counts wrong passwords and locks after three, a malformed email or empty password is not a try, a sign-in clears earlier tries, stored state is read defensively | active |
 | U-032 | `web/src/content/scenarios.test.ts` | The Lab page shows every visitor test once with steps, and `pnpm lab:run` offers the same ids and titles as the site | active |
+| U-033 | `web/src/content/learn/learn.test.ts` | How a test works shows only code that is in the real sign-in test and page object; the walkthrough quiz and the QA practice questions have one right answer each, cover all six syllabus chapters and shuffle their options the same way every time | active |
 | U-024 | `web/src/lib/content/content.test.ts` | Case studies as code: the Markdown subset becomes rich-text blocks, only https and site links become links, every shipped case study loads in both languages, and a missing field, missing translation or bad folder name stops the build with the problem named | active |
 | U-030 | `web/src/lib/runner.test.ts` | Run it yourself on the page offers the same eight tests as the function and the workflow, reads the function's status, explains each refusal, and finds the visitor's recording | active |
 | U-029 | `runner/test/run.test.ts` | The Run it yourself function: off until its keys exist and never shows a secret; starts the workflow only with an approved test id after a valid human check from the lab's own site; one run at a time and six per hour; same list as the workflow and the Lab Shop spec | active |
@@ -76,6 +77,8 @@ Each spec runs in two projects: `chromium` (desktop) and `mobile` (Pixel 7 viewp
 | L-001 | `tests/e2e/specs/lab.spec.ts` | The Lab page lists all eight scenarios with steps, the local command and a by-hand link | active |
 | L-002 | `tests/e2e/specs/lab.spec.ts` | Run on the site opens Run it yourself with that scenario picked | active |
 | O-001 | `tests/e2e/specs/orientation.spec.ts` | The landing page explains the lab in plain words, defines four terms and links to the store, the runs and the scenarios | active |
+| E-001 | `tests/e2e/specs/learn.spec.ts` | How a test works shows the sign-in test line by line and its quiz checks an answer and keeps score | active |
+| E-002 | `tests/e2e/specs/learn.spec.ts` | QA practice filters by syllabus chapter, explains a wrong answer and starts over | active |
 | O-002 | `tests/e2e/specs/orientation.spec.ts` | The dashboard overview points a first-time visitor to the scenarios, the runs and Lab Shop | active |
 | R-001 | `tests/e2e/specs/responsive.spec.ts` | Each approved page at phone, tablet and desktop sizes: HTTP 200, title, one h1, nothing past the right edge, image alt text, menu or dashboard link visible, screenshot, no console errors | active |
 | R-002 | `tests/e2e/specs/responsive.spec.ts` | The base URL guard only accepts localhost and this project's Vercel site, and page entries must be site paths | active |

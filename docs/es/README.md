@@ -35,6 +35,7 @@ pnpm check               # lint, tipos, pruebas unitarias y build
 pnpm --filter e2e exec playwright install --with-deps chromium
 pnpm test:e2e            # E2E contra el export estático (corre pnpm build antes)
 pnpm lab:run             # lista los escenarios de Lab Shop; pnpm lab:run sign-in corre uno en un navegador visible
+pnpm lab:run sign-in --debug  # avanza una prueba línea por línea (ver docs/es/APRENDER_AUTOMATIZACION.md)
 ```
 
 ## Licencia

@@ -4,6 +4,7 @@
 //   pnpm lab:run              list the scenarios
 //   pnpm lab:run sign-in      run one (builds the site first if web/out is missing)
 //   pnpm lab:run sign-in --headless
+//   pnpm lab:run sign-in --debug     step through it line by line in the Playwright Inspector
 //
 // The scenario ids are the same ones visitors can start from the site: they are read from the
 // Visitor run workflow, so the site, the runner function and this script never disagree.
@@ -38,7 +39,7 @@ function main(argv) {
     if (id) console.error(`Unknown scenario "${id}".\n`);
     console.log("Lab Shop scenarios:\n");
     for (const s of scenarios) console.log(`  ${s.id.padEnd(16)} ${s.title}`);
-    console.log("\nRun one with: pnpm lab:run <id>   (add --headless to hide the browser)");
+    console.log("\nRun one with: pnpm lab:run <id>   (add --headless to hide the browser, or --debug to go line by line)");
     return id ? 1 : 0;
   }
 
@@ -50,7 +51,8 @@ function main(argv) {
 
   console.log(`\nRunning: ${scenario.title}\n`);
   const args = ["exec", "playwright", "test", "-c", "theater.config.ts", "--grep", grepFor(scenario.title)];
-  if (!flags.includes("--headless")) args.push("--headed");
+  if (flags.includes("--debug")) args.push("--debug");
+  else if (!flags.includes("--headless")) args.push("--headed");
   const status = run("pnpm", args, here);
 
   console.log(

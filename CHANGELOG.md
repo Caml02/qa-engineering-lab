@@ -16,6 +16,9 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
+- How a test works: a dashboard page that reads the sign-in test one line at a time next to what it does on screen and why, with a four-question quiz. A unit test keeps every line shown in step with the real test files.
+- QA practice: original multiple-choice questions on the six chapters of the ISTQB Foundation Level syllabus, filtered by chapter, each answer explained. Not official exam questions.
+- `pnpm lab:run <id> --debug` opens the Playwright Inspector to step through a test, and `docs/LEARN_AUTOMATION.md` (Spanish in `docs/es/`) explains how to read a test, its trace and its failures.
 - First-visit guidance: an "In plain words" section on the landing page with three steps, four everyday definitions (end-to-end test, trace, monitor, CI) and links to the store, the runs and the scenarios, and a "New here?" card at the top of the dashboard overview.
 - Scenarios: a dashboard page under Lab that shows every Lab Shop test with what it proves and its steps, and three ways to run it: by hand, on the site (Run it yourself, with that test picked) or locally with `pnpm lab:run <id>`, which records it in a visible browser.
 - Lab Shop sign-in with a demo account printed on the page, a wrong-password message with the tries left and a lock after three wrong passwords, plus three end-to-end tests for it that visitors can also start.
