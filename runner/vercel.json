@@ -2,5 +2,8 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "functions": {
     "api/run.ts": { "maxDuration": 15 }
-  }
+  },
+  "redirects": [
+    { "source": "/", "destination": "https://qa-engineering-lab.vercel.app/", "permanent": false }
+  ]
 }

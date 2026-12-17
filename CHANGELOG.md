@@ -6,6 +6,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Changed
 
+- The runner's own address (qa-lab-runner.vercel.app) now sends visitors to the site instead of showing a 404. Only `/api/run` lives there.
 - While Run it yourself is off, its panel says so and offers the recorded runs and the `pnpm lab:run <id>` command for the picked test, instead of a disabled button.
 - The landing hero describes the lab in plain words: a practice store, tests that use it like a shopper and a dashboard that shows every run.
 - The top bar keeps only Dashboard and GitHub; Lab Shop is reached from the dashboard's new Scenarios page.
