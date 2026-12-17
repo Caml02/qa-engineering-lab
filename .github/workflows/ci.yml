@@ -36,7 +36,7 @@ jobs:
         # Same tests as `pnpm test`, plus a JSON report per package for the dashboard's
         # Reports page. --no-bail runs every package even after one fails.
         run: pnpm -r --no-bail --filter "!e2e" test --reporter=default --reporter=json --outputFile=vitest-report.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
           name: unit-report
@@ -50,7 +50,7 @@ jobs:
         run: pnpm build
         env:
           NEXT_TELEMETRY_DISABLED: "1"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: site
           path: web/out
@@ -87,7 +87,7 @@ jobs:
           if [ -f test-results/results.json ]; then
             jq -r '.stats | "### Playwright results\n\n| Passed | Failed | Flaky | Skipped | Duration |\n| --- | --- | --- | --- | --- |\n| \(.expected) | \(.unexpected) | \(.flaky) | \(.skipped) | \((.duration/1000)|floor) s |"' test-results/results.json >> "$GITHUB_STEP_SUMMARY"
           fi
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
           name: playwright-report
@@ -95,7 +95,7 @@ jobs:
             tests/e2e/playwright-report
             tests/e2e/test-results
           retention-days: 14
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
           name: e2e-report
