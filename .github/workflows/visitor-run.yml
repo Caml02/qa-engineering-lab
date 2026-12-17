@@ -68,7 +68,7 @@ jobs:
         continue-on-error: true
         run: pnpm --filter e2e exec playwright test -c theater.config.ts --grep "$TEST_TITLE"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: visitor-recording
           path: tests/e2e/theater-results
