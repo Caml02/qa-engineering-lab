@@ -52,6 +52,62 @@ export const challenges: Challenge[] = [
     },
   },
   {
+    id: "css-adjacent",
+    mode: "css",
+    goal: {
+      en: "Select the buttons that come right after a <p> that is a direct child of a .card.",
+      es: "Selecciona los botones que van justo después de un <p> que es hijo directo de una .card.",
+    },
+    target: ".card > p + button",
+    answer: ".card > p + button",
+    why: {
+      en: "> is “direct child” and + is “the very next sibling”, and the button is what gets selected. The Express card has a <span> before its button, so it does not match.",
+      es: "> es “hijo directo” y + es “el hermano inmediato siguiente”, y lo que se selecciona es el botón. La tarjeta Express tiene un <span> antes de su botón, así que no coincide.",
+    },
+  },
+  {
+    id: "css-class-word",
+    mode: "css",
+    goal: {
+      en: "Select the card whose class list has the word active. The Express card is inactive and must not match.",
+      es: "Selecciona la tarjeta cuya lista de clases tiene la palabra active. La tarjeta Express es inactive y no debe coincidir.",
+    },
+    target: ".card.active",
+    answer: 'div[class~="active"]',
+    why: {
+      en: '~= looks for active as a whole word in the class list. Try div[class*="active"]: *= matches any part of the value, so it catches inactive too.',
+      es: '~= busca active como palabra completa en la lista de clases. Prueba div[class*="active"]: *= acepta cualquier parte del valor, así que también atrapa inactive.',
+    },
+  },
+  {
+    id: "css-not",
+    mode: "css",
+    goal: {
+      en: "Inside .cards, select the buttons that are neither disabled nor .secondary.",
+      es: "Dentro de .cards, selecciona los botones que no estén deshabilitados ni sean .secondary.",
+    },
+    target: ".card.active button",
+    answer: ".cards button:not([disabled]):not(.secondary)",
+    why: {
+      en: "Each :not() removes one kind of button, and chaining them removes both. Send later is disabled and Send and exit is .secondary, so only Send is left.",
+      es: "Cada :not() descarta un tipo de botón, y al encadenarlos se descartan los dos. Send later está deshabilitado y Send and exit es .secondary, así que solo queda Send.",
+    },
+  },
+  {
+    id: "css-nth-of-type",
+    mode: "css",
+    goal: {
+      en: "Select the second <p> in .steps, the one that says Pay.",
+      es: "Selecciona el segundo <p> de .steps, el que dice Pay.",
+    },
+    target: ".steps p:last-child",
+    answer: ".steps p:nth-of-type(2)",
+    why: {
+      en: "nth-of-type counts only the <p> siblings. Try .steps p:nth-child(2): it picks Pick a plan, because the <h3> is the first child and that <p> is the second.",
+      es: "nth-of-type cuenta solo los hermanos <p>. Prueba .steps p:nth-child(2): elige Pick a plan, porque el <h3> es el primer hijo y ese <p> es el segundo.",
+    },
+  },
+  {
     id: "xpath-text",
     mode: "xpath",
     goal: {
@@ -91,6 +147,48 @@ export const challenges: Challenge[] = [
     why: {
       en: "XPath can walk up to parents and ancestors (.. or ancestor::) and across to siblings. Plain CSS selectors only walk down, unless you use :has().",
       es: "XPath puede subir a padres y ancestros (.. o ancestor::) y moverse a los hermanos. Los selectores CSS normales solo bajan, a menos que uses :has().",
+    },
+  },
+  {
+    id: "xpath-last-cell",
+    mode: "xpath",
+    goal: {
+      en: "Select the last cell of the row whose first cell is A-1002.",
+      es: "Selecciona la última celda de la fila cuya primera celda es A-1002.",
+    },
+    target: "tbody tr:nth-child(2) td:last-child",
+    answer: "//tr[td[1]='A-1002']/td[last()]",
+    why: {
+      en: "td[1]='A-1002' keeps the row whose first cell's text is exactly A-1002, and /td[last()] takes that row's last cell, whatever the number of columns.",
+      es: "td[1]='A-1002' se queda con la fila cuya primera celda tiene exactamente el texto A-1002, y /td[last()] toma la última celda de esa fila, sin importar cuántas columnas haya.",
+    },
+  },
+  {
+    id: "xpath-nearest-ancestor",
+    mode: "xpath",
+    goal: {
+      en: "Start at the Settings link and select the closest element that contains it.",
+      es: "Empieza en el enlace Settings y selecciona el elemento más cercano que lo contiene.",
+    },
+    target: ".menu .group",
+    answer: "//a[text()='Settings']/ancestor::*[1]",
+    why: {
+      en: "ancestor:: counts outward from the link: [1] is the nearest (the .group div) and [last()] the outermost (html). The parent:: axis, or .., reaches the same element.",
+      es: "ancestor:: cuenta desde el enlace hacia afuera: [1] es el más cercano (el div .group) y [last()] el más externo (html). El eje parent::, o .., llega al mismo elemento.",
+    },
+  },
+  {
+    id: "xpath-ignore-case",
+    mode: "xpath",
+    goal: {
+      en: "Find the Save changes button by searching for save changes in lowercase, so the case of the label does not matter.",
+      es: "Encuentra el botón Save changes buscando save changes en minúsculas, para que no importen las mayúsculas del texto.",
+    },
+    target: '[data-testid="save"]',
+    answer: "//button[contains(translate(., 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'save changes')]",
+    why: {
+      en: "Browsers run XPath 1.0, which has no lower-case(). translate() swaps each capital for its lowercase letter, then contains() compares.",
+      es: "Los navegadores usan XPath 1.0, que no tiene lower-case(). translate() cambia cada mayúscula por su minúscula y luego contains() compara.",
     },
   },
   {
@@ -147,6 +245,20 @@ export const challenges: Challenge[] = [
     why: {
       en: "An action needs exactly one element. With three Cancel buttons, Playwright stops with a strict mode violation instead of guessing. Narrowing by the row's name says which one you mean; first() would hide the problem.",
       es: "Una acción necesita exactamente un elemento. Con tres botones Cancel, Playwright se detiene con una violación de modo estricto en vez de adivinar. Acotar por el nombre de la fila dice cuál quieres; first() solo escondería el problema.",
+    },
+  },
+  {
+    id: "pw-exact",
+    mode: "playwright",
+    goal: {
+      en: "Click the Send button by its name, without also matching Send and exit or Send later.",
+      es: "Haz clic en el botón Send por su nombre, sin que también coincidan Send and exit ni Send later.",
+    },
+    target: ".card.active button",
+    answer: "page.getByRole('button', { name: 'Send', exact: true }).click()",
+    why: {
+      en: "By default name matches part of the text, so 'Send' finds three buttons and click() fails with a strict mode violation. exact: true asks for the whole name, case included.",
+      es: "Por defecto name acepta una parte del texto, así que 'Send' encuentra tres botones y click() falla con un strict mode violation. exact: true pide el nombre completo, con mayúsculas.",
     },
   },
 ];

@@ -52,5 +52,13 @@ test.describe("Locator practice", () => {
     await question.getByRole("button", { name: "Check answer" }).click();
     await expect(question.getByRole("status")).toContainText("Not quite");
     await expect(page.getByTestId("quiz-locators").getByTestId("quiz-score")).toContainText("0 right of 1 answered · 10 questions");
+
+    // The review comes in three blocks of ten, each scored on its own.
+    await expect(page.getByRole("heading", { level: 3, name: /^Block [123]:/ })).toHaveCount(3);
+    const exact = page.getByTestId("question-loc-exact");
+    await exact.getByRole("radio", { name: /^The name must be the whole text/ }).check();
+    await exact.getByRole("button", { name: "Check answer" }).click();
+    await expect(exact.getByRole("status")).toContainText("exact: true asks for the whole text");
+    await expect(page.getByTestId("quiz-locators-3").getByTestId("quiz-score")).toContainText("1 right of 1 answered · 10 questions");
   });
 });

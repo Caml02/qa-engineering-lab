@@ -1,7 +1,9 @@
+import type { Text } from "@/lib/i18n";
 import type { QuizQuestion } from "../quiz";
+import { shadowFramesFilters, stableAndAdvanced } from "./review-more";
 
-/** A review of locator basics: CSS, XPath and Playwright. Written for this lab. */
-export const locatorReview: QuizQuestion[] = [
+/** Block 1, locator basics: CSS, XPath and Playwright. Written for this lab. */
+const basics: QuizQuestion[] = [
   {
     id: "loc-row-filter",
     prompt: {
@@ -184,8 +186,8 @@ export const locatorReview: QuizQuestion[] = [
     ],
     answer: 0,
     explanation: {
-      en: "Conditions go inside [ ], and contains() is the standard XPath function for “includes this text”. :contains() is not standard CSS.",
-      es: "Las condiciones van dentro de [ ], y contains() es la función estándar de XPath para “incluye este texto”. :contains() no es CSS estándar.",
+      en: "Conditions go inside [ ], and contains() is the standard XPath function for “includes this text”. :contains() is not standard CSS. text() only reads the button's own first text node; if the label could sit in a child such as a <span>, contains(., 'Save changes') reads all of it.",
+      es: "Las condiciones van dentro de [ ], y contains() es la función estándar de XPath para “incluye este texto”. :contains() no es CSS estándar. text() solo lee el primer nodo de texto propio del botón; si el texto puede estar en un hijo como un <span>, contains(., 'Guardar cambios') lo lee todo.",
     },
   },
   {
@@ -210,3 +212,39 @@ export const locatorReview: QuizQuestion[] = [
     },
   },
 ];
+
+/** Moves a question's right option to `position`, so the right answer is not always first. */
+function answerAt(question: QuizQuestion, position: number): QuizQuestion {
+  const right = question.options[question.answer];
+  const others = question.options.filter((_, i) => i !== question.answer);
+  const options = [...others.slice(0, position), right, ...others.slice(position)];
+  return { ...question, options, answer: position };
+}
+
+const positions = [0, 2, 1, 3, 2, 0, 3, 1, 2, 1];
+
+export type ReviewBlock = { id: string; title: Text; questions: QuizQuestion[] };
+
+/** The locator review: 30 questions in three blocks of ten. */
+export const locatorReviewBlocks: ReviewBlock[] = [
+  {
+    id: "locators",
+    title: { en: "Block 1: locator basics, CSS and XPath", es: "Bloque 1: fundamentos de localizadores, CSS y XPath" },
+    questions: basics.map((q, i) => answerAt(q, positions[i % positions.length])),
+  },
+  {
+    id: "locators-2",
+    title: { en: "Block 2: Shadow DOM, iframes, filters and selectors", es: "Bloque 2: Shadow DOM, iframes, filtros y selectores" },
+    questions: shadowFramesFilters,
+  },
+  {
+    id: "locators-3",
+    title: {
+      en: "Block 3: pseudo-classes, exact matches, stable tests and advanced XPath",
+      es: "Bloque 3: pseudoclases, coincidencia exacta, pruebas estables y XPath avanzado",
+    },
+    questions: stableAndAdvanced,
+  },
+];
+
+export const locatorReview: QuizQuestion[] = locatorReviewBlocks.flatMap((block) => block.questions);

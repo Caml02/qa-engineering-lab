@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { parsePlaywright } from "@/lib/locators";
 import { challenges } from "./challenges";
-import { locatorReview } from "./review";
+import { locatorReview, locatorReviewBlocks } from "./review";
 import { sandboxHtml } from "./sandbox";
 import { sourceLines } from "./source";
 
@@ -35,12 +35,18 @@ describe("Locator practice", () => {
     expect(lines.at(-1)).toEqual({ depth: 0, text: "</section>", element: null });
   });
 
-  it("has unique challenges and a sound review", () => {
+  it("has unique challenges and a sound review in three blocks of ten", () => {
     expect(new Set(challenges.map((c) => c.id)).size).toBe(challenges.length);
-    expect(locatorReview).toHaveLength(10);
+    expect(locatorReviewBlocks.map((b) => b.questions.length)).toEqual([10, 10, 10]);
+    expect(new Set(locatorReview.map((q) => q.id)).size).toBe(30);
     for (const q of locatorReview) {
       expect(q.options).toHaveLength(4);
       expect(new Set(q.options.map((o) => o.en)).size, q.id).toBe(4);
+      expect(new Set(q.options.map((o) => o.es)).size, q.id).toBe(4);
+      expect(Number.isInteger(q.answer) && q.answer >= 0 && q.answer < 4, q.id).toBe(true);
+      for (const text of [q.prompt, q.explanation, ...q.options]) expect(text.en && text.es, q.id).toBeTruthy();
     }
+    // The right answer is not always in the same place.
+    for (const block of locatorReviewBlocks) expect(new Set(block.questions.map((q) => q.answer)).size, block.id).toBeGreaterThan(2);
   });
 });

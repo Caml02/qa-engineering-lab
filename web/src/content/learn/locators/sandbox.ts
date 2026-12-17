@@ -25,4 +25,14 @@ export const sandboxHtml = `<section class="panel">
 <a class="item" href="#home">Home</a>
 <div class="group"><a class="item" href="#settings">Settings</a></div>
 </nav>
+<div class="cards">
+<div class="card active"><p>Standard</p><button class="btn">Send</button></div>
+<div class="card inactive"><span>Express</span><button class="btn secondary">Send and exit</button></div>
+<div class="card"><p>Pickup</p><button class="btn" disabled>Send later</button></div>
+</div>
+<div class="steps">
+<h3>Checkout steps</h3>
+<p>Pick a plan</p>
+<p>Pay</p>
+</div>
 </section>`;
