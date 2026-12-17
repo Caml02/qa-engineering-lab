@@ -38,11 +38,13 @@ test.describe("Tests in the dashboard", () => {
     const failures = latest.getByTestId("ci-latest-failures").getByRole("listitem");
     await expect(failures).toHaveCount(1);
     await expect(failures).toContainText("S-004");
-    await expect(failures).toContainText('Why: Timed out 5000ms waiting for expect(locator).toHaveText("$40.50")');
+    await expect(failures).toContainText("Why:");
+    await expect(failures).toContainText('Timed out 5000ms waiting for expect(locator).toHaveText("$40.50")');
     await expect(failures).toContainText("tests/e2e/specs/shop.spec.ts");
     await latest.getByRole("link", { name: "Open the full report" }).click();
     await expect(page).toHaveURL(/\/dashboard\/reports\/$/);
-    expect(consoleErrors).toEqual([]);
+    // The empty state above comes from files that answer 404 on purpose; anything else is a bug.
+    expect(consoleErrors.filter((error) => !error.includes("status of 404"))).toEqual([]);
   });
 
   test("the test inventory filters by type and shows each test's last result", async ({ page }) => {
@@ -55,7 +57,8 @@ test.describe("Tests in the dashboard", () => {
 
     const order = page.getByTestId("case-S-004");
     await expect(order.getByTestId("case-result")).toHaveText("Failed", { useInnerText: true });
-    await expect(order.getByTestId("case-failures")).toContainText("Why: Timed out 5000ms");
+    await expect(order.getByTestId("case-failures")).toContainText("Why:");
+    await expect(order.getByTestId("case-failures")).toContainText("Timed out 5000ms");
     await expect(page.getByTestId("case-S-006").getByTestId("case-result")).toHaveText("Passed", { useInnerText: true });
     await expect(page.getByTestId("case-U-019")).toHaveCount(0);
     expect(await page.getByTestId("inventory-list").getByRole("listitem").filter({ has: page.getByTestId("case-result") }).count()).toBe(

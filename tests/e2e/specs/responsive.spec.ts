@@ -1,12 +1,14 @@
 import { readFileSync } from "node:fs";
 import { approvedPages, checkedBaseUrl, isSitePath, viewports } from "../approved-pages";
-import { MONITOR_DATA, THEATER_DATA, expect, test } from "./support";
+import { CI_DATA, MONITOR_DATA, THEATER_DATA, expect, test } from "./support";
 
 // Synthetic results, see fixtures/README.md, so the monitors page has cards to lay out.
 const fixture = readFileSync(new URL("../fixtures/monitors-snapshot.json", import.meta.url), "utf8");
 // And a recorded run, so the overview lays out its metrics and latest run.
 const theaterIndex = readFileSync(new URL("../fixtures/theater/index.json", import.meta.url), "utf8");
 const theaterRun = readFileSync(new URL("../fixtures/theater/run.json", import.meta.url), "utf8");
+// And published CI evidence, so the overview and the test inventory show a last CI run.
+const ciIndex = readFileSync(new URL("../fixtures/ci/index.json", import.meta.url), "utf8");
 
 /*
  * Responsive check of the approved pages (approved-pages.json) at phone, tablet and desktop sizes.
@@ -24,6 +26,7 @@ for (const approved of approvedPages) {
       await page.setViewportSize({ width: viewport.width, height: viewport.height });
       await page.emulateMedia({ reducedMotion: "reduce" });
       await page.route(MONITOR_DATA, (route) => route.fulfill({ contentType: "application/json", body: fixture }));
+      await page.route(CI_DATA, (route) => route.fulfill({ contentType: "application/json", body: ciIndex }));
       await page.route(THEATER_DATA, (route) => {
         const url = route.request().url();
         if (url.endsWith("/theater/index.json"))
