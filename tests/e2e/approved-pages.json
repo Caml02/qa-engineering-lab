@@ -12,7 +12,6 @@
     { "id": "monitors", "path": "/dashboard/monitors/", "title": "Live Monitors" },
     { "id": "shop", "path": "/demo/", "title": "Lab Shop" },
     { "id": "cart", "path": "/demo/cart/", "title": "Cart" },
-    { "id": "case-studies", "path": "/work/", "title": "Case studies" },
-    { "id": "blog", "path": "/blog/", "title": "Blog" }
+    { "id": "case-study", "path": "/work/qa-engineering-lab/", "title": "QA Engineering Lab: a public QA dashboard" }
   ]
 }

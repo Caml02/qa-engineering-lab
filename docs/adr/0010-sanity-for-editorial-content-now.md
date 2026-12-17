@@ -1,6 +1,6 @@
 # 0010. Sanity for editorial content now, read at build time
 
-- Status: Accepted
+- Status: Superseded by [0011](0011-content-as-code.md)
 - Date: 2026-12-16
 - Supersedes the timing in [0005](0005-mdx-before-sanity.md); the rest of 0005 stands.
 

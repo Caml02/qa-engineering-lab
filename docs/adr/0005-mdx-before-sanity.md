@@ -1,6 +1,6 @@
 # 0005. MDX first, Sanity later and only for editorial content
 
-- Status: Superseded in part by [0010](0010-sanity-for-editorial-content-now.md) (timing only)
+- Status: Superseded in part by [0010](0010-sanity-for-editorial-content-now.md), whose content decision was then reversed by [0011](0011-content-as-code.md): content lives in the repository and Sanity is not planned
 - Date: 2026-12-16
 
 ## Context

@@ -1,6 +1,6 @@
 # Project status
 
-_Last updated: 2026-12-16_
+_Last updated: 2026-12-17_
 
 **Current phase:** 4, CI evidence and Run it yourself.
 
@@ -11,7 +11,7 @@ _Last updated: 2026-12-16_
 - Site live on Vercel (Hobby plan): https://qa-engineering-lab.vercel.app
 - Phase 2: `@qa-lab/results` schema, four monitors with contract, freshness and latency assertions, the scheduled workflow, and the Live Monitors page and overview card. All four monitors passed against the real APIs on 2026-12-16.
 - Site-wide: English and Spanish, light and dark themes, and a search box (Ctrl+K) in every top bar.
-- Editable content: Sanity Studio in `studio/` and the Case studies and Blog pages. They show empty states until something is published in Sanity (see [SANITY.md](SANITY.md)).
+- Content as code: case studies are files in `web/src/content/case-studies`, shown as a section of the landing page and at `/work/<slug>/` (ADR 0011). The first one, about this lab, is published. Sanity and the Studio were removed.
 - Phase 3: Lab Shop (a demo store), a Playwright suite against it with page objects and steps, responsive checks of approved pages at three sizes, `@qa-lab/theater` (Playwright JSON report to Test Theater run), the Test Theater workflow, the Test runs page, and the Overview and Test cases pages built from the recorded runs. The first recorded run (2026-12-16) passed 5 of 5.
 - The repository is public, so the site reads Live Monitor results and Test Theater recordings from the `data` branch.
 - Phase 4, first part: the CI workflow publishes each run on `main` (job results, unit counts per package, end-to-end counts per browser, failed tests) to `ci/` on the `data` branch with `@qa-lab/evidence`; the Reports and Activity pages read it.
@@ -23,9 +23,8 @@ _Last updated: 2026-12-16_
 | --- | --- | --- |
 | Lint | Pass | local, CI |
 | Typecheck (all packages) | Pass | local, CI |
-| Unit tests | 121 passed (results 11, monitors 29, theater 10, evidence 6, runner 6, studio 6, web 53) | local, CI |
-| Build (static export) | Pass, 23 pages | local, CI, Vercel |
-| Studio build | Pass | local, CI |
+| Unit tests | 114 passed (results 11, monitors 29, theater 10, evidence 6, runner 6, web 52) | local, CI |
+| Build (static export) | Pass, 20 pages | local, CI, Vercel |
 | E2E and accessibility (desktop and mobile) | See the latest CI run | CI only (browsers are installed in CI) |
 | Monitors against the real APIs | Yes: first runs on 2026-12-16, all four monitors passed | GitHub Actions (Live Monitors workflow) |
 

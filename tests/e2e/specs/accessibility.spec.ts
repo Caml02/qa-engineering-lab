@@ -21,8 +21,7 @@ const pages = [
   "/dashboard/monitors/",
   "/demo/",
   "/demo/cart/",
-  "/work/",
-  "/blog/",
+  "/work/qa-engineering-lab/",
 ];
 
 for (const path of pages) {

@@ -1,0 +1,15 @@
+{
+  "title": {
+    "en": "QA Engineering Lab: a public QA dashboard with real results",
+    "es": "QA Engineering Lab: un dashboard de QA público con resultados reales"
+  },
+  "summary": {
+    "en": "I built a public lab where anyone can watch real Playwright runs, live API monitors and the CI behind them. Nothing on it is sample data presented as real.",
+    "es": "Construí un laboratorio público donde cualquiera puede ver corridas reales de Playwright, monitores de APIs en vivo y el CI que los respalda. Nada de lo que muestra son datos de ejemplo presentados como reales."
+  },
+  "publishedAt": "2026-12-16",
+  "tools": ["Playwright", "TypeScript", "Next.js", "GitHub Actions", "Vercel", "Vitest", "zod", "axe-core"],
+  "repoUrl": "https://github.com/Caml02/qa-engineering-lab",
+  "liveUrl": "https://qa-engineering-lab.vercel.app",
+  "order": 1
+}

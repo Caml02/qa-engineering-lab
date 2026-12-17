@@ -20,7 +20,7 @@ describe("site search", () => {
     expect(searchEntries("monitores", "es")[0]?.id).toBe("section-monitors");
     expect(searchEntries("catalogo", "es").map((e) => e.id)).toContain("doc-catalog");
     expect(searchEntries("tienda", "es")[0]?.id).toBe("shop");
-    expect(searchEntries("casos", "es")[0]?.id).toBe("work");
+    expect(searchEntries("caso de estudio", "es")[0]?.id).toBe("case-qa-engineering-lab");
     expect(normalize("Búsqueda")).toBe("busqueda");
   });
 

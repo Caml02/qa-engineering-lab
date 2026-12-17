@@ -42,7 +42,6 @@ pnpm --filter e2e exec playwright install --with-deps chromium
 pnpm test:e2e            # E2E against the static export (run pnpm build first)
 pnpm --filter e2e report # open the HTML report
 pnpm monitors --out tmp/monitors # run the Live Monitors once against the real APIs
-pnpm --filter studio dev           # Sanity Studio for the profile, case studies and blog (docs/SANITY.md)
 ```
 
 ## Repository layout

@@ -1,9 +1,9 @@
 import { PortableText, type PortableTextComponents } from "@portabletext/react";
-import type { LocalizedValue, RichText as RichTextValue } from "@/sanity/schemas";
+import type { LocalizedValue, RichText as RichTextValue } from "@/lib/content/schemas";
 
 /**
- * Content from the CMS in both languages, shown like <L>. Spanish is optional in the Studio,
- * so an empty Spanish field shows the English text, marked as English for screen readers.
+ * Written content in both languages, shown like <L>. If a Spanish value is ever missing, the
+ * English text shows instead, marked as English for screen readers.
  */
 export function LocalizedText({ value }: { value: LocalizedValue<string> }) {
   return (

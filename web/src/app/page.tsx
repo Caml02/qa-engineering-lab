@@ -5,8 +5,8 @@ import { RoadmapCard } from "@/components/dashboard/roadmap-card";
 import { loadRoadmap, roadmapProgress } from "@/lib/roadmap";
 import { L } from "@/components/site/l";
 import { SiteFooter, SiteHeader } from "@/components/site/site-header";
-import { ProfileSection } from "@/components/content/profile-section";
-import { getProfile } from "@/sanity/content";
+import { CaseStudiesSection } from "@/components/landing/case-studies-section";
+import { getCaseStudies } from "@/lib/content/case-studies";
 
 const pillars = [
   {
@@ -43,8 +43,7 @@ const pillars = [
   },
 ];
 
-export default async function HomePage() {
-  const profile = await getProfile();
+export default function HomePage() {
   const progress = roadmapProgress(loadRoadmap());
   const phaseLabel = progress.current
     ? {
@@ -80,7 +79,7 @@ export default async function HomePage() {
             ))}
           </ul>
         </section>
-        {profile ? <ProfileSection profile={profile} /> : null}
+        <CaseStudiesSection studies={getCaseStudies()} />
         <section aria-label="Project roadmap" className="mx-auto max-w-3xl px-6 pb-24">
           <RoadmapCard />
         </section>

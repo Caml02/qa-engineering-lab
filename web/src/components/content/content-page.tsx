@@ -2,12 +2,10 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { EmptyState } from "@/components/dashboard/empty-state";
 import { L } from "@/components/site/l";
 import { SiteFooter, SiteHeader } from "@/components/site/site-header";
 import type { Text } from "@/lib/i18n";
-import type { LocalizedValue, RichText } from "@/sanity/schemas";
+import type { LocalizedValue, RichText } from "@/lib/content/schemas";
 import { ContentDate, LocalizedRichText, LocalizedText } from "./localized";
 
 export function ContentShell({ children }: { children: ReactNode }) {
@@ -22,77 +20,7 @@ export function ContentShell({ children }: { children: ReactNode }) {
   );
 }
 
-export type ContentItem = {
-  href: string;
-  title: LocalizedValue<string>;
-  summary: LocalizedValue<string>;
-  publishedAt: string;
-  tags: string[];
-};
-
-/** A list of case studies or posts, newest first, or an empty state while none are published. */
-export function ContentList({
-  title,
-  intro,
-  items,
-  empty,
-}: {
-  title: Text;
-  intro: Text;
-  items: ContentItem[];
-  empty: { title: Text; description: Text };
-}) {
-  return (
-    <ContentShell>
-      <h1 className="text-3xl font-semibold tracking-tight">
-        <L {...title} />
-      </h1>
-      <p className="mt-2 text-muted-foreground">
-        <L {...intro} />
-      </p>
-      {items.length ? (
-        <ul className="mt-8 flex flex-col gap-4">
-          {items.map((item) => (
-            <li key={item.href}>
-              <Card className="relative transition-colors hover:border-primary/40">
-                <CardHeader>
-                  <p className="text-sm text-muted-foreground">
-                    <ContentDate value={item.publishedAt} />
-                  </p>
-                  <CardTitle className="text-lg">
-                    <Link href={item.href} className="after:absolute after:inset-0">
-                      <LocalizedText value={item.title} />
-                    </Link>
-                  </CardTitle>
-                  <CardDescription>
-                    <LocalizedText value={item.summary} />
-                  </CardDescription>
-                </CardHeader>
-                {item.tags.length ? <Tags tags={item.tags} /> : null}
-              </Card>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <EmptyState className="mt-8" title={<L {...empty.title} />} description={<L {...empty.description} />} />
-      )}
-    </ContentShell>
-  );
-}
-
-function Tags({ tags }: { tags: string[] }) {
-  return (
-    <ul className="flex flex-wrap gap-2 px-6 pb-6">
-      {tags.map((tag) => (
-        <li key={tag}>
-          <Badge variant="outline">{tag}</Badge>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-/** One case study or post. */
+/** One case study. */
 export function ContentArticle({
   back,
   title,

@@ -105,10 +105,10 @@
       "id": 10,
       "title": "Docs and CMS",
       "status": "planned",
-      "summary": "Guides in MDX first, Sanity for editorial content only, never for test results.",
+      "summary": "Guides and case studies as files in the repository, checked in CI; never a CMS for test results.",
       "es": {
         "title": "Documentación y CMS",
-        "summary": "Guías primero en MDX; Sanity solo para contenido editorial, nunca para resultados de pruebas."
+        "summary": "Guías y casos de estudio como archivos del repositorio, revisados en el CI; nunca un CMS para resultados de pruebas."
       }
     },
     {

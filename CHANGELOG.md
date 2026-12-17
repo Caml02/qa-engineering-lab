@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Changed
 
+- Content as code: case studies are Markdown and JSON files in the repository, shown as a section of the landing page (ADR 0011). The Sanity Studio, the Case studies list and the empty Blog are removed, and the top bar no longer links to them.
+
 - Reports and Activity call a CI run with a cancelled job and no failure Incomplete instead of Failed, since a newer push usually replaced it.
 
 ### Added
@@ -21,7 +23,6 @@ All notable changes to this project are documented here. The format follows [Kee
 - `@qa-lab/theater`: converts a Playwright JSON report into a Test Theater run and publishes it with its videos, traces and screenshots.
 - Test Theater workflow and the Test runs page: watch each test's video, follow its steps, read errors and console errors, open the trace.
 - axe checks in both themes and in Spanish.
-- Sanity Studio in `studio/` for the profile, case studies and blog posts, connected to the site at build time with a zod content contract.
 - Case studies (`/work/`) and Blog (`/blog/`) pages, a shared top bar with a menu on phones, and both pages in search.
 - `@qa-lab/results`: one Zod schema for monitor checks and, from phase 3, test case results.
 - `@qa-lab/monitors`: Live Monitors for TCGdex card prices, USGS earthquakes, XAUS gold and Frankfurter USD/MXN, each with contract, freshness and latency assertions.

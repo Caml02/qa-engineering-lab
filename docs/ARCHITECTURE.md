@@ -44,7 +44,7 @@ monitors.yml ──► @qa-lab/monitors ──► monitors/<id>.json (history) �
 1. A number on the dashboard must come from a stored result file. If no file exists, the page shows an empty state ([ADR 0003](adr/0003-no-fake-data.md)).
 2. Every result records the commit, the date, the tool version and the environment.
 3. Results are validated with Zod when they are written and again before they are shown. An invalid file is never rendered: the page says it could not be read.
-4. Sanity, when added, stores editorial content only. Test results never live in a CMS.
+4. Editorial content (case studies) is Markdown and JSON in `web/src/content`, read at build time (ADR 0011). Test results never live there or in a CMS.
 
 ## Running tests from the dashboard (phase 4)
 
