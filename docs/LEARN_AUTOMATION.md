@@ -58,7 +58,8 @@ A routine that works:
 1. Pick one chapter a day and answer its questions.
 2. Read every explanation, also when you got it right.
 3. For each miss, find the topic in the official syllabus and read that section.
-4. Once a week, take the **QA level check** (`/dashboard/exam/`): 20 questions in the real exam's mix of chapters, graded with the same 65% pass mark, with a score per chapter and links to practise the weak ones. Turn on the 30-minute timer to get used to the pace. The last 10 results stay in your browser so you can see your progress.
-5. When every chapter feels solid, take the official sample exams with a timer. The syllabus and the sample exams are free on istqb.org; check there for the current version and exam format.
+4. To practise finding elements, use **Locator practice** (`/dashboard/locators/`): type a CSS selector, an XPath expression or a Playwright locator and watch what it matches, then solve the challenges.
+5. Once a week, take the **QA level check** (`/dashboard/exam/`): 20 questions in the real exam's mix of chapters, graded with the same 65% pass mark, with a score per chapter and links to practise the weak ones. Turn on the 30-minute timer to get used to the pace. The last 10 results stay in your browser so you can see your progress.
+6. When every chapter feels solid, take the official sample exams with a timer. The syllabus and the sample exams are free on istqb.org; check there for the current version and exam format.
 
 Many questions use this lab as the example (the sign-in lock is a state transition, the quantity field has boundaries), so the site doubles as study material.

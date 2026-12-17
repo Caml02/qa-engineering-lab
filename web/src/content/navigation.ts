@@ -3,6 +3,7 @@ import {
   Activity,
   BookOpen,
   ClipboardCheck,
+  Crosshair,
   Bug,
   FileText,
   FlaskConical,
@@ -38,6 +39,7 @@ export const navigation: NavGroup[] = [
       { slug: "lab", title: { en: "Scenarios", es: "Escenarios" }, icon: FlaskConical, phase: 4, description: { en: "Every Lab Shop test as a scenario you can try by hand, start on the site or run on your machine.", es: "Cada prueba de Lab Shop como escenario que puedes probar a mano, iniciar en el sitio o correr en tu computadora." } },
       { slug: "how-it-works", title: { en: "How a test works", es: "Cómo funciona una prueba" }, icon: BookOpen, phase: 4, description: { en: "The sign-in test line by line, next to what each line does on screen, with a short quiz.", es: "La prueba de inicio de sesión línea por línea, junto a lo que hace cada línea en pantalla, con un mini quiz." } },
       { slug: "practice", title: { en: "QA practice", es: "Práctica de QA" }, icon: GraduationCap, phase: 4, description: { en: "Practice questions on the ISTQB Foundation Level syllabus, each answer explained.", es: "Preguntas de práctica del temario ISTQB Foundation Level, con cada respuesta explicada." } },
+      { slug: "locators", title: { en: "Locator practice", es: "Práctica de localizadores" }, icon: Crosshair, phase: 4, description: { en: "CSS, XPath and Playwright locators on a live practice page, with challenges and a review.", es: "Localizadores CSS, XPath y de Playwright en una página de práctica en vivo, con retos y un repaso." } },
       { slug: "exam", title: { en: "QA level check", es: "Examen de nivel de QA" }, icon: ClipboardCheck, phase: 4, description: { en: "A graded exam with a score per chapter, what to review and your progress in this browser.", es: "Un examen con calificación, puntaje por capítulo, qué repasar y tu avance en este navegador." } },
     ],
   },
@@ -72,7 +74,7 @@ export const navigation: NavGroup[] = [
 export const sections: Section[] = navigation.flatMap((group) => group.items);
 
 /** Sections with a page of their own instead of the generic empty state. */
-export const builtSections = new Set(["lab", "how-it-works", "practice", "exam", "monitors", "runs", "test-cases", "reports", "activity"]);
+export const builtSections = new Set(["lab", "how-it-works", "practice", "locators", "exam", "monitors", "runs", "test-cases", "reports", "activity"]);
 
 export function findSection(slug: string): Section | undefined {
   return sections.find((section) => section.slug === slug);

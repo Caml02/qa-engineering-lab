@@ -25,6 +25,11 @@ export default function PracticePage() {
         <Link href="/dashboard/exam/" className="text-foreground underline underline-offset-4">
           <L en="Take the QA level check" es="Haz el examen de nivel de QA" />
         </Link>
+        <L en=". To practise finding elements with CSS, XPath and Playwright, try the " es=". Para practicar cómo encontrar elementos con CSS, XPath y Playwright, entra a la " />
+        <Link href="/dashboard/locators/" className="text-foreground underline underline-offset-4">
+          <L en="locator practice" es="práctica de localizadores" />
+        </Link>
+        .
       </p>
       <PracticeBoard />
     </DashboardPage>

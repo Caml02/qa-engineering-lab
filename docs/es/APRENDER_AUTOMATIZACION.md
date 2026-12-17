@@ -58,7 +58,8 @@ Una rutina que funciona:
 1. Elige un capítulo al día y responde sus preguntas.
 2. Lee cada explicación, también cuando acertaste.
 3. Por cada error, busca el tema en el temario oficial y lee esa sección.
-4. Una vez por semana, haz el **Examen de nivel de QA** (`/dashboard/exam/`): 20 preguntas en la misma proporción de capítulos que el examen real, calificadas con el mismo 65% para aprobar, con puntaje por capítulo y enlaces para practicar los más débiles. Activa los 30 minutos para acostumbrarte al ritmo. Los últimos 10 resultados se quedan en tu navegador para ver tu avance.
-5. Cuando todos los capítulos se sientan firmes, haz los exámenes de muestra oficiales con cronómetro. El temario y los exámenes de muestra son gratis en istqb.org; revisa ahí la versión vigente y el formato del examen.
+4. Para practicar cómo encontrar elementos, usa la **Práctica de localizadores** (`/dashboard/locators/`): escribe un selector CSS, una expresión XPath o un localizador de Playwright y mira qué encuentra, luego resuelve los retos.
+5. Una vez por semana, haz el **Examen de nivel de QA** (`/dashboard/exam/`): 20 preguntas en la misma proporción de capítulos que el examen real, calificadas con el mismo 65% para aprobar, con puntaje por capítulo y enlaces para practicar los más débiles. Activa los 30 minutos para acostumbrarte al ritmo. Los últimos 10 resultados se quedan en tu navegador para ver tu avance.
+6. Cuando todos los capítulos se sientan firmes, haz los exámenes de muestra oficiales con cronómetro. El temario y los exámenes de muestra son gratis en istqb.org; revisa ahí la versión vigente y el formato del examen.
 
 Muchas preguntas usan este laboratorio como ejemplo (el bloqueo del inicio de sesión es una transición de estados, el campo de cantidad tiene valores límite), así que el sitio también sirve como material de estudio.
