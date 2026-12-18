@@ -1,0 +1,360 @@
+{
+  "id": "gh-49946733098-1",
+  "startedAt": "2026-12-17T01:02:11.283Z",
+  "durationMs": 21743,
+  "status": "pass",
+  "totals": {
+    "passed": 8,
+    "failed": 0,
+    "flaky": 0,
+    "skipped": 0
+  },
+  "playwright": "1.66.0",
+  "runner": {
+    "kind": "github-actions",
+    "runId": "49946733098",
+    "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/49946733098",
+    "commit": "5c7c584696c5a581833fb0a6cbac7b5e77cd7d64"
+  },
+  "trigger": "push",
+  "schemaVersion": 1,
+  "kind": "theater-run",
+  "tests": [
+    {
+      "id": "f3cfbb30272ae2b01352-42d0274ce258c80e5c29-chromium",
+      "title": "a shopper finds products by search and category",
+      "path": [
+        "Lab Shop"
+      ],
+      "file": "shop.spec.ts",
+      "line": 14,
+      "project": "chromium",
+      "outcome": "passed",
+      "durationMs": 1787,
+      "retries": 0,
+      "steps": [
+        {
+          "title": "open the shop",
+          "durationMs": 421,
+          "passed": true,
+          "steps": []
+        },
+        {
+          "title": "all six products are listed",
+          "durationMs": 8,
+          "passed": true,
+          "steps": []
+        },
+        {
+          "title": "searching 'lamp' leaves only the Locator Lamp",
+          "durationMs": 275,
+          "passed": true,
+          "steps": []
+        },
+        {
+          "title": "a search with no match says so",
+          "durationMs": 266,
+          "passed": true,
+          "steps": []
+        },
+        {
+          "title": "the Stationery filter shows two products and is marked as pressed",
+          "durationMs": 564,
+          "passed": true,
+          "steps": []
+        }
+      ],
+      "errors": [],
+      "console": [],
+      "video": "f3cfbb30272ae2b01352-42d0274ce258c80e5c29-chromium/video.webm",
+      "trace": "f3cfbb30272ae2b01352-42d0274ce258c80e5c29-chromium/trace.zip",
+      "screenshots": [
+        {
+          "name": "screenshot",
+          "path": "f3cfbb30272ae2b01352-42d0274ce258c80e5c29-chromium/screenshot-1.png"
+        }
+      ]
+    },
+    {
+      "id": "f3cfbb30272ae2b01352-6ea44b278b619de51c79-chromium",
+      "title": "a sold-out product cannot be added",
+      "path": [
+        "Lab Shop"
+      ],
+      "file": "shop.spec.ts",
+      "line": 43,
+      "project": "chromium",
+      "outcome": "passed",
+      "durationMs": 588,
+      "retries": 0,
+      "steps": [],
+      "errors": [],
+      "console": [],
+      "video": "f3cfbb30272ae2b01352-6ea44b278b619de51c79-chromium/video.webm",
+      "trace": "f3cfbb30272ae2b01352-6ea44b278b619de51c79-chromium/trace.zip",
+      "screenshots": [
+        {
+          "name": "screenshot",
+          "path": "f3cfbb30272ae2b01352-6ea44b278b619de51c79-chromium/screenshot-1.png"
+        }
+      ]
+    },
+    {
+      "id": "f3cfbb30272ae2b01352-bd08a7a2773e677057f1-chromium",
+      "title": "the cart stops at the stock limit and the header count follows it",
+      "path": [
+        "Lab Shop"
+      ],
+      "file": "shop.spec.ts",
+      "line": 51,
+      "project": "chromium",
+      "outcome": "passed",
+      "durationMs": 2022,
+      "retries": 0,
+      "steps": [
+        {
+          "title": "the Flaky Test Net has 4 in stock, so the fifth click is not possible",
+          "durationMs": 1126,
+          "passed": true,
+          "steps": []
+        },
+        {
+          "title": "the cart survives a reload",
+          "durationMs": 322,
+          "passed": true,
+          "steps": []
+        }
+      ],
+      "errors": [],
+      "console": [],
+      "video": "f3cfbb30272ae2b01352-bd08a7a2773e677057f1-chromium/video.webm",
+      "trace": "f3cfbb30272ae2b01352-bd08a7a2773e677057f1-chromium/trace.zip",
+      "screenshots": [
+        {
+          "name": "screenshot",
+          "path": "f3cfbb30272ae2b01352-bd08a7a2773e677057f1-chromium/screenshot-1.png"
+        }
+      ]
+    },
+    {
+      "id": "f3cfbb30272ae2b01352-63172f9ee1ce2de7cdd7-chromium",
+      "title": "a full order: cart, coupon, free shipping and checkout",
+      "path": [
+        "Lab Shop"
+      ],
+      "file": "shop.spec.ts",
+      "line": 70,
+      "project": "chromium",
+      "outcome": "passed",
+      "durationMs": 5581,
+      "retries": 0,
+      "steps": [
+        {
+          "title": "add two Assertion Mugs and a Locator Lamp",
+          "durationMs": 1206,
+          "passed": true,
+          "steps": []
+        },
+        {
+          "title": "the cart shows $67.00 with free shipping",
+          "durationMs": 302,
+          "passed": true,
+          "steps": []
+        },
+        {
+          "title": "an unknown coupon is refused",
+          "durationMs": 554,
+          "passed": true,
+          "steps": []
+        },
+        {
+          "title": "QA10 takes 10% off: $60.30",
+          "durationMs": 550,
+          "passed": true,
+          "steps": []
+        },
+        {
+          "title": "removing the lamp drops the order under $50, so shipping costs $5.00",
+          "durationMs": 291,
+          "passed": true,
+          "steps": []
+        },
+        {
+          "title": "checkout points at each invalid field",
+          "durationMs": 1615,
+          "passed": true,
+          "steps": []
+        },
+        {
+          "title": "with valid details the order is placed and the cart empties",
+          "durationMs": 822,
+          "passed": true,
+          "steps": []
+        }
+      ],
+      "errors": [],
+      "console": [],
+      "video": "f3cfbb30272ae2b01352-63172f9ee1ce2de7cdd7-chromium/video.webm",
+      "trace": "f3cfbb30272ae2b01352-63172f9ee1ce2de7cdd7-chromium/trace.zip",
+      "screenshots": [
+        {
+          "name": "screenshot",
+          "path": "f3cfbb30272ae2b01352-63172f9ee1ce2de7cdd7-chromium/screenshot-1.png"
+        }
+      ]
+    },
+    {
+      "id": "f3cfbb30272ae2b01352-086dd49e935b97317cb7-chromium",
+      "title": "the cart can be changed with the quantity menu",
+      "path": [
+        "Lab Shop"
+      ],
+      "file": "shop.spec.ts",
+      "line": 135,
+      "project": "chromium",
+      "outcome": "passed",
+      "durationMs": 1378,
+      "retries": 0,
+      "steps": [],
+      "errors": [],
+      "console": [],
+      "video": "f3cfbb30272ae2b01352-086dd49e935b97317cb7-chromium/video.webm",
+      "trace": "f3cfbb30272ae2b01352-086dd49e935b97317cb7-chromium/trace.zip",
+      "screenshots": [
+        {
+          "name": "screenshot",
+          "path": "f3cfbb30272ae2b01352-086dd49e935b97317cb7-chromium/screenshot-1.png"
+        }
+      ]
+    },
+    {
+      "id": "f3cfbb30272ae2b01352-6269a7c4cc32aed4f9f7-chromium",
+      "title": "a shopper signs in with the demo account",
+      "path": [
+        "Lab Shop sign-in"
+      ],
+      "file": "shop.spec.ts",
+      "line": 147,
+      "project": "chromium",
+      "outcome": "passed",
+      "durationMs": 2508,
+      "retries": 0,
+      "steps": [
+        {
+          "title": "open the sign-in page from the shop",
+          "durationMs": 648,
+          "passed": true,
+          "steps": []
+        },
+        {
+          "title": "sign in with the demo account shown on the page",
+          "durationMs": 815,
+          "passed": true,
+          "steps": []
+        },
+        {
+          "title": "the header shows the account, and it survives a reload",
+          "durationMs": 328,
+          "passed": true,
+          "steps": []
+        },
+        {
+          "title": "signing out returns to a signed-out header",
+          "durationMs": 553,
+          "passed": true,
+          "steps": []
+        }
+      ],
+      "errors": [],
+      "console": [],
+      "video": "f3cfbb30272ae2b01352-6269a7c4cc32aed4f9f7-chromium/video.webm",
+      "trace": "f3cfbb30272ae2b01352-6269a7c4cc32aed4f9f7-chromium/trace.zip",
+      "screenshots": [
+        {
+          "name": "screenshot",
+          "path": "f3cfbb30272ae2b01352-6269a7c4cc32aed4f9f7-chromium/screenshot-1.png"
+        }
+      ]
+    },
+    {
+      "id": "f3cfbb30272ae2b01352-03e93215f7b5f553182b-chromium",
+      "title": "a wrong password is refused and says how many tries are left",
+      "path": [
+        "Lab Shop sign-in"
+      ],
+      "file": "shop.spec.ts",
+      "line": 176,
+      "project": "chromium",
+      "outcome": "passed",
+      "durationMs": 2128,
+      "retries": 0,
+      "steps": [
+        {
+          "title": "an incomplete email is caught before it counts as a try",
+          "durationMs": 802,
+          "passed": true,
+          "steps": []
+        },
+        {
+          "title": "a wrong password leaves 2 tries",
+          "durationMs": 803,
+          "passed": true,
+          "steps": []
+        }
+      ],
+      "errors": [],
+      "console": [],
+      "video": "f3cfbb30272ae2b01352-03e93215f7b5f553182b-chromium/video.webm",
+      "trace": "f3cfbb30272ae2b01352-03e93215f7b5f553182b-chromium/trace.zip",
+      "screenshots": [
+        {
+          "name": "screenshot",
+          "path": "f3cfbb30272ae2b01352-03e93215f7b5f553182b-chromium/screenshot-1.png"
+        }
+      ]
+    },
+    {
+      "id": "f3cfbb30272ae2b01352-3264d5fa4e43e92e156d-chromium",
+      "title": "three wrong passwords lock the sign-in",
+      "path": [
+        "Lab Shop sign-in"
+      ],
+      "file": "shop.spec.ts",
+      "line": 196,
+      "project": "chromium",
+      "outcome": "passed",
+      "durationMs": 4410,
+      "retries": 0,
+      "steps": [
+        {
+          "title": "three wrong passwords in a row lock the form",
+          "durationMs": 2413,
+          "passed": true,
+          "steps": []
+        },
+        {
+          "title": "the lock survives a reload",
+          "durationMs": 322,
+          "passed": true,
+          "steps": []
+        },
+        {
+          "title": "after the demo lock is reset, the right password works",
+          "durationMs": 1096,
+          "passed": true,
+          "steps": []
+        }
+      ],
+      "errors": [],
+      "console": [],
+      "video": "f3cfbb30272ae2b01352-3264d5fa4e43e92e156d-chromium/video.webm",
+      "trace": "f3cfbb30272ae2b01352-3264d5fa4e43e92e156d-chromium/trace.zip",
+      "screenshots": [
+        {
+          "name": "screenshot",
+          "path": "f3cfbb30272ae2b01352-3264d5fa4e43e92e156d-chromium/screenshot-1.png"
+        }
+      ]
+    }
+  ]
+}

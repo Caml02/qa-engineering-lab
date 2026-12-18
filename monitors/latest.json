@@ -1,0 +1,634 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-18T17:44:20.094Z",
+  "monitors": [
+    {
+      "monitor": {
+        "id": "pokemon-tcg",
+        "name": "Pokémon TCG prices",
+        "description": "Market price of one Pokémon card (Furret, Darkness Ablaze) as reported by TCGdex from Cardmarket and TCGplayer.",
+        "source": {
+          "name": "TCGdex",
+          "url": "https://tcgdex.dev/"
+        },
+        "endpoint": "https://api.tcgdex.net/v2/en/cards/swsh3-136",
+        "schedule": "Every 3 hours"
+      },
+      "latest": {
+        "schemaVersion": 1,
+        "kind": "monitor-check",
+        "monitorId": "pokemon-tcg",
+        "startedAt": "2026-12-18T17:44:19.341Z",
+        "durationMs": 382,
+        "httpStatus": 200,
+        "status": "pass",
+        "assertions": [
+          {
+            "name": "Responds with HTTP 200",
+            "passed": true,
+            "expected": "200",
+            "actual": "200"
+          },
+          {
+            "name": "Returns a JSON body",
+            "passed": true,
+            "expected": "valid JSON",
+            "actual": "valid JSON"
+          },
+          {
+            "name": "Responds within 3000 ms",
+            "passed": true,
+            "expected": "≤ 3000 ms",
+            "actual": "382 ms"
+          },
+          {
+            "name": "Matches the card contract",
+            "passed": true
+          },
+          {
+            "name": "Returns the requested card",
+            "passed": true,
+            "expected": "swsh3-136",
+            "actual": "swsh3-136"
+          },
+          {
+            "name": "Has a market price",
+            "passed": true,
+            "expected": "Cardmarket or TCGplayer price",
+            "actual": "Cardmarket trend"
+          },
+          {
+            "name": "Price was updated recently",
+            "passed": true,
+            "expected": "≤ 7 days",
+            "actual": "3.2 h"
+          }
+        ],
+        "observation": {
+          "label": "Furret, Darkness Ablaze",
+          "value": 0.08,
+          "unit": "EUR",
+          "asOf": "2026-12-18T14:33:53.534Z",
+          "detail": "Cardmarket trend",
+          "link": "https://tcgdex.dev/"
+        },
+        "runner": {
+          "kind": "github-actions",
+          "runId": "50352601074",
+          "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/50352601074",
+          "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+        }
+      },
+      "stats": {
+        "checks": 11,
+        "passed": 11,
+        "passRate": 1,
+        "p50Ms": 382,
+        "p95Ms": 497,
+        "since": "2026-12-16T05:39:58.984Z"
+      },
+      "recent": [
+        {
+          "t": "2026-12-16T05:39:58.984Z",
+          "status": "pass",
+          "durationMs": 411,
+          "value": 0.1
+        },
+        {
+          "t": "2026-12-16T05:48:04.477Z",
+          "status": "pass",
+          "durationMs": 378,
+          "value": 0.1
+        },
+        {
+          "t": "2026-12-16T08:24:11.719Z",
+          "status": "pass",
+          "durationMs": 497,
+          "value": 0.1
+        },
+        {
+          "t": "2026-12-16T17:16:02.681Z",
+          "status": "pass",
+          "durationMs": 485,
+          "value": 0.09
+        },
+        {
+          "t": "2026-12-17T00:07:09.182Z",
+          "status": "pass",
+          "durationMs": 383,
+          "value": 0.09
+        },
+        {
+          "t": "2026-12-17T05:54:51.308Z",
+          "status": "pass",
+          "durationMs": 247,
+          "value": 0.09
+        },
+        {
+          "t": "2026-12-17T13:09:09.873Z",
+          "status": "pass",
+          "durationMs": 494,
+          "value": 0.09
+        },
+        {
+          "t": "2026-12-17T19:45:29.250Z",
+          "status": "pass",
+          "durationMs": 224,
+          "value": 0.08
+        },
+        {
+          "t": "2026-12-18T00:37:35.365Z",
+          "status": "pass",
+          "durationMs": 382,
+          "value": 0.08
+        },
+        {
+          "t": "2026-12-18T09:38:57.706Z",
+          "status": "pass",
+          "durationMs": 332,
+          "value": 0.08
+        },
+        {
+          "t": "2026-12-18T17:44:19.341Z",
+          "status": "pass",
+          "durationMs": 382,
+          "value": 0.08
+        }
+      ]
+    },
+    {
+      "monitor": {
+        "id": "usgs-earthquakes",
+        "name": "Earthquakes",
+        "description": "USGS feed of magnitude 4.5+ earthquakes worldwide in the past day.",
+        "source": {
+          "name": "USGS",
+          "url": "https://earthquake.usgs.gov/earthquakes/feed/"
+        },
+        "endpoint": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_day.geojson",
+        "schedule": "Every 3 hours"
+      },
+      "latest": {
+        "schemaVersion": 1,
+        "kind": "monitor-check",
+        "monitorId": "usgs-earthquakes",
+        "startedAt": "2026-12-18T17:44:19.733Z",
+        "durationMs": 84,
+        "httpStatus": 200,
+        "status": "pass",
+        "assertions": [
+          {
+            "name": "Responds with HTTP 200",
+            "passed": true,
+            "expected": "200",
+            "actual": "200"
+          },
+          {
+            "name": "Returns a JSON body",
+            "passed": true,
+            "expected": "valid JSON",
+            "actual": "valid JSON"
+          },
+          {
+            "name": "Responds within 3000 ms",
+            "passed": true,
+            "expected": "≤ 3000 ms",
+            "actual": "84 ms"
+          },
+          {
+            "name": "Matches the GeoJSON feed contract",
+            "passed": true
+          },
+          {
+            "name": "Event count matches the metadata",
+            "passed": true,
+            "expected": "12",
+            "actual": "12"
+          },
+          {
+            "name": "Feed was generated recently",
+            "passed": true,
+            "expected": "≤ 30 min",
+            "actual": "1 min"
+          },
+          {
+            "name": "Every event is from the past day",
+            "passed": true,
+            "expected": "≤ 25 h",
+            "actual": "22.8 h"
+          }
+        ],
+        "observation": {
+          "label": "M4.5+ earthquakes in the past day",
+          "value": 12,
+          "unit": "events",
+          "asOf": "2026-12-18T17:43:35.000Z",
+          "detail": "Strongest: M7.1, East of Hokkaido, Japan",
+          "link": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u727"
+        },
+        "runner": {
+          "kind": "github-actions",
+          "runId": "50352601074",
+          "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/50352601074",
+          "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+        }
+      },
+      "stats": {
+        "checks": 11,
+        "passed": 11,
+        "passRate": 1,
+        "p50Ms": 91,
+        "p95Ms": 161,
+        "since": "2026-12-16T05:39:59.405Z"
+      },
+      "recent": [
+        {
+          "t": "2026-12-16T05:39:59.405Z",
+          "status": "pass",
+          "durationMs": 161,
+          "value": 19
+        },
+        {
+          "t": "2026-12-16T05:48:04.864Z",
+          "status": "pass",
+          "durationMs": 32,
+          "value": 19
+        },
+        {
+          "t": "2026-12-16T08:24:12.228Z",
+          "status": "pass",
+          "durationMs": 43,
+          "value": 17
+        },
+        {
+          "t": "2026-12-16T17:16:03.179Z",
+          "status": "pass",
+          "durationMs": 91,
+          "value": 18
+        },
+        {
+          "t": "2026-12-17T00:07:09.578Z",
+          "status": "pass",
+          "durationMs": 150,
+          "value": 16
+        },
+        {
+          "t": "2026-12-17T05:54:51.567Z",
+          "status": "pass",
+          "durationMs": 138,
+          "value": 12
+        },
+        {
+          "t": "2026-12-17T13:09:10.381Z",
+          "status": "pass",
+          "durationMs": 113,
+          "value": 8
+        },
+        {
+          "t": "2026-12-17T19:45:29.484Z",
+          "status": "pass",
+          "durationMs": 88,
+          "value": 11
+        },
+        {
+          "t": "2026-12-18T00:37:35.760Z",
+          "status": "pass",
+          "durationMs": 158,
+          "value": 7
+        },
+        {
+          "t": "2026-12-18T09:38:58.051Z",
+          "status": "pass",
+          "durationMs": 22,
+          "value": 12
+        },
+        {
+          "t": "2026-12-18T17:44:19.733Z",
+          "status": "pass",
+          "durationMs": 84,
+          "value": 12
+        }
+      ]
+    },
+    {
+      "monitor": {
+        "id": "gold-spot",
+        "name": "Gold spot price",
+        "description": "Indicative XAU/USD spot price per troy ounce. Reference data, not a tradable quote.",
+        "source": {
+          "name": "XAUS",
+          "url": "https://xaus.com/"
+        },
+        "endpoint": "https://xaus.com/api/v1/spot?compact=1",
+        "schedule": "Every 3 hours"
+      },
+      "latest": {
+        "schemaVersion": 1,
+        "kind": "monitor-check",
+        "monitorId": "gold-spot",
+        "startedAt": "2026-12-18T17:44:19.820Z",
+        "durationMs": 217,
+        "httpStatus": 200,
+        "status": "pass",
+        "assertions": [
+          {
+            "name": "Responds with HTTP 200",
+            "passed": true,
+            "expected": "200",
+            "actual": "200"
+          },
+          {
+            "name": "Returns a JSON body",
+            "passed": true,
+            "expected": "valid JSON",
+            "actual": "valid JSON"
+          },
+          {
+            "name": "Responds within 3000 ms",
+            "passed": true,
+            "expected": "≤ 3000 ms",
+            "actual": "217 ms"
+          },
+          {
+            "name": "Matches the spot price contract",
+            "passed": true
+          },
+          {
+            "name": "Price is quoted in USD per troy ounce",
+            "passed": true,
+            "expected": "USD",
+            "actual": "USD"
+          },
+          {
+            "name": "Source reports data as available",
+            "passed": true,
+            "expected": "fresh or stale",
+            "actual": "fresh"
+          },
+          {
+            "name": "Feed is not marked stale",
+            "passed": true,
+            "expected": "false",
+            "actual": "false"
+          },
+          {
+            "name": "Price is within a plausible band",
+            "passed": true,
+            "expected": "500–20000 USD",
+            "actual": "3649.899902"
+          },
+          {
+            "name": "Price is recent",
+            "passed": true,
+            "expected": "≤ 96 h",
+            "actual": "2 min"
+          }
+        ],
+        "observation": {
+          "label": "Gold, USD per troy ounce",
+          "value": 3649.899902,
+          "unit": "USD/oz",
+          "asOf": "2026-12-18T17:42:39.000Z",
+          "detail": "Indicative price from xaus.com",
+          "link": "https://xaus.com/"
+        },
+        "runner": {
+          "kind": "github-actions",
+          "runId": "50352601074",
+          "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/50352601074",
+          "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+        }
+      },
+      "stats": {
+        "checks": 11,
+        "passed": 11,
+        "passRate": 1,
+        "p50Ms": 217,
+        "p95Ms": 257,
+        "since": "2026-12-16T05:39:59.571Z"
+      },
+      "recent": [
+        {
+          "t": "2026-12-16T05:39:59.571Z",
+          "status": "pass",
+          "durationMs": 233,
+          "value": 3688.100098
+        },
+        {
+          "t": "2026-12-16T05:48:04.898Z",
+          "status": "pass",
+          "durationMs": 223,
+          "value": 3687
+        },
+        {
+          "t": "2026-12-16T08:24:12.277Z",
+          "status": "pass",
+          "durationMs": 160,
+          "value": 3671.919922
+        },
+        {
+          "t": "2026-12-16T17:16:03.273Z",
+          "status": "pass",
+          "durationMs": 117,
+          "value": 3625.179932
+        },
+        {
+          "t": "2026-12-17T00:07:09.732Z",
+          "status": "pass",
+          "durationMs": 257,
+          "value": 3658.560059
+        },
+        {
+          "t": "2026-12-17T05:54:51.709Z",
+          "status": "pass",
+          "durationMs": 107,
+          "value": 3676.399902
+        },
+        {
+          "t": "2026-12-17T13:09:10.499Z",
+          "status": "pass",
+          "durationMs": 239,
+          "value": 3690.689941
+        },
+        {
+          "t": "2026-12-17T19:45:29.575Z",
+          "status": "pass",
+          "durationMs": 202,
+          "value": 3712.189941
+        },
+        {
+          "t": "2026-12-18T00:37:35.922Z",
+          "status": "pass",
+          "durationMs": 250,
+          "value": 3688.949951
+        },
+        {
+          "t": "2026-12-18T09:38:58.078Z",
+          "status": "pass",
+          "durationMs": 161,
+          "value": 3652.199951
+        },
+        {
+          "t": "2026-12-18T17:44:19.820Z",
+          "status": "pass",
+          "durationMs": 217,
+          "value": 3649.899902
+        }
+      ]
+    },
+    {
+      "monitor": {
+        "id": "usd-mxn",
+        "name": "USD/MXN",
+        "description": "Daily reference exchange rate from US dollars to Mexican pesos.",
+        "source": {
+          "name": "Frankfurter",
+          "url": "https://frankfurter.dev/"
+        },
+        "endpoint": "https://api.frankfurter.dev/v1/latest?base=USD&symbols=MXN",
+        "schedule": "Every 3 hours"
+      },
+      "latest": {
+        "schemaVersion": 1,
+        "kind": "monitor-check",
+        "monitorId": "usd-mxn",
+        "startedAt": "2026-12-18T17:44:20.040Z",
+        "durationMs": 52,
+        "httpStatus": 200,
+        "status": "pass",
+        "assertions": [
+          {
+            "name": "Responds with HTTP 200",
+            "passed": true,
+            "expected": "200",
+            "actual": "200"
+          },
+          {
+            "name": "Returns a JSON body",
+            "passed": true,
+            "expected": "valid JSON",
+            "actual": "valid JSON"
+          },
+          {
+            "name": "Responds within 3000 ms",
+            "passed": true,
+            "expected": "≤ 3000 ms",
+            "actual": "52 ms"
+          },
+          {
+            "name": "Matches the latest-rates contract",
+            "passed": true
+          },
+          {
+            "name": "Base currency is USD",
+            "passed": true,
+            "expected": "USD",
+            "actual": "USD"
+          },
+          {
+            "name": "Rate is within a plausible band",
+            "passed": true,
+            "expected": "10–40",
+            "actual": "19.8562"
+          },
+          {
+            "name": "Rate date is recent",
+            "passed": true,
+            "expected": "≤ 5 days old",
+            "actual": "1 days old"
+          }
+        ],
+        "observation": {
+          "label": "US dollar in Mexican pesos",
+          "value": 19.8562,
+          "unit": "MXN",
+          "asOf": null,
+          "detail": "Reference rate for 2026-12-17",
+          "link": "https://frankfurter.dev/"
+        },
+        "runner": {
+          "kind": "github-actions",
+          "runId": "50352601074",
+          "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/50352601074",
+          "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+        }
+      },
+      "stats": {
+        "checks": 11,
+        "passed": 10,
+        "passRate": 0.9090909090909091,
+        "p50Ms": 70,
+        "p95Ms": 5597,
+        "since": "2026-12-16T05:39:59.806Z"
+      },
+      "recent": [
+        {
+          "t": "2026-12-16T05:39:59.806Z",
+          "status": "pass",
+          "durationMs": 164,
+          "value": 19.782
+        },
+        {
+          "t": "2026-12-16T05:48:05.123Z",
+          "status": "pass",
+          "durationMs": 36,
+          "value": 19.782
+        },
+        {
+          "t": "2026-12-16T08:24:12.439Z",
+          "status": "pass",
+          "durationMs": 35,
+          "value": 19.782
+        },
+        {
+          "t": "2026-12-16T17:16:03.393Z",
+          "status": "pass",
+          "durationMs": 146,
+          "value": 19.8645
+        },
+        {
+          "t": "2026-12-17T00:07:09.992Z",
+          "status": "fail",
+          "durationMs": 5597,
+          "value": 19.8645
+        },
+        {
+          "t": "2026-12-17T05:54:51.847Z",
+          "status": "pass",
+          "durationMs": 70,
+          "value": 19.8645
+        },
+        {
+          "t": "2026-12-17T13:09:10.741Z",
+          "status": "pass",
+          "durationMs": 124,
+          "value": 19.8645
+        },
+        {
+          "t": "2026-12-17T19:45:29.780Z",
+          "status": "pass",
+          "durationMs": 66,
+          "value": 19.8562
+        },
+        {
+          "t": "2026-12-18T00:37:36.175Z",
+          "status": "pass",
+          "durationMs": 115,
+          "value": 19.8562
+        },
+        {
+          "t": "2026-12-18T09:38:58.242Z",
+          "status": "pass",
+          "durationMs": 38,
+          "value": 19.8562
+        },
+        {
+          "t": "2026-12-18T17:44:20.040Z",
+          "status": "pass",
+          "durationMs": 52,
+          "value": 19.8562
+        }
+      ]
+    }
+  ]
+}

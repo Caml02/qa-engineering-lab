@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-18T18:22:51.638Z",
+  "runs": [
+    {
+      "id": "gh-50359513111-1",
+      "startedAt": "2026-12-18T18:22:24.383Z",
+      "durationMs": 23315,
+      "status": "pass",
+      "totals": {
+        "passed": 8,
+        "failed": 0,
+        "flaky": 0,
+        "skipped": 0
+      },
+      "playwright": "1.66.0",
+      "runner": {
+        "kind": "github-actions",
+        "runId": "50359513111",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/50359513111",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      },
+      "trigger": "schedule"
+    },
+    {
+      "id": "gh-50128217630-1",
+      "startedAt": "2026-12-17T18:38:27.232Z",
+      "durationMs": 23250,
+      "status": "pass",
+      "totals": {
+        "passed": 8,
+        "failed": 0,
+        "flaky": 0,
+        "skipped": 0
+      },
+      "playwright": "1.66.0",
+      "runner": {
+        "kind": "github-actions",
+        "runId": "50128217630",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/50128217630",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      },
+      "trigger": "schedule"
+    },
+    {
+      "id": "gh-49946733098-1",
+      "startedAt": "2026-12-17T01:02:11.283Z",
+      "durationMs": 21743,
+      "status": "pass",
+      "totals": {
+        "passed": 8,
+        "failed": 0,
+        "flaky": 0,
+        "skipped": 0
+      },
+      "playwright": "1.66.0",
+      "runner": {
+        "kind": "github-actions",
+        "runId": "49946733098",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/49946733098",
+        "commit": "5c7c584696c5a581833fb0a6cbac7b5e77cd7d64"
+      },
+      "trigger": "push"
+    },
+    {
+      "id": "gh-49943617020-1",
+      "startedAt": "2026-12-17T00:41:49.104Z",
+      "durationMs": 12714,
+      "status": "pass",
+      "totals": {
+        "passed": 5,
+        "failed": 0,
+        "flaky": 0,
+        "skipped": 0
+      },
+      "playwright": "1.66.0",
+      "runner": {
+        "kind": "github-actions",
+        "runId": "49943617020",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/49943617020",
+        "commit": "0e43b88804f1ecf996d15e822811200faaa277ec"
+      },
+      "trigger": "push"
+    },
+    {
+      "id": "gh-49914479266-1",
+      "startedAt": "2026-12-16T21:55:41.575Z",
+      "durationMs": 12272,
+      "status": "pass",
+      "totals": {
+        "passed": 5,
+        "failed": 0,
+        "flaky": 0,
+        "skipped": 0
+      },
+      "playwright": "1.66.0",
+      "runner": {
+        "kind": "github-actions",
+        "runId": "49914479266",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/49914479266",
+        "commit": "ca0b76bc50678ec000c644a714247c029ade8729"
+      },
+      "trigger": "schedule"
+    }
+  ]
+}

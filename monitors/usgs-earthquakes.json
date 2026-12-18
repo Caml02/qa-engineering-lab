@@ -1,0 +1,731 @@
+{
+  "schemaVersion": 1,
+  "monitor": {
+    "id": "usgs-earthquakes",
+    "name": "Earthquakes",
+    "description": "USGS feed of magnitude 4.5+ earthquakes worldwide in the past day.",
+    "source": {
+      "name": "USGS",
+      "url": "https://earthquake.usgs.gov/earthquakes/feed/"
+    },
+    "endpoint": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_day.geojson",
+    "schedule": "Every 3 hours"
+  },
+  "checks": [
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "usgs-earthquakes",
+      "startedAt": "2026-12-16T05:39:59.405Z",
+      "durationMs": 161,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "161 ms"
+        },
+        {
+          "name": "Matches the GeoJSON feed contract",
+          "passed": true
+        },
+        {
+          "name": "Event count matches the metadata",
+          "passed": true,
+          "expected": "19",
+          "actual": "19"
+        },
+        {
+          "name": "Feed was generated recently",
+          "passed": true,
+          "expected": "≤ 30 min",
+          "actual": "0 min"
+        },
+        {
+          "name": "Every event is from the past day",
+          "passed": true,
+          "expected": "≤ 25 h",
+          "actual": "23.3 h"
+        }
+      ],
+      "observation": {
+        "label": "M4.5+ earthquakes in the past day",
+        "value": 19,
+        "unit": "events",
+        "asOf": "2026-12-16T05:39:39.000Z",
+        "detail": "Strongest: M5.7, Bonin Islands, Japan region",
+        "link": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6fx"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "49728254515",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/49728254515",
+        "commit": "1660f2baf6007ab5b32b6bafe19700bbd3742836"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "usgs-earthquakes",
+      "startedAt": "2026-12-16T05:48:04.864Z",
+      "durationMs": 32,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "32 ms"
+        },
+        {
+          "name": "Matches the GeoJSON feed contract",
+          "passed": true
+        },
+        {
+          "name": "Event count matches the metadata",
+          "passed": true,
+          "expected": "19",
+          "actual": "19"
+        },
+        {
+          "name": "Feed was generated recently",
+          "passed": true,
+          "expected": "≤ 30 min",
+          "actual": "1 min"
+        },
+        {
+          "name": "Every event is from the past day",
+          "passed": true,
+          "expected": "≤ 25 h",
+          "actual": "23.4 h"
+        }
+      ],
+      "observation": {
+        "label": "M4.5+ earthquakes in the past day",
+        "value": 19,
+        "unit": "events",
+        "asOf": "2026-12-16T05:47:19.000Z",
+        "detail": "Strongest: M5.7, Bonin Islands, Japan region",
+        "link": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6fx"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "49729337635",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/49729337635",
+        "commit": "f8930fc8b3f5a563e774456ba467c604ea0011e3"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "usgs-earthquakes",
+      "startedAt": "2026-12-16T08:24:12.228Z",
+      "durationMs": 43,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "43 ms"
+        },
+        {
+          "name": "Matches the GeoJSON feed contract",
+          "passed": true
+        },
+        {
+          "name": "Event count matches the metadata",
+          "passed": true,
+          "expected": "17",
+          "actual": "17"
+        },
+        {
+          "name": "Feed was generated recently",
+          "passed": true,
+          "expected": "≤ 30 min",
+          "actual": "1 min"
+        },
+        {
+          "name": "Every event is from the past day",
+          "passed": true,
+          "expected": "≤ 25 h",
+          "actual": "19.4 h"
+        }
+      ],
+      "observation": {
+        "label": "M4.5+ earthquakes in the past day",
+        "value": 17,
+        "unit": "events",
+        "asOf": "2026-12-16T08:23:26.000Z",
+        "detail": "Strongest: M5.7, Bonin Islands, Japan region",
+        "link": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6fx"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "49752823793",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/49752823793",
+        "commit": "a73ddc8c0748ede18a1afd2014329a5441fd95d6"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "usgs-earthquakes",
+      "startedAt": "2026-12-16T17:16:03.179Z",
+      "durationMs": 91,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "91 ms"
+        },
+        {
+          "name": "Matches the GeoJSON feed contract",
+          "passed": true
+        },
+        {
+          "name": "Event count matches the metadata",
+          "passed": true,
+          "expected": "18",
+          "actual": "18"
+        },
+        {
+          "name": "Feed was generated recently",
+          "passed": true,
+          "expected": "≤ 30 min",
+          "actual": "0 min"
+        },
+        {
+          "name": "Every event is from the past day",
+          "passed": true,
+          "expected": "≤ 25 h",
+          "actual": "23.4 h"
+        }
+      ],
+      "observation": {
+        "label": "M4.5+ earthquakes in the past day",
+        "value": 18,
+        "unit": "events",
+        "asOf": "2026-12-16T17:16:00.000Z",
+        "detail": "Strongest: M5.7, Bonin Islands, Japan region",
+        "link": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6fx"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "49856761772",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/49856761772",
+        "commit": "ca0b76bc50678ec000c644a714247c029ade8729"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "usgs-earthquakes",
+      "startedAt": "2026-12-17T00:07:09.578Z",
+      "durationMs": 150,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "150 ms"
+        },
+        {
+          "name": "Matches the GeoJSON feed contract",
+          "passed": true
+        },
+        {
+          "name": "Event count matches the metadata",
+          "passed": true,
+          "expected": "16",
+          "actual": "16"
+        },
+        {
+          "name": "Feed was generated recently",
+          "passed": true,
+          "expected": "≤ 30 min",
+          "actual": "0 min"
+        },
+        {
+          "name": "Every event is from the past day",
+          "passed": true,
+          "expected": "≤ 25 h",
+          "actual": "23.1 h"
+        }
+      ],
+      "observation": {
+        "label": "M4.5+ earthquakes in the past day",
+        "value": 16,
+        "unit": "events",
+        "asOf": "2026-12-17T00:07:04.000Z",
+        "detail": "Strongest: M5.7, Rat Islands, Aleutian Islands, Alaska",
+        "link": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6me"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "49938134635",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/49938134635",
+        "commit": "ca0b76bc50678ec000c644a714247c029ade8729"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "usgs-earthquakes",
+      "startedAt": "2026-12-17T05:54:51.567Z",
+      "durationMs": 138,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "138 ms"
+        },
+        {
+          "name": "Matches the GeoJSON feed contract",
+          "passed": true
+        },
+        {
+          "name": "Event count matches the metadata",
+          "passed": true,
+          "expected": "12",
+          "actual": "12"
+        },
+        {
+          "name": "Feed was generated recently",
+          "passed": true,
+          "expected": "≤ 30 min",
+          "actual": "1 min"
+        },
+        {
+          "name": "Every event is from the past day",
+          "passed": true,
+          "expected": "≤ 25 h",
+          "actual": "23.9 h"
+        }
+      ],
+      "observation": {
+        "label": "M4.5+ earthquakes in the past day",
+        "value": 12,
+        "unit": "events",
+        "asOf": "2026-12-17T05:54:00.000Z",
+        "detail": "Strongest: M5.7, Rat Islands, Aleutian Islands, Alaska",
+        "link": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6me"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "49987458316",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/49987458316",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "usgs-earthquakes",
+      "startedAt": "2026-12-17T13:09:10.381Z",
+      "durationMs": 113,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "113 ms"
+        },
+        {
+          "name": "Matches the GeoJSON feed contract",
+          "passed": true
+        },
+        {
+          "name": "Event count matches the metadata",
+          "passed": true,
+          "expected": "8",
+          "actual": "8"
+        },
+        {
+          "name": "Feed was generated recently",
+          "passed": true,
+          "expected": "≤ 30 min",
+          "actual": "1 min"
+        },
+        {
+          "name": "Every event is from the past day",
+          "passed": true,
+          "expected": "≤ 25 h",
+          "actual": "19.7 h"
+        }
+      ],
+      "observation": {
+        "label": "M4.5+ earthquakes in the past day",
+        "value": 8,
+        "unit": "events",
+        "asOf": "2026-12-17T13:08:18.000Z",
+        "detail": "Strongest: M5.7, Rat Islands, Aleutian Islands, Alaska",
+        "link": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6me"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "50060265862",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/50060265862",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "usgs-earthquakes",
+      "startedAt": "2026-12-17T19:45:29.484Z",
+      "durationMs": 88,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "88 ms"
+        },
+        {
+          "name": "Matches the GeoJSON feed contract",
+          "passed": true
+        },
+        {
+          "name": "Event count matches the metadata",
+          "passed": true,
+          "expected": "11",
+          "actual": "11"
+        },
+        {
+          "name": "Feed was generated recently",
+          "passed": true,
+          "expected": "≤ 30 min",
+          "actual": "0 min"
+        },
+        {
+          "name": "Every event is from the past day",
+          "passed": true,
+          "expected": "≤ 25 h",
+          "actual": "22.9 h"
+        }
+      ],
+      "observation": {
+        "label": "M4.5+ earthquakes in the past day",
+        "value": 11,
+        "unit": "events",
+        "asOf": "2026-12-17T19:45:01.000Z",
+        "detail": "Strongest: M5.7, Rat Islands, Aleutian Islands, Alaska",
+        "link": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6me"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "50141815113",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/50141815113",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "usgs-earthquakes",
+      "startedAt": "2026-12-18T00:37:35.760Z",
+      "durationMs": 158,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "158 ms"
+        },
+        {
+          "name": "Matches the GeoJSON feed contract",
+          "passed": true
+        },
+        {
+          "name": "Event count matches the metadata",
+          "passed": true,
+          "expected": "7",
+          "actual": "7"
+        },
+        {
+          "name": "Feed was generated recently",
+          "passed": true,
+          "expected": "≤ 30 min",
+          "actual": "0 min"
+        },
+        {
+          "name": "Every event is from the past day",
+          "passed": true,
+          "expected": "≤ 25 h",
+          "actual": "16.3 h"
+        }
+      ],
+      "observation": {
+        "label": "M4.5+ earthquakes in the past day",
+        "value": 7,
+        "unit": "events",
+        "asOf": "2026-12-18T00:37:22.000Z",
+        "detail": "Strongest: M5.1, 80 km N of Ruteng, Indonesia",
+        "link": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6t1"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "50193951704",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/50193951704",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "usgs-earthquakes",
+      "startedAt": "2026-12-18T09:38:58.051Z",
+      "durationMs": 22,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "22 ms"
+        },
+        {
+          "name": "Matches the GeoJSON feed contract",
+          "passed": true
+        },
+        {
+          "name": "Event count matches the metadata",
+          "passed": true,
+          "expected": "12",
+          "actual": "12"
+        },
+        {
+          "name": "Feed was generated recently",
+          "passed": true,
+          "expected": "≤ 30 min",
+          "actual": "0 min"
+        },
+        {
+          "name": "Every event is from the past day",
+          "passed": true,
+          "expected": "≤ 25 h",
+          "actual": "23.2 h"
+        }
+      ],
+      "observation": {
+        "label": "M4.5+ earthquakes in the past day",
+        "value": 12,
+        "unit": "events",
+        "asOf": "2026-12-18T09:38:44.000Z",
+        "detail": "Strongest: M5.9, 76 km SSW of Ende, Indonesia",
+        "link": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6yx"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "50268126067",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/50268126067",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "usgs-earthquakes",
+      "startedAt": "2026-12-18T17:44:19.733Z",
+      "durationMs": 84,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "84 ms"
+        },
+        {
+          "name": "Matches the GeoJSON feed contract",
+          "passed": true
+        },
+        {
+          "name": "Event count matches the metadata",
+          "passed": true,
+          "expected": "12",
+          "actual": "12"
+        },
+        {
+          "name": "Feed was generated recently",
+          "passed": true,
+          "expected": "≤ 30 min",
+          "actual": "1 min"
+        },
+        {
+          "name": "Every event is from the past day",
+          "passed": true,
+          "expected": "≤ 25 h",
+          "actual": "22.8 h"
+        }
+      ],
+      "observation": {
+        "label": "M4.5+ earthquakes in the past day",
+        "value": 12,
+        "unit": "events",
+        "asOf": "2026-12-18T17:43:35.000Z",
+        "detail": "Strongest: M7.1, East of Hokkaido, Japan",
+        "link": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u727"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "50352601074",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/50352601074",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    }
+  ]
+}

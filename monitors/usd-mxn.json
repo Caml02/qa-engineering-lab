@@ -1,0 +1,731 @@
+{
+  "schemaVersion": 1,
+  "monitor": {
+    "id": "usd-mxn",
+    "name": "USD/MXN",
+    "description": "Daily reference exchange rate from US dollars to Mexican pesos.",
+    "source": {
+      "name": "Frankfurter",
+      "url": "https://frankfurter.dev/"
+    },
+    "endpoint": "https://api.frankfurter.dev/v1/latest?base=USD&symbols=MXN",
+    "schedule": "Every 3 hours"
+  },
+  "checks": [
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "usd-mxn",
+      "startedAt": "2026-12-16T05:39:59.806Z",
+      "durationMs": 164,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "164 ms"
+        },
+        {
+          "name": "Matches the latest-rates contract",
+          "passed": true
+        },
+        {
+          "name": "Base currency is USD",
+          "passed": true,
+          "expected": "USD",
+          "actual": "USD"
+        },
+        {
+          "name": "Rate is within a plausible band",
+          "passed": true,
+          "expected": "10–40",
+          "actual": "19.782"
+        },
+        {
+          "name": "Rate date is recent",
+          "passed": true,
+          "expected": "≤ 5 days old",
+          "actual": "1 days old"
+        }
+      ],
+      "observation": {
+        "label": "US dollar in Mexican pesos",
+        "value": 19.782,
+        "unit": "MXN",
+        "asOf": null,
+        "detail": "Reference rate for 2026-12-15",
+        "link": "https://frankfurter.dev/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "49728254515",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/49728254515",
+        "commit": "1660f2baf6007ab5b32b6bafe19700bbd3742836"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "usd-mxn",
+      "startedAt": "2026-12-16T05:48:05.123Z",
+      "durationMs": 36,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "36 ms"
+        },
+        {
+          "name": "Matches the latest-rates contract",
+          "passed": true
+        },
+        {
+          "name": "Base currency is USD",
+          "passed": true,
+          "expected": "USD",
+          "actual": "USD"
+        },
+        {
+          "name": "Rate is within a plausible band",
+          "passed": true,
+          "expected": "10–40",
+          "actual": "19.782"
+        },
+        {
+          "name": "Rate date is recent",
+          "passed": true,
+          "expected": "≤ 5 days old",
+          "actual": "1 days old"
+        }
+      ],
+      "observation": {
+        "label": "US dollar in Mexican pesos",
+        "value": 19.782,
+        "unit": "MXN",
+        "asOf": null,
+        "detail": "Reference rate for 2026-12-15",
+        "link": "https://frankfurter.dev/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "49729337635",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/49729337635",
+        "commit": "f8930fc8b3f5a563e774456ba467c604ea0011e3"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "usd-mxn",
+      "startedAt": "2026-12-16T08:24:12.439Z",
+      "durationMs": 35,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "35 ms"
+        },
+        {
+          "name": "Matches the latest-rates contract",
+          "passed": true
+        },
+        {
+          "name": "Base currency is USD",
+          "passed": true,
+          "expected": "USD",
+          "actual": "USD"
+        },
+        {
+          "name": "Rate is within a plausible band",
+          "passed": true,
+          "expected": "10–40",
+          "actual": "19.782"
+        },
+        {
+          "name": "Rate date is recent",
+          "passed": true,
+          "expected": "≤ 5 days old",
+          "actual": "1 days old"
+        }
+      ],
+      "observation": {
+        "label": "US dollar in Mexican pesos",
+        "value": 19.782,
+        "unit": "MXN",
+        "asOf": null,
+        "detail": "Reference rate for 2026-12-15",
+        "link": "https://frankfurter.dev/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "49752823793",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/49752823793",
+        "commit": "a73ddc8c0748ede18a1afd2014329a5441fd95d6"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "usd-mxn",
+      "startedAt": "2026-12-16T17:16:03.393Z",
+      "durationMs": 146,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "146 ms"
+        },
+        {
+          "name": "Matches the latest-rates contract",
+          "passed": true
+        },
+        {
+          "name": "Base currency is USD",
+          "passed": true,
+          "expected": "USD",
+          "actual": "USD"
+        },
+        {
+          "name": "Rate is within a plausible band",
+          "passed": true,
+          "expected": "10–40",
+          "actual": "19.8645"
+        },
+        {
+          "name": "Rate date is recent",
+          "passed": true,
+          "expected": "≤ 5 days old",
+          "actual": "0 days old"
+        }
+      ],
+      "observation": {
+        "label": "US dollar in Mexican pesos",
+        "value": 19.8645,
+        "unit": "MXN",
+        "asOf": null,
+        "detail": "Reference rate for 2026-12-16",
+        "link": "https://frankfurter.dev/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "49856761772",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/49856761772",
+        "commit": "ca0b76bc50678ec000c644a714247c029ade8729"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "usd-mxn",
+      "startedAt": "2026-12-17T00:07:09.992Z",
+      "durationMs": 5597,
+      "httpStatus": 200,
+      "status": "fail",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": false,
+          "expected": "≤ 3000 ms",
+          "actual": "5597 ms"
+        },
+        {
+          "name": "Matches the latest-rates contract",
+          "passed": true
+        },
+        {
+          "name": "Base currency is USD",
+          "passed": true,
+          "expected": "USD",
+          "actual": "USD"
+        },
+        {
+          "name": "Rate is within a plausible band",
+          "passed": true,
+          "expected": "10–40",
+          "actual": "19.8645"
+        },
+        {
+          "name": "Rate date is recent",
+          "passed": true,
+          "expected": "≤ 5 days old",
+          "actual": "1 days old"
+        }
+      ],
+      "observation": {
+        "label": "US dollar in Mexican pesos",
+        "value": 19.8645,
+        "unit": "MXN",
+        "asOf": null,
+        "detail": "Reference rate for 2026-12-16",
+        "link": "https://frankfurter.dev/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "49938134635",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/49938134635",
+        "commit": "ca0b76bc50678ec000c644a714247c029ade8729"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "usd-mxn",
+      "startedAt": "2026-12-17T05:54:51.847Z",
+      "durationMs": 70,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "70 ms"
+        },
+        {
+          "name": "Matches the latest-rates contract",
+          "passed": true
+        },
+        {
+          "name": "Base currency is USD",
+          "passed": true,
+          "expected": "USD",
+          "actual": "USD"
+        },
+        {
+          "name": "Rate is within a plausible band",
+          "passed": true,
+          "expected": "10–40",
+          "actual": "19.8645"
+        },
+        {
+          "name": "Rate date is recent",
+          "passed": true,
+          "expected": "≤ 5 days old",
+          "actual": "1 days old"
+        }
+      ],
+      "observation": {
+        "label": "US dollar in Mexican pesos",
+        "value": 19.8645,
+        "unit": "MXN",
+        "asOf": null,
+        "detail": "Reference rate for 2026-12-16",
+        "link": "https://frankfurter.dev/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "49987458316",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/49987458316",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "usd-mxn",
+      "startedAt": "2026-12-17T13:09:10.741Z",
+      "durationMs": 124,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "124 ms"
+        },
+        {
+          "name": "Matches the latest-rates contract",
+          "passed": true
+        },
+        {
+          "name": "Base currency is USD",
+          "passed": true,
+          "expected": "USD",
+          "actual": "USD"
+        },
+        {
+          "name": "Rate is within a plausible band",
+          "passed": true,
+          "expected": "10–40",
+          "actual": "19.8645"
+        },
+        {
+          "name": "Rate date is recent",
+          "passed": true,
+          "expected": "≤ 5 days old",
+          "actual": "1 days old"
+        }
+      ],
+      "observation": {
+        "label": "US dollar in Mexican pesos",
+        "value": 19.8645,
+        "unit": "MXN",
+        "asOf": null,
+        "detail": "Reference rate for 2026-12-16",
+        "link": "https://frankfurter.dev/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "50060265862",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/50060265862",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "usd-mxn",
+      "startedAt": "2026-12-17T19:45:29.780Z",
+      "durationMs": 66,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "66 ms"
+        },
+        {
+          "name": "Matches the latest-rates contract",
+          "passed": true
+        },
+        {
+          "name": "Base currency is USD",
+          "passed": true,
+          "expected": "USD",
+          "actual": "USD"
+        },
+        {
+          "name": "Rate is within a plausible band",
+          "passed": true,
+          "expected": "10–40",
+          "actual": "19.8562"
+        },
+        {
+          "name": "Rate date is recent",
+          "passed": true,
+          "expected": "≤ 5 days old",
+          "actual": "0 days old"
+        }
+      ],
+      "observation": {
+        "label": "US dollar in Mexican pesos",
+        "value": 19.8562,
+        "unit": "MXN",
+        "asOf": null,
+        "detail": "Reference rate for 2026-12-17",
+        "link": "https://frankfurter.dev/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "50141815113",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/50141815113",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "usd-mxn",
+      "startedAt": "2026-12-18T00:37:36.175Z",
+      "durationMs": 115,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "115 ms"
+        },
+        {
+          "name": "Matches the latest-rates contract",
+          "passed": true
+        },
+        {
+          "name": "Base currency is USD",
+          "passed": true,
+          "expected": "USD",
+          "actual": "USD"
+        },
+        {
+          "name": "Rate is within a plausible band",
+          "passed": true,
+          "expected": "10–40",
+          "actual": "19.8562"
+        },
+        {
+          "name": "Rate date is recent",
+          "passed": true,
+          "expected": "≤ 5 days old",
+          "actual": "1 days old"
+        }
+      ],
+      "observation": {
+        "label": "US dollar in Mexican pesos",
+        "value": 19.8562,
+        "unit": "MXN",
+        "asOf": null,
+        "detail": "Reference rate for 2026-12-17",
+        "link": "https://frankfurter.dev/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "50193951704",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/50193951704",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "usd-mxn",
+      "startedAt": "2026-12-18T09:38:58.242Z",
+      "durationMs": 38,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "38 ms"
+        },
+        {
+          "name": "Matches the latest-rates contract",
+          "passed": true
+        },
+        {
+          "name": "Base currency is USD",
+          "passed": true,
+          "expected": "USD",
+          "actual": "USD"
+        },
+        {
+          "name": "Rate is within a plausible band",
+          "passed": true,
+          "expected": "10–40",
+          "actual": "19.8562"
+        },
+        {
+          "name": "Rate date is recent",
+          "passed": true,
+          "expected": "≤ 5 days old",
+          "actual": "1 days old"
+        }
+      ],
+      "observation": {
+        "label": "US dollar in Mexican pesos",
+        "value": 19.8562,
+        "unit": "MXN",
+        "asOf": null,
+        "detail": "Reference rate for 2026-12-17",
+        "link": "https://frankfurter.dev/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "50268126067",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/50268126067",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "usd-mxn",
+      "startedAt": "2026-12-18T17:44:20.040Z",
+      "durationMs": 52,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "52 ms"
+        },
+        {
+          "name": "Matches the latest-rates contract",
+          "passed": true
+        },
+        {
+          "name": "Base currency is USD",
+          "passed": true,
+          "expected": "USD",
+          "actual": "USD"
+        },
+        {
+          "name": "Rate is within a plausible band",
+          "passed": true,
+          "expected": "10–40",
+          "actual": "19.8562"
+        },
+        {
+          "name": "Rate date is recent",
+          "passed": true,
+          "expected": "≤ 5 days old",
+          "actual": "1 days old"
+        }
+      ],
+      "observation": {
+        "label": "US dollar in Mexican pesos",
+        "value": 19.8562,
+        "unit": "MXN",
+        "asOf": null,
+        "detail": "Reference rate for 2026-12-17",
+        "link": "https://frankfurter.dev/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "50352601074",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/50352601074",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    }
+  ]
+}
