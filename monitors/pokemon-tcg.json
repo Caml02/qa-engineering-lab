@@ -726,6 +726,71 @@
         "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/50352601074",
         "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
       }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "pokemon-tcg",
+      "startedAt": "2026-12-18T22:00:33.570Z",
+      "durationMs": 268,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "268 ms"
+        },
+        {
+          "name": "Matches the card contract",
+          "passed": true
+        },
+        {
+          "name": "Returns the requested card",
+          "passed": true,
+          "expected": "swsh3-136",
+          "actual": "swsh3-136"
+        },
+        {
+          "name": "Has a market price",
+          "passed": true,
+          "expected": "Cardmarket or TCGplayer price",
+          "actual": "Cardmarket trend"
+        },
+        {
+          "name": "Price was updated recently",
+          "passed": true,
+          "expected": "≤ 7 days",
+          "actual": "7.4 h"
+        }
+      ],
+      "observation": {
+        "label": "Furret, Darkness Ablaze",
+        "value": 0.08,
+        "unit": "EUR",
+        "asOf": "2026-12-18T14:33:53.535Z",
+        "detail": "Cardmarket trend",
+        "link": "https://tcgdex.dev/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "50397229120",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/50397229120",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
     }
   ]
 }
