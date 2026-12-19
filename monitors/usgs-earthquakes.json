@@ -791,6 +791,71 @@
         "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/50397229120",
         "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
       }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "usgs-earthquakes",
+      "startedAt": "2026-12-19T05:15:33.522Z",
+      "durationMs": 123,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "123 ms"
+        },
+        {
+          "name": "Matches the GeoJSON feed contract",
+          "passed": true
+        },
+        {
+          "name": "Event count matches the metadata",
+          "passed": true,
+          "expected": "20",
+          "actual": "20"
+        },
+        {
+          "name": "Feed was generated recently",
+          "passed": true,
+          "expected": "≤ 30 min",
+          "actual": "0 min"
+        },
+        {
+          "name": "Every event is from the past day",
+          "passed": true,
+          "expected": "≤ 25 h",
+          "actual": "22.4 h"
+        }
+      ],
+      "observation": {
+        "label": "M4.5+ earthquakes in the past day",
+        "value": 20,
+        "unit": "events",
+        "asOf": "2026-12-19T05:15:13.000Z",
+        "detail": "Strongest: M7.1, East of Hokkaido, Japan",
+        "link": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u727"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "50447798482",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/50447798482",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
     }
   ]
 }

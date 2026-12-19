@@ -935,6 +935,83 @@
         "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/50397229120",
         "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
       }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "gold-spot",
+      "startedAt": "2026-12-19T05:15:33.648Z",
+      "durationMs": 170,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "170 ms"
+        },
+        {
+          "name": "Matches the spot price contract",
+          "passed": true
+        },
+        {
+          "name": "Price is quoted in USD per troy ounce",
+          "passed": true,
+          "expected": "USD",
+          "actual": "USD"
+        },
+        {
+          "name": "Source reports data as available",
+          "passed": true,
+          "expected": "fresh or stale",
+          "actual": "fresh"
+        },
+        {
+          "name": "Feed is not marked stale",
+          "passed": true,
+          "expected": "false",
+          "actual": "false"
+        },
+        {
+          "name": "Price is within a plausible band",
+          "passed": true,
+          "expected": "500–20000 USD",
+          "actual": "3657.75"
+        },
+        {
+          "name": "Price is recent",
+          "passed": true,
+          "expected": "≤ 96 h",
+          "actual": "1 min"
+        }
+      ],
+      "observation": {
+        "label": "Gold, USD per troy ounce",
+        "value": 3657.75,
+        "unit": "USD/oz",
+        "asOf": "2026-12-19T05:14:38.915Z",
+        "detail": "Indicative price from xaus.com",
+        "link": "https://xaus.com/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "50447798482",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/50447798482",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
     }
   ]
 }
