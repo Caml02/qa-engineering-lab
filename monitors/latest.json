@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-19T05:15:33.924Z",
+  "generatedAt": "2026-12-19T12:12:30.688Z",
   "monitors": [
     {
       "monitor": {
@@ -18,8 +18,8 @@
         "schemaVersion": 1,
         "kind": "monitor-check",
         "monitorId": "pokemon-tcg",
-        "startedAt": "2026-12-19T05:15:33.253Z",
-        "durationMs": 261,
+        "startedAt": "2026-12-19T12:12:30.267Z",
+        "durationMs": 203,
         "httpStatus": 200,
         "status": "pass",
         "assertions": [
@@ -39,7 +39,7 @@
             "name": "Responds within 3000 ms",
             "passed": true,
             "expected": "≤ 3000 ms",
-            "actual": "261 ms"
+            "actual": "203 ms"
           },
           {
             "name": "Matches the card contract",
@@ -61,29 +61,29 @@
             "name": "Price was updated recently",
             "passed": true,
             "expected": "≤ 7 days",
-            "actual": "14.7 h"
+            "actual": "21.6 h"
           }
         ],
         "observation": {
           "label": "Furret, Darkness Ablaze",
           "value": 0.08,
           "unit": "EUR",
-          "asOf": "2026-12-18T14:33:53.530Z",
+          "asOf": "2026-12-18T14:33:53.528Z",
           "detail": "Cardmarket trend",
           "link": "https://tcgdex.dev/"
         },
         "runner": {
           "kind": "github-actions",
-          "runId": "50447798482",
-          "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/50447798482",
+          "runId": "50485832679",
+          "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/50485832679",
           "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
         }
       },
       "stats": {
-        "checks": 13,
-        "passed": 13,
+        "checks": 14,
+        "passed": 14,
         "passRate": 1,
-        "p50Ms": 382,
+        "p50Ms": 378,
         "p95Ms": 497,
         "since": "2026-12-16T05:39:58.984Z"
       },
@@ -165,6 +165,12 @@
           "status": "pass",
           "durationMs": 261,
           "value": 0.08
+        },
+        {
+          "t": "2026-12-19T12:12:30.267Z",
+          "status": "pass",
+          "durationMs": 203,
+          "value": 0.08
         }
       ]
     },
@@ -184,8 +190,8 @@
         "schemaVersion": 1,
         "kind": "monitor-check",
         "monitorId": "usgs-earthquakes",
-        "startedAt": "2026-12-19T05:15:33.522Z",
-        "durationMs": 123,
+        "startedAt": "2026-12-19T12:12:30.479Z",
+        "durationMs": 60,
         "httpStatus": 200,
         "status": "pass",
         "assertions": [
@@ -205,7 +211,7 @@
             "name": "Responds within 3000 ms",
             "passed": true,
             "expected": "≤ 3000 ms",
-            "actual": "123 ms"
+            "actual": "60 ms"
           },
           {
             "name": "Matches the GeoJSON feed contract",
@@ -214,42 +220,42 @@
           {
             "name": "Event count matches the metadata",
             "passed": true,
-            "expected": "20",
-            "actual": "20"
+            "expected": "19",
+            "actual": "19"
           },
           {
             "name": "Feed was generated recently",
             "passed": true,
             "expected": "≤ 30 min",
-            "actual": "0 min"
+            "actual": "1 min"
           },
           {
             "name": "Every event is from the past day",
             "passed": true,
             "expected": "≤ 25 h",
-            "actual": "22.4 h"
+            "actual": "23.3 h"
           }
         ],
         "observation": {
           "label": "M4.5+ earthquakes in the past day",
-          "value": 20,
+          "value": 19,
           "unit": "events",
-          "asOf": "2026-12-19T05:15:13.000Z",
+          "asOf": "2026-12-19T12:11:45.000Z",
           "detail": "Strongest: M7.1, East of Hokkaido, Japan",
           "link": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u727"
         },
         "runner": {
           "kind": "github-actions",
-          "runId": "50447798482",
-          "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/50447798482",
+          "runId": "50485832679",
+          "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/50485832679",
           "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
         }
       },
       "stats": {
-        "checks": 13,
-        "passed": 13,
+        "checks": 14,
+        "passed": 14,
         "passRate": 1,
-        "p50Ms": 96,
+        "p50Ms": 91,
         "p95Ms": 161,
         "since": "2026-12-16T05:39:59.405Z"
       },
@@ -331,6 +337,12 @@
           "status": "pass",
           "durationMs": 123,
           "value": 20
+        },
+        {
+          "t": "2026-12-19T12:12:30.479Z",
+          "status": "pass",
+          "durationMs": 60,
+          "value": 19
         }
       ]
     },
@@ -350,8 +362,8 @@
         "schemaVersion": 1,
         "kind": "monitor-check",
         "monitorId": "gold-spot",
-        "startedAt": "2026-12-19T05:15:33.648Z",
-        "durationMs": 170,
+        "startedAt": "2026-12-19T12:12:30.542Z",
+        "durationMs": 90,
         "httpStatus": 200,
         "status": "pass",
         "assertions": [
@@ -371,7 +383,7 @@
             "name": "Responds within 3000 ms",
             "passed": true,
             "expected": "≤ 3000 ms",
-            "actual": "170 ms"
+            "actual": "90 ms"
           },
           {
             "name": "Matches the spot price contract",
@@ -412,22 +424,22 @@
           "label": "Gold, USD per troy ounce",
           "value": 3657.75,
           "unit": "USD/oz",
-          "asOf": "2026-12-19T05:14:38.915Z",
+          "asOf": "2026-12-19T12:11:31.916Z",
           "detail": "Indicative price from xaus.com",
           "link": "https://xaus.com/"
         },
         "runner": {
           "kind": "github-actions",
-          "runId": "50447798482",
-          "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/50447798482",
+          "runId": "50485832679",
+          "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/50485832679",
           "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
         }
       },
       "stats": {
-        "checks": 13,
-        "passed": 13,
+        "checks": 14,
+        "passed": 14,
         "passRate": 1,
-        "p50Ms": 202,
+        "p50Ms": 179,
         "p95Ms": 257,
         "since": "2026-12-16T05:39:59.571Z"
       },
@@ -509,6 +521,12 @@
           "status": "pass",
           "durationMs": 170,
           "value": 3657.75
+        },
+        {
+          "t": "2026-12-19T12:12:30.542Z",
+          "status": "pass",
+          "durationMs": 90,
+          "value": 3657.75
         }
       ]
     },
@@ -528,8 +546,8 @@
         "schemaVersion": 1,
         "kind": "monitor-check",
         "monitorId": "usd-mxn",
-        "startedAt": "2026-12-19T05:15:33.821Z",
-        "durationMs": 102,
+        "startedAt": "2026-12-19T12:12:30.636Z",
+        "durationMs": 50,
         "httpStatus": 200,
         "status": "pass",
         "assertions": [
@@ -549,7 +567,7 @@
             "name": "Responds within 3000 ms",
             "passed": true,
             "expected": "≤ 3000 ms",
-            "actual": "102 ms"
+            "actual": "50 ms"
           },
           {
             "name": "Matches the latest-rates contract",
@@ -584,16 +602,16 @@
         },
         "runner": {
           "kind": "github-actions",
-          "runId": "50447798482",
-          "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/50447798482",
+          "runId": "50485832679",
+          "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/50485832679",
           "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
         }
       },
       "stats": {
-        "checks": 13,
-        "passed": 12,
-        "passRate": 0.9230769230769231,
-        "p50Ms": 102,
+        "checks": 14,
+        "passed": 13,
+        "passRate": 0.9285714285714286,
+        "p50Ms": 70,
         "p95Ms": 5597,
         "since": "2026-12-16T05:39:59.806Z"
       },
@@ -674,6 +692,12 @@
           "t": "2026-12-19T05:15:33.821Z",
           "status": "pass",
           "durationMs": 102,
+          "value": 19.9888
+        },
+        {
+          "t": "2026-12-19T12:12:30.636Z",
+          "status": "pass",
+          "durationMs": 50,
           "value": 19.9888
         }
       ]
