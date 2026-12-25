@@ -1,0 +1,2634 @@
+{
+  "schemaVersion": 1,
+  "monitor": {
+    "id": "gold-spot",
+    "name": "Gold spot price",
+    "description": "Indicative XAU/USD spot price per troy ounce. Reference data, not a tradable quote.",
+    "source": {
+      "name": "XAUS",
+      "url": "https://xaus.com/"
+    },
+    "endpoint": "https://xaus.com/api/v1/spot?compact=1",
+    "schedule": "Every 3 hours"
+  },
+  "checks": [
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "gold-spot",
+      "startedAt": "2026-12-16T05:39:59.571Z",
+      "durationMs": 233,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "233 ms"
+        },
+        {
+          "name": "Matches the spot price contract",
+          "passed": true
+        },
+        {
+          "name": "Price is quoted in USD per troy ounce",
+          "passed": true,
+          "expected": "USD",
+          "actual": "USD"
+        },
+        {
+          "name": "Source reports data as available",
+          "passed": true,
+          "expected": "fresh or stale",
+          "actual": "fresh"
+        },
+        {
+          "name": "Feed is not marked stale",
+          "passed": true,
+          "expected": "false",
+          "actual": "false"
+        },
+        {
+          "name": "Price is within a plausible band",
+          "passed": true,
+          "expected": "500–20000 USD",
+          "actual": "3688.100098"
+        },
+        {
+          "name": "Price is recent",
+          "passed": true,
+          "expected": "≤ 96 h",
+          "actual": "1 min"
+        }
+      ],
+      "observation": {
+        "label": "Gold, USD per troy ounce",
+        "value": 3688.100098,
+        "unit": "USD/oz",
+        "asOf": "2026-12-16T05:38:34.000Z",
+        "detail": "Indicative price from xaus.com",
+        "link": "https://xaus.com/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "49728254515",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/49728254515",
+        "commit": "1660f2baf6007ab5b32b6bafe19700bbd3742836"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "gold-spot",
+      "startedAt": "2026-12-16T05:48:04.898Z",
+      "durationMs": 223,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "223 ms"
+        },
+        {
+          "name": "Matches the spot price contract",
+          "passed": true
+        },
+        {
+          "name": "Price is quoted in USD per troy ounce",
+          "passed": true,
+          "expected": "USD",
+          "actual": "USD"
+        },
+        {
+          "name": "Source reports data as available",
+          "passed": true,
+          "expected": "fresh or stale",
+          "actual": "fresh"
+        },
+        {
+          "name": "Feed is not marked stale",
+          "passed": true,
+          "expected": "false",
+          "actual": "false"
+        },
+        {
+          "name": "Price is within a plausible band",
+          "passed": true,
+          "expected": "500–20000 USD",
+          "actual": "3687"
+        },
+        {
+          "name": "Price is recent",
+          "passed": true,
+          "expected": "≤ 96 h",
+          "actual": "1 min"
+        }
+      ],
+      "observation": {
+        "label": "Gold, USD per troy ounce",
+        "value": 3687,
+        "unit": "USD/oz",
+        "asOf": "2026-12-16T05:47:34.000Z",
+        "detail": "Indicative price from xaus.com",
+        "link": "https://xaus.com/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "49729337635",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/49729337635",
+        "commit": "f8930fc8b3f5a563e774456ba467c604ea0011e3"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "gold-spot",
+      "startedAt": "2026-12-16T08:24:12.277Z",
+      "durationMs": 160,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "160 ms"
+        },
+        {
+          "name": "Matches the spot price contract",
+          "passed": true
+        },
+        {
+          "name": "Price is quoted in USD per troy ounce",
+          "passed": true,
+          "expected": "USD",
+          "actual": "USD"
+        },
+        {
+          "name": "Source reports data as available",
+          "passed": true,
+          "expected": "fresh or stale",
+          "actual": "fresh"
+        },
+        {
+          "name": "Feed is not marked stale",
+          "passed": true,
+          "expected": "false",
+          "actual": "false"
+        },
+        {
+          "name": "Price is within a plausible band",
+          "passed": true,
+          "expected": "500–20000 USD",
+          "actual": "3671.919922"
+        },
+        {
+          "name": "Price is recent",
+          "passed": true,
+          "expected": "≤ 96 h",
+          "actual": "1 min"
+        }
+      ],
+      "observation": {
+        "label": "Gold, USD per troy ounce",
+        "value": 3671.919922,
+        "unit": "USD/oz",
+        "asOf": "2026-12-16T08:23:34.000Z",
+        "detail": "Indicative price from xaus.com",
+        "link": "https://xaus.com/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "49752823793",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/49752823793",
+        "commit": "a73ddc8c0748ede18a1afd2014329a5441fd95d6"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "gold-spot",
+      "startedAt": "2026-12-16T17:16:03.273Z",
+      "durationMs": 117,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "117 ms"
+        },
+        {
+          "name": "Matches the spot price contract",
+          "passed": true
+        },
+        {
+          "name": "Price is quoted in USD per troy ounce",
+          "passed": true,
+          "expected": "USD",
+          "actual": "USD"
+        },
+        {
+          "name": "Source reports data as available",
+          "passed": true,
+          "expected": "fresh or stale",
+          "actual": "fresh"
+        },
+        {
+          "name": "Feed is not marked stale",
+          "passed": true,
+          "expected": "false",
+          "actual": "false"
+        },
+        {
+          "name": "Price is within a plausible band",
+          "passed": true,
+          "expected": "500–20000 USD",
+          "actual": "3625.179932"
+        },
+        {
+          "name": "Price is recent",
+          "passed": true,
+          "expected": "≤ 96 h",
+          "actual": "1 min"
+        }
+      ],
+      "observation": {
+        "label": "Gold, USD per troy ounce",
+        "value": 3625.179932,
+        "unit": "USD/oz",
+        "asOf": "2026-12-16T17:15:06.000Z",
+        "detail": "Indicative price from xaus.com",
+        "link": "https://xaus.com/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "49856761772",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/49856761772",
+        "commit": "ca0b76bc50678ec000c644a714247c029ade8729"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "gold-spot",
+      "startedAt": "2026-12-17T00:07:09.732Z",
+      "durationMs": 257,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "257 ms"
+        },
+        {
+          "name": "Matches the spot price contract",
+          "passed": true
+        },
+        {
+          "name": "Price is quoted in USD per troy ounce",
+          "passed": true,
+          "expected": "USD",
+          "actual": "USD"
+        },
+        {
+          "name": "Source reports data as available",
+          "passed": true,
+          "expected": "fresh or stale",
+          "actual": "fresh"
+        },
+        {
+          "name": "Feed is not marked stale",
+          "passed": true,
+          "expected": "false",
+          "actual": "false"
+        },
+        {
+          "name": "Price is within a plausible band",
+          "passed": true,
+          "expected": "500–20000 USD",
+          "actual": "3658.560059"
+        },
+        {
+          "name": "Price is recent",
+          "passed": true,
+          "expected": "≤ 96 h",
+          "actual": "1 min"
+        }
+      ],
+      "observation": {
+        "label": "Gold, USD per troy ounce",
+        "value": 3658.560059,
+        "unit": "USD/oz",
+        "asOf": "2026-12-17T00:06:36.000Z",
+        "detail": "Indicative price from xaus.com",
+        "link": "https://xaus.com/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "49938134635",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/49938134635",
+        "commit": "ca0b76bc50678ec000c644a714247c029ade8729"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "gold-spot",
+      "startedAt": "2026-12-17T05:54:51.709Z",
+      "durationMs": 107,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "107 ms"
+        },
+        {
+          "name": "Matches the spot price contract",
+          "passed": true
+        },
+        {
+          "name": "Price is quoted in USD per troy ounce",
+          "passed": true,
+          "expected": "USD",
+          "actual": "USD"
+        },
+        {
+          "name": "Source reports data as available",
+          "passed": true,
+          "expected": "fresh or stale",
+          "actual": "fresh"
+        },
+        {
+          "name": "Feed is not marked stale",
+          "passed": true,
+          "expected": "false",
+          "actual": "false"
+        },
+        {
+          "name": "Price is within a plausible band",
+          "passed": true,
+          "expected": "500–20000 USD",
+          "actual": "3676.399902"
+        },
+        {
+          "name": "Price is recent",
+          "passed": true,
+          "expected": "≤ 96 h",
+          "actual": "1 min"
+        }
+      ],
+      "observation": {
+        "label": "Gold, USD per troy ounce",
+        "value": 3676.399902,
+        "unit": "USD/oz",
+        "asOf": "2026-12-17T05:54:06.000Z",
+        "detail": "Indicative price from xaus.com",
+        "link": "https://xaus.com/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "49987458316",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/49987458316",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "gold-spot",
+      "startedAt": "2026-12-17T13:09:10.499Z",
+      "durationMs": 239,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "239 ms"
+        },
+        {
+          "name": "Matches the spot price contract",
+          "passed": true
+        },
+        {
+          "name": "Price is quoted in USD per troy ounce",
+          "passed": true,
+          "expected": "USD",
+          "actual": "USD"
+        },
+        {
+          "name": "Source reports data as available",
+          "passed": true,
+          "expected": "fresh or stale",
+          "actual": "fresh"
+        },
+        {
+          "name": "Feed is not marked stale",
+          "passed": true,
+          "expected": "false",
+          "actual": "false"
+        },
+        {
+          "name": "Price is within a plausible band",
+          "passed": true,
+          "expected": "500–20000 USD",
+          "actual": "3690.689941"
+        },
+        {
+          "name": "Price is recent",
+          "passed": true,
+          "expected": "≤ 96 h",
+          "actual": "1 min"
+        }
+      ],
+      "observation": {
+        "label": "Gold, USD per troy ounce",
+        "value": 3690.689941,
+        "unit": "USD/oz",
+        "asOf": "2026-12-17T13:08:37.000Z",
+        "detail": "Indicative price from xaus.com",
+        "link": "https://xaus.com/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "50060265862",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/50060265862",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "gold-spot",
+      "startedAt": "2026-12-17T19:45:29.575Z",
+      "durationMs": 202,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "202 ms"
+        },
+        {
+          "name": "Matches the spot price contract",
+          "passed": true
+        },
+        {
+          "name": "Price is quoted in USD per troy ounce",
+          "passed": true,
+          "expected": "USD",
+          "actual": "USD"
+        },
+        {
+          "name": "Source reports data as available",
+          "passed": true,
+          "expected": "fresh or stale",
+          "actual": "fresh"
+        },
+        {
+          "name": "Feed is not marked stale",
+          "passed": true,
+          "expected": "false",
+          "actual": "false"
+        },
+        {
+          "name": "Price is within a plausible band",
+          "passed": true,
+          "expected": "500–20000 USD",
+          "actual": "3712.189941"
+        },
+        {
+          "name": "Price is recent",
+          "passed": true,
+          "expected": "≤ 96 h",
+          "actual": "0 min"
+        }
+      ],
+      "observation": {
+        "label": "Gold, USD per troy ounce",
+        "value": 3712.189941,
+        "unit": "USD/oz",
+        "asOf": "2026-12-17T19:45:07.000Z",
+        "detail": "Indicative price from xaus.com",
+        "link": "https://xaus.com/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "50141815113",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/50141815113",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "gold-spot",
+      "startedAt": "2026-12-18T00:37:35.922Z",
+      "durationMs": 250,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "250 ms"
+        },
+        {
+          "name": "Matches the spot price contract",
+          "passed": true
+        },
+        {
+          "name": "Price is quoted in USD per troy ounce",
+          "passed": true,
+          "expected": "USD",
+          "actual": "USD"
+        },
+        {
+          "name": "Source reports data as available",
+          "passed": true,
+          "expected": "fresh or stale",
+          "actual": "fresh"
+        },
+        {
+          "name": "Feed is not marked stale",
+          "passed": true,
+          "expected": "false",
+          "actual": "false"
+        },
+        {
+          "name": "Price is within a plausible band",
+          "passed": true,
+          "expected": "500–20000 USD",
+          "actual": "3688.949951"
+        },
+        {
+          "name": "Price is recent",
+          "passed": true,
+          "expected": "≤ 96 h",
+          "actual": "0 min"
+        }
+      ],
+      "observation": {
+        "label": "Gold, USD per troy ounce",
+        "value": 3688.949951,
+        "unit": "USD/oz",
+        "asOf": "2026-12-18T00:37:08.000Z",
+        "detail": "Indicative price from xaus.com",
+        "link": "https://xaus.com/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "50193951704",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/50193951704",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "gold-spot",
+      "startedAt": "2026-12-18T09:38:58.078Z",
+      "durationMs": 161,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "161 ms"
+        },
+        {
+          "name": "Matches the spot price contract",
+          "passed": true
+        },
+        {
+          "name": "Price is quoted in USD per troy ounce",
+          "passed": true,
+          "expected": "USD",
+          "actual": "USD"
+        },
+        {
+          "name": "Source reports data as available",
+          "passed": true,
+          "expected": "fresh or stale",
+          "actual": "fresh"
+        },
+        {
+          "name": "Feed is not marked stale",
+          "passed": true,
+          "expected": "false",
+          "actual": "false"
+        },
+        {
+          "name": "Price is within a plausible band",
+          "passed": true,
+          "expected": "500–20000 USD",
+          "actual": "3652.199951"
+        },
+        {
+          "name": "Price is recent",
+          "passed": true,
+          "expected": "≤ 96 h",
+          "actual": "1 min"
+        }
+      ],
+      "observation": {
+        "label": "Gold, USD per troy ounce",
+        "value": 3652.199951,
+        "unit": "USD/oz",
+        "asOf": "2026-12-18T09:38:08.000Z",
+        "detail": "Indicative price from xaus.com",
+        "link": "https://xaus.com/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "50268126067",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/50268126067",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "gold-spot",
+      "startedAt": "2026-12-18T17:44:19.820Z",
+      "durationMs": 217,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "217 ms"
+        },
+        {
+          "name": "Matches the spot price contract",
+          "passed": true
+        },
+        {
+          "name": "Price is quoted in USD per troy ounce",
+          "passed": true,
+          "expected": "USD",
+          "actual": "USD"
+        },
+        {
+          "name": "Source reports data as available",
+          "passed": true,
+          "expected": "fresh or stale",
+          "actual": "fresh"
+        },
+        {
+          "name": "Feed is not marked stale",
+          "passed": true,
+          "expected": "false",
+          "actual": "false"
+        },
+        {
+          "name": "Price is within a plausible band",
+          "passed": true,
+          "expected": "500–20000 USD",
+          "actual": "3649.899902"
+        },
+        {
+          "name": "Price is recent",
+          "passed": true,
+          "expected": "≤ 96 h",
+          "actual": "2 min"
+        }
+      ],
+      "observation": {
+        "label": "Gold, USD per troy ounce",
+        "value": 3649.899902,
+        "unit": "USD/oz",
+        "asOf": "2026-12-18T17:42:39.000Z",
+        "detail": "Indicative price from xaus.com",
+        "link": "https://xaus.com/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "50352601074",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/50352601074",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "gold-spot",
+      "startedAt": "2026-12-18T22:00:33.952Z",
+      "durationMs": 179,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "179 ms"
+        },
+        {
+          "name": "Matches the spot price contract",
+          "passed": true
+        },
+        {
+          "name": "Price is quoted in USD per troy ounce",
+          "passed": true,
+          "expected": "USD",
+          "actual": "USD"
+        },
+        {
+          "name": "Source reports data as available",
+          "passed": true,
+          "expected": "fresh or stale",
+          "actual": "fresh"
+        },
+        {
+          "name": "Feed is not marked stale",
+          "passed": true,
+          "expected": "false",
+          "actual": "false"
+        },
+        {
+          "name": "Price is within a plausible band",
+          "passed": true,
+          "expected": "500–20000 USD",
+          "actual": "3657.090088"
+        },
+        {
+          "name": "Price is recent",
+          "passed": true,
+          "expected": "≤ 96 h",
+          "actual": "1 min"
+        }
+      ],
+      "observation": {
+        "label": "Gold, USD per troy ounce",
+        "value": 3657.090088,
+        "unit": "USD/oz",
+        "asOf": "2026-12-18T21:59:10.000Z",
+        "detail": "Indicative price from xaus.com",
+        "link": "https://xaus.com/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "50397229120",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/50397229120",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "gold-spot",
+      "startedAt": "2026-12-19T05:15:33.648Z",
+      "durationMs": 170,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "170 ms"
+        },
+        {
+          "name": "Matches the spot price contract",
+          "passed": true
+        },
+        {
+          "name": "Price is quoted in USD per troy ounce",
+          "passed": true,
+          "expected": "USD",
+          "actual": "USD"
+        },
+        {
+          "name": "Source reports data as available",
+          "passed": true,
+          "expected": "fresh or stale",
+          "actual": "fresh"
+        },
+        {
+          "name": "Feed is not marked stale",
+          "passed": true,
+          "expected": "false",
+          "actual": "false"
+        },
+        {
+          "name": "Price is within a plausible band",
+          "passed": true,
+          "expected": "500–20000 USD",
+          "actual": "3657.75"
+        },
+        {
+          "name": "Price is recent",
+          "passed": true,
+          "expected": "≤ 96 h",
+          "actual": "1 min"
+        }
+      ],
+      "observation": {
+        "label": "Gold, USD per troy ounce",
+        "value": 3657.75,
+        "unit": "USD/oz",
+        "asOf": "2026-12-19T05:14:38.915Z",
+        "detail": "Indicative price from xaus.com",
+        "link": "https://xaus.com/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "50447798482",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/50447798482",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "gold-spot",
+      "startedAt": "2026-12-19T12:12:30.542Z",
+      "durationMs": 90,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "90 ms"
+        },
+        {
+          "name": "Matches the spot price contract",
+          "passed": true
+        },
+        {
+          "name": "Price is quoted in USD per troy ounce",
+          "passed": true,
+          "expected": "USD",
+          "actual": "USD"
+        },
+        {
+          "name": "Source reports data as available",
+          "passed": true,
+          "expected": "fresh or stale",
+          "actual": "fresh"
+        },
+        {
+          "name": "Feed is not marked stale",
+          "passed": true,
+          "expected": "false",
+          "actual": "false"
+        },
+        {
+          "name": "Price is within a plausible band",
+          "passed": true,
+          "expected": "500–20000 USD",
+          "actual": "3657.75"
+        },
+        {
+          "name": "Price is recent",
+          "passed": true,
+          "expected": "≤ 96 h",
+          "actual": "1 min"
+        }
+      ],
+      "observation": {
+        "label": "Gold, USD per troy ounce",
+        "value": 3657.75,
+        "unit": "USD/oz",
+        "asOf": "2026-12-19T12:11:31.916Z",
+        "detail": "Indicative price from xaus.com",
+        "link": "https://xaus.com/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "50485832679",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/50485832679",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "gold-spot",
+      "startedAt": "2026-12-19T17:08:04.064Z",
+      "durationMs": 75,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "75 ms"
+        },
+        {
+          "name": "Matches the spot price contract",
+          "passed": true
+        },
+        {
+          "name": "Price is quoted in USD per troy ounce",
+          "passed": true,
+          "expected": "USD",
+          "actual": "USD"
+        },
+        {
+          "name": "Source reports data as available",
+          "passed": true,
+          "expected": "fresh or stale",
+          "actual": "fresh"
+        },
+        {
+          "name": "Feed is not marked stale",
+          "passed": true,
+          "expected": "false",
+          "actual": "false"
+        },
+        {
+          "name": "Price is within a plausible band",
+          "passed": true,
+          "expected": "500–20000 USD",
+          "actual": "3657.75"
+        },
+        {
+          "name": "Price is recent",
+          "passed": true,
+          "expected": "≤ 96 h",
+          "actual": "1 min"
+        }
+      ],
+      "observation": {
+        "label": "Gold, USD per troy ounce",
+        "value": 3657.75,
+        "unit": "USD/oz",
+        "asOf": "2026-12-19T17:06:45.243Z",
+        "detail": "Indicative price from xaus.com",
+        "link": "https://xaus.com/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "50515230293",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/50515230293",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "gold-spot",
+      "startedAt": "2026-12-19T21:20:54.443Z",
+      "durationMs": 146,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "146 ms"
+        },
+        {
+          "name": "Matches the spot price contract",
+          "passed": true
+        },
+        {
+          "name": "Price is quoted in USD per troy ounce",
+          "passed": true,
+          "expected": "USD",
+          "actual": "USD"
+        },
+        {
+          "name": "Source reports data as available",
+          "passed": true,
+          "expected": "fresh or stale",
+          "actual": "fresh"
+        },
+        {
+          "name": "Feed is not marked stale",
+          "passed": true,
+          "expected": "false",
+          "actual": "false"
+        },
+        {
+          "name": "Price is within a plausible band",
+          "passed": true,
+          "expected": "500–20000 USD",
+          "actual": "3657.75"
+        },
+        {
+          "name": "Price is recent",
+          "passed": true,
+          "expected": "≤ 96 h",
+          "actual": "1 min"
+        }
+      ],
+      "observation": {
+        "label": "Gold, USD per troy ounce",
+        "value": 3657.75,
+        "unit": "USD/oz",
+        "asOf": "2026-12-19T21:19:37.502Z",
+        "detail": "Indicative price from xaus.com",
+        "link": "https://xaus.com/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "50541159692",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/50541159692",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "gold-spot",
+      "startedAt": "2026-12-20T05:03:47.489Z",
+      "durationMs": 163,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "163 ms"
+        },
+        {
+          "name": "Matches the spot price contract",
+          "passed": true
+        },
+        {
+          "name": "Price is quoted in USD per troy ounce",
+          "passed": true,
+          "expected": "USD",
+          "actual": "USD"
+        },
+        {
+          "name": "Source reports data as available",
+          "passed": true,
+          "expected": "fresh or stale",
+          "actual": "fresh"
+        },
+        {
+          "name": "Feed is not marked stale",
+          "passed": true,
+          "expected": "false",
+          "actual": "false"
+        },
+        {
+          "name": "Price is within a plausible band",
+          "passed": true,
+          "expected": "500–20000 USD",
+          "actual": "3657.75"
+        },
+        {
+          "name": "Price is recent",
+          "passed": true,
+          "expected": "≤ 96 h",
+          "actual": "1 min"
+        }
+      ],
+      "observation": {
+        "label": "Gold, USD per troy ounce",
+        "value": 3657.75,
+        "unit": "USD/oz",
+        "asOf": "2026-12-20T05:03:01.365Z",
+        "detail": "Indicative price from xaus.com",
+        "link": "https://xaus.com/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "50583901931",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/50583901931",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "gold-spot",
+      "startedAt": "2026-12-20T12:21:09.606Z",
+      "durationMs": 113,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "113 ms"
+        },
+        {
+          "name": "Matches the spot price contract",
+          "passed": true
+        },
+        {
+          "name": "Price is quoted in USD per troy ounce",
+          "passed": true,
+          "expected": "USD",
+          "actual": "USD"
+        },
+        {
+          "name": "Source reports data as available",
+          "passed": true,
+          "expected": "fresh or stale",
+          "actual": "fresh"
+        },
+        {
+          "name": "Feed is not marked stale",
+          "passed": true,
+          "expected": "false",
+          "actual": "false"
+        },
+        {
+          "name": "Price is within a plausible band",
+          "passed": true,
+          "expected": "500–20000 USD",
+          "actual": "3657.75"
+        },
+        {
+          "name": "Price is recent",
+          "passed": true,
+          "expected": "≤ 96 h",
+          "actual": "1 min"
+        }
+      ],
+      "observation": {
+        "label": "Gold, USD per troy ounce",
+        "value": 3657.75,
+        "unit": "USD/oz",
+        "asOf": "2026-12-20T12:20:13.039Z",
+        "detail": "Indicative price from xaus.com",
+        "link": "https://xaus.com/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "50624355978",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/50624355978",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "gold-spot",
+      "startedAt": "2026-12-20T19:20:56.144Z",
+      "durationMs": 164,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "164 ms"
+        },
+        {
+          "name": "Matches the spot price contract",
+          "passed": true
+        },
+        {
+          "name": "Price is quoted in USD per troy ounce",
+          "passed": true,
+          "expected": "USD",
+          "actual": "USD"
+        },
+        {
+          "name": "Source reports data as available",
+          "passed": true,
+          "expected": "fresh or stale",
+          "actual": "fresh"
+        },
+        {
+          "name": "Feed is not marked stale",
+          "passed": true,
+          "expected": "false",
+          "actual": "false"
+        },
+        {
+          "name": "Price is within a plausible band",
+          "passed": true,
+          "expected": "500–20000 USD",
+          "actual": "3657.75"
+        },
+        {
+          "name": "Price is recent",
+          "passed": true,
+          "expected": "≤ 96 h",
+          "actual": "0 min"
+        }
+      ],
+      "observation": {
+        "label": "Gold, USD per troy ounce",
+        "value": 3657.75,
+        "unit": "USD/oz",
+        "asOf": "2026-12-20T19:20:33.303Z",
+        "detail": "Indicative price from xaus.com",
+        "link": "https://xaus.com/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "50668844323",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/50668844323",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "gold-spot",
+      "startedAt": "2026-12-21T00:25:07.807Z",
+      "durationMs": 185,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "185 ms"
+        },
+        {
+          "name": "Matches the spot price contract",
+          "passed": true
+        },
+        {
+          "name": "Price is quoted in USD per troy ounce",
+          "passed": true,
+          "expected": "USD",
+          "actual": "USD"
+        },
+        {
+          "name": "Source reports data as available",
+          "passed": true,
+          "expected": "fresh or stale",
+          "actual": "fresh"
+        },
+        {
+          "name": "Feed is not marked stale",
+          "passed": true,
+          "expected": "false",
+          "actual": "false"
+        },
+        {
+          "name": "Price is within a plausible band",
+          "passed": true,
+          "expected": "500–20000 USD",
+          "actual": "3678.639893"
+        },
+        {
+          "name": "Price is recent",
+          "passed": true,
+          "expected": "≤ 96 h",
+          "actual": "1 min"
+        }
+      ],
+      "observation": {
+        "label": "Gold, USD per troy ounce",
+        "value": 3678.639893,
+        "unit": "USD/oz",
+        "asOf": "2026-12-21T00:24:32.000Z",
+        "detail": "Indicative price from xaus.com",
+        "link": "https://xaus.com/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "50700618559",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/50700618559",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "gold-spot",
+      "startedAt": "2026-12-21T10:37:55.196Z",
+      "durationMs": 220,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "220 ms"
+        },
+        {
+          "name": "Matches the spot price contract",
+          "passed": true
+        },
+        {
+          "name": "Price is quoted in USD per troy ounce",
+          "passed": true,
+          "expected": "USD",
+          "actual": "USD"
+        },
+        {
+          "name": "Source reports data as available",
+          "passed": true,
+          "expected": "fresh or stale",
+          "actual": "fresh"
+        },
+        {
+          "name": "Feed is not marked stale",
+          "passed": true,
+          "expected": "false",
+          "actual": "false"
+        },
+        {
+          "name": "Price is within a plausible band",
+          "passed": true,
+          "expected": "500–20000 USD",
+          "actual": "3645.800049"
+        },
+        {
+          "name": "Price is recent",
+          "passed": true,
+          "expected": "≤ 96 h",
+          "actual": "1 min"
+        }
+      ],
+      "observation": {
+        "label": "Gold, USD per troy ounce",
+        "value": 3645.800049,
+        "unit": "USD/oz",
+        "asOf": "2026-12-21T10:36:33.000Z",
+        "detail": "Indicative price from xaus.com",
+        "link": "https://xaus.com/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "50782042075",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/50782042075",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "gold-spot",
+      "startedAt": "2026-12-21T21:05:06.533Z",
+      "durationMs": 162,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "162 ms"
+        },
+        {
+          "name": "Matches the spot price contract",
+          "passed": true
+        },
+        {
+          "name": "Price is quoted in USD per troy ounce",
+          "passed": true,
+          "expected": "USD",
+          "actual": "USD"
+        },
+        {
+          "name": "Source reports data as available",
+          "passed": true,
+          "expected": "fresh or stale",
+          "actual": "fresh"
+        },
+        {
+          "name": "Feed is not marked stale",
+          "passed": true,
+          "expected": "false",
+          "actual": "false"
+        },
+        {
+          "name": "Price is within a plausible band",
+          "passed": true,
+          "expected": "500–20000 USD",
+          "actual": "3617.860107"
+        },
+        {
+          "name": "Price is recent",
+          "passed": true,
+          "expected": "≤ 96 h",
+          "actual": "2 min"
+        }
+      ],
+      "observation": {
+        "label": "Gold, USD per troy ounce",
+        "value": 3617.860107,
+        "unit": "USD/oz",
+        "asOf": "2026-12-21T21:03:35.000Z",
+        "detail": "Indicative price from xaus.com",
+        "link": "https://xaus.com/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "50898766143",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/50898766143",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "gold-spot",
+      "startedAt": "2026-12-22T02:41:29.414Z",
+      "durationMs": 221,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "221 ms"
+        },
+        {
+          "name": "Matches the spot price contract",
+          "passed": true
+        },
+        {
+          "name": "Price is quoted in USD per troy ounce",
+          "passed": true,
+          "expected": "USD",
+          "actual": "USD"
+        },
+        {
+          "name": "Source reports data as available",
+          "passed": true,
+          "expected": "fresh or stale",
+          "actual": "fresh"
+        },
+        {
+          "name": "Feed is not marked stale",
+          "passed": true,
+          "expected": "false",
+          "actual": "false"
+        },
+        {
+          "name": "Price is within a plausible band",
+          "passed": true,
+          "expected": "500–20000 USD",
+          "actual": "3612.209961"
+        },
+        {
+          "name": "Price is recent",
+          "passed": true,
+          "expected": "≤ 96 h",
+          "actual": "0 min"
+        }
+      ],
+      "observation": {
+        "label": "Gold, USD per troy ounce",
+        "value": 3612.209961,
+        "unit": "USD/oz",
+        "asOf": "2026-12-22T02:41:05.000Z",
+        "detail": "Indicative price from xaus.com",
+        "link": "https://xaus.com/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "50956208222",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/50956208222",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "gold-spot",
+      "startedAt": "2026-12-22T10:16:55.455Z",
+      "durationMs": 97,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "97 ms"
+        },
+        {
+          "name": "Matches the spot price contract",
+          "passed": true
+        },
+        {
+          "name": "Price is quoted in USD per troy ounce",
+          "passed": true,
+          "expected": "USD",
+          "actual": "USD"
+        },
+        {
+          "name": "Source reports data as available",
+          "passed": true,
+          "expected": "fresh or stale",
+          "actual": "fresh"
+        },
+        {
+          "name": "Feed is not marked stale",
+          "passed": true,
+          "expected": "false",
+          "actual": "false"
+        },
+        {
+          "name": "Price is within a plausible band",
+          "passed": true,
+          "expected": "500–20000 USD",
+          "actual": "3586.530029"
+        },
+        {
+          "name": "Price is recent",
+          "passed": true,
+          "expected": "≤ 96 h",
+          "actual": "0 min"
+        }
+      ],
+      "observation": {
+        "label": "Gold, USD per troy ounce",
+        "value": 3586.530029,
+        "unit": "USD/oz",
+        "asOf": "2026-12-22T10:16:36.000Z",
+        "detail": "Indicative price from xaus.com",
+        "link": "https://xaus.com/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "51031831202",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/51031831202",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "gold-spot",
+      "startedAt": "2026-12-22T19:21:33.122Z",
+      "durationMs": 83,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "83 ms"
+        },
+        {
+          "name": "Matches the spot price contract",
+          "passed": true
+        },
+        {
+          "name": "Price is quoted in USD per troy ounce",
+          "passed": true,
+          "expected": "USD",
+          "actual": "USD"
+        },
+        {
+          "name": "Source reports data as available",
+          "passed": true,
+          "expected": "fresh or stale",
+          "actual": "fresh"
+        },
+        {
+          "name": "Feed is not marked stale",
+          "passed": true,
+          "expected": "false",
+          "actual": "false"
+        },
+        {
+          "name": "Price is within a plausible band",
+          "passed": true,
+          "expected": "500–20000 USD",
+          "actual": "3594.5"
+        },
+        {
+          "name": "Price is recent",
+          "passed": true,
+          "expected": "≤ 96 h",
+          "actual": "0 min"
+        }
+      ],
+      "observation": {
+        "label": "Gold, USD per troy ounce",
+        "value": 3594.5,
+        "unit": "USD/oz",
+        "asOf": "2026-12-22T19:21:06.000Z",
+        "detail": "Indicative price from xaus.com",
+        "link": "https://xaus.com/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "51147692273",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/51147692273",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "gold-spot",
+      "startedAt": "2026-12-23T01:25:29.044Z",
+      "durationMs": 306,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "306 ms"
+        },
+        {
+          "name": "Matches the spot price contract",
+          "passed": true
+        },
+        {
+          "name": "Price is quoted in USD per troy ounce",
+          "passed": true,
+          "expected": "USD",
+          "actual": "USD"
+        },
+        {
+          "name": "Source reports data as available",
+          "passed": true,
+          "expected": "fresh or stale",
+          "actual": "fresh"
+        },
+        {
+          "name": "Feed is not marked stale",
+          "passed": true,
+          "expected": "false",
+          "actual": "false"
+        },
+        {
+          "name": "Price is within a plausible band",
+          "passed": true,
+          "expected": "500–20000 USD",
+          "actual": "3600.540039"
+        },
+        {
+          "name": "Price is recent",
+          "passed": true,
+          "expected": "≤ 96 h",
+          "actual": "0 min"
+        }
+      ],
+      "observation": {
+        "label": "Gold, USD per troy ounce",
+        "value": 3600.540039,
+        "unit": "USD/oz",
+        "asOf": "2026-12-23T01:25:07.000Z",
+        "detail": "Indicative price from xaus.com",
+        "link": "https://xaus.com/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "51218130135",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/51218130135",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "gold-spot",
+      "startedAt": "2026-12-23T10:04:39.457Z",
+      "durationMs": 405,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "405 ms"
+        },
+        {
+          "name": "Matches the spot price contract",
+          "passed": true
+        },
+        {
+          "name": "Price is quoted in USD per troy ounce",
+          "passed": true,
+          "expected": "USD",
+          "actual": "USD"
+        },
+        {
+          "name": "Source reports data as available",
+          "passed": true,
+          "expected": "fresh or stale",
+          "actual": "fresh"
+        },
+        {
+          "name": "Feed is not marked stale",
+          "passed": true,
+          "expected": "false",
+          "actual": "false"
+        },
+        {
+          "name": "Price is within a plausible band",
+          "passed": true,
+          "expected": "500–20000 USD",
+          "actual": "3603.860107"
+        },
+        {
+          "name": "Price is recent",
+          "passed": true,
+          "expected": "≤ 96 h",
+          "actual": "1 min"
+        }
+      ],
+      "observation": {
+        "label": "Gold, USD per troy ounce",
+        "value": 3603.860107,
+        "unit": "USD/oz",
+        "asOf": "2026-12-23T10:04:08.000Z",
+        "detail": "Indicative price from xaus.com",
+        "link": "https://xaus.com/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "51304874185",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/51304874185",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "gold-spot",
+      "startedAt": "2026-12-23T19:00:42.929Z",
+      "durationMs": 176,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "176 ms"
+        },
+        {
+          "name": "Matches the spot price contract",
+          "passed": true
+        },
+        {
+          "name": "Price is quoted in USD per troy ounce",
+          "passed": true,
+          "expected": "USD",
+          "actual": "USD"
+        },
+        {
+          "name": "Source reports data as available",
+          "passed": true,
+          "expected": "fresh or stale",
+          "actual": "fresh"
+        },
+        {
+          "name": "Feed is not marked stale",
+          "passed": true,
+          "expected": "false",
+          "actual": "false"
+        },
+        {
+          "name": "Price is within a plausible band",
+          "passed": true,
+          "expected": "500–20000 USD",
+          "actual": "3607.149902"
+        },
+        {
+          "name": "Price is recent",
+          "passed": true,
+          "expected": "≤ 96 h",
+          "actual": "0 min"
+        }
+      ],
+      "observation": {
+        "label": "Gold, USD per troy ounce",
+        "value": 3607.149902,
+        "unit": "USD/oz",
+        "asOf": "2026-12-23T19:00:38.000Z",
+        "detail": "Indicative price from xaus.com",
+        "link": "https://xaus.com/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "51413340471",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/51413340471",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "gold-spot",
+      "startedAt": "2026-12-24T01:29:50.307Z",
+      "durationMs": 158,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "158 ms"
+        },
+        {
+          "name": "Matches the spot price contract",
+          "passed": true
+        },
+        {
+          "name": "Price is quoted in USD per troy ounce",
+          "passed": true,
+          "expected": "USD",
+          "actual": "USD"
+        },
+        {
+          "name": "Source reports data as available",
+          "passed": true,
+          "expected": "fresh or stale",
+          "actual": "fresh"
+        },
+        {
+          "name": "Feed is not marked stale",
+          "passed": true,
+          "expected": "false",
+          "actual": "false"
+        },
+        {
+          "name": "Price is within a plausible band",
+          "passed": true,
+          "expected": "500–20000 USD",
+          "actual": "3607.870117"
+        },
+        {
+          "name": "Price is recent",
+          "passed": true,
+          "expected": "≤ 96 h",
+          "actual": "0 min"
+        }
+      ],
+      "observation": {
+        "label": "Gold, USD per troy ounce",
+        "value": 3607.870117,
+        "unit": "USD/oz",
+        "asOf": "2026-12-24T01:29:39.000Z",
+        "detail": "Indicative price from xaus.com",
+        "link": "https://xaus.com/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "51482832784",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/51482832784",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "gold-spot",
+      "startedAt": "2026-12-24T10:26:14.567Z",
+      "durationMs": 117,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "117 ms"
+        },
+        {
+          "name": "Matches the spot price contract",
+          "passed": true
+        },
+        {
+          "name": "Price is quoted in USD per troy ounce",
+          "passed": true,
+          "expected": "USD",
+          "actual": "USD"
+        },
+        {
+          "name": "Source reports data as available",
+          "passed": true,
+          "expected": "fresh or stale",
+          "actual": "fresh"
+        },
+        {
+          "name": "Feed is not marked stale",
+          "passed": true,
+          "expected": "false",
+          "actual": "false"
+        },
+        {
+          "name": "Price is within a plausible band",
+          "passed": true,
+          "expected": "500–20000 USD",
+          "actual": "3650.669922"
+        },
+        {
+          "name": "Price is recent",
+          "passed": true,
+          "expected": "≤ 96 h",
+          "actual": "0 min"
+        }
+      ],
+      "observation": {
+        "label": "Gold, USD per troy ounce",
+        "value": 3650.669922,
+        "unit": "USD/oz",
+        "asOf": "2026-12-24T10:26:10.000Z",
+        "detail": "Indicative price from xaus.com",
+        "link": "https://xaus.com/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "51565251145",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/51565251145",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "gold-spot",
+      "startedAt": "2026-12-24T18:45:51.808Z",
+      "durationMs": 188,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "188 ms"
+        },
+        {
+          "name": "Matches the spot price contract",
+          "passed": true
+        },
+        {
+          "name": "Price is quoted in USD per troy ounce",
+          "passed": true,
+          "expected": "USD",
+          "actual": "USD"
+        },
+        {
+          "name": "Source reports data as available",
+          "passed": true,
+          "expected": "fresh or stale",
+          "actual": "fresh"
+        },
+        {
+          "name": "Feed is not marked stale",
+          "passed": true,
+          "expected": "false",
+          "actual": "false"
+        },
+        {
+          "name": "Price is within a plausible band",
+          "passed": true,
+          "expected": "500–20000 USD",
+          "actual": "3637.820068"
+        },
+        {
+          "name": "Price is recent",
+          "passed": true,
+          "expected": "≤ 96 h",
+          "actual": "0 min"
+        }
+      ],
+      "observation": {
+        "label": "Gold, USD per troy ounce",
+        "value": 3637.820068,
+        "unit": "USD/oz",
+        "asOf": "2026-12-24T18:45:40.000Z",
+        "detail": "Indicative price from xaus.com",
+        "link": "https://xaus.com/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "51646481519",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/51646481519",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "gold-spot",
+      "startedAt": "2026-12-25T01:21:42.483Z",
+      "durationMs": 476,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "476 ms"
+        },
+        {
+          "name": "Matches the spot price contract",
+          "passed": true
+        },
+        {
+          "name": "Price is quoted in USD per troy ounce",
+          "passed": true,
+          "expected": "USD",
+          "actual": "USD"
+        },
+        {
+          "name": "Source reports data as available",
+          "passed": true,
+          "expected": "fresh or stale",
+          "actual": "fresh"
+        },
+        {
+          "name": "Feed is not marked stale",
+          "passed": true,
+          "expected": "false",
+          "actual": "false"
+        },
+        {
+          "name": "Price is within a plausible band",
+          "passed": true,
+          "expected": "500–20000 USD",
+          "actual": "3636.98999"
+        },
+        {
+          "name": "Price is recent",
+          "passed": true,
+          "expected": "≤ 96 h",
+          "actual": "0 min"
+        }
+      ],
+      "observation": {
+        "label": "Gold, USD per troy ounce",
+        "value": 3636.98999,
+        "unit": "USD/oz",
+        "asOf": "2026-12-25T01:21:41.000Z",
+        "detail": "Indicative price from xaus.com",
+        "link": "https://xaus.com/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "51700978389",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/51700978389",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "gold-spot",
+      "startedAt": "2026-12-25T10:37:10.584Z",
+      "durationMs": 197,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "197 ms"
+        },
+        {
+          "name": "Matches the spot price contract",
+          "passed": true
+        },
+        {
+          "name": "Price is quoted in USD per troy ounce",
+          "passed": true,
+          "expected": "USD",
+          "actual": "USD"
+        },
+        {
+          "name": "Source reports data as available",
+          "passed": true,
+          "expected": "fresh or stale",
+          "actual": "fresh"
+        },
+        {
+          "name": "Feed is not marked stale",
+          "passed": true,
+          "expected": "false",
+          "actual": "false"
+        },
+        {
+          "name": "Price is within a plausible band",
+          "passed": true,
+          "expected": "500–20000 USD",
+          "actual": "3636.98999"
+        },
+        {
+          "name": "Price is recent",
+          "passed": true,
+          "expected": "≤ 96 h",
+          "actual": "0 min"
+        }
+      ],
+      "observation": {
+        "label": "Gold, USD per troy ounce",
+        "value": 3636.98999,
+        "unit": "USD/oz",
+        "asOf": "2026-12-25T10:36:41.000Z",
+        "detail": "Indicative price from xaus.com",
+        "link": "https://xaus.com/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "51771592187",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/51771592187",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "gold-spot",
+      "startedAt": "2026-12-25T18:44:25.375Z",
+      "durationMs": 132,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "132 ms"
+        },
+        {
+          "name": "Matches the spot price contract",
+          "passed": true
+        },
+        {
+          "name": "Price is quoted in USD per troy ounce",
+          "passed": true,
+          "expected": "USD",
+          "actual": "USD"
+        },
+        {
+          "name": "Source reports data as available",
+          "passed": true,
+          "expected": "fresh or stale",
+          "actual": "fresh"
+        },
+        {
+          "name": "Feed is not marked stale",
+          "passed": true,
+          "expected": "false",
+          "actual": "false"
+        },
+        {
+          "name": "Price is within a plausible band",
+          "passed": true,
+          "expected": "500–20000 USD",
+          "actual": "3636.98999"
+        },
+        {
+          "name": "Price is recent",
+          "passed": true,
+          "expected": "≤ 96 h",
+          "actual": "0 min"
+        }
+      ],
+      "observation": {
+        "label": "Gold, USD per troy ounce",
+        "value": 3636.98999,
+        "unit": "USD/oz",
+        "asOf": "2026-12-25T18:44:12.000Z",
+        "detail": "Indicative price from xaus.com",
+        "link": "https://xaus.com/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "51831175630",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/51831175630",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1186 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-25T18:44:25.559Z",
+  "monitors": [
+    {
+      "monitor": {
+        "id": "pokemon-tcg",
+        "name": "Pokémon TCG prices",
+        "description": "Market price of one Pokémon card (Furret, Darkness Ablaze) as reported by TCGdex from Cardmarket and TCGplayer.",
+        "source": {
+          "name": "TCGdex",
+          "url": "https://tcgdex.dev/"
+        },
+        "endpoint": "https://api.tcgdex.net/v2/en/cards/swsh3-136",
+        "schedule": "Every 3 hours"
+      },
+      "latest": {
+        "schemaVersion": 1,
+        "kind": "monitor-check",
+        "monitorId": "pokemon-tcg",
+        "startedAt": "2026-12-25T18:44:24.640Z",
+        "durationMs": 687,
+        "httpStatus": 200,
+        "status": "pass",
+        "assertions": [
+          {
+            "name": "Responds with HTTP 200",
+            "passed": true,
+            "expected": "200",
+            "actual": "200"
+          },
+          {
+            "name": "Returns a JSON body",
+            "passed": true,
+            "expected": "valid JSON",
+            "actual": "valid JSON"
+          },
+          {
+            "name": "Responds within 3000 ms",
+            "passed": true,
+            "expected": "≤ 3000 ms",
+            "actual": "687 ms"
+          },
+          {
+            "name": "Matches the card contract",
+            "passed": true
+          },
+          {
+            "name": "Returns the requested card",
+            "passed": true,
+            "expected": "swsh3-136",
+            "actual": "swsh3-136"
+          },
+          {
+            "name": "Has a market price",
+            "passed": true,
+            "expected": "Cardmarket or TCGplayer price",
+            "actual": "Cardmarket trend"
+          },
+          {
+            "name": "Price was updated recently",
+            "passed": true,
+            "expected": "≤ 7 days",
+            "actual": "1.7 h"
+          }
+        ],
+        "observation": {
+          "label": "Furret, Darkness Ablaze",
+          "value": 0.11,
+          "unit": "EUR",
+          "asOf": "2026-12-25T17:04:23.616Z",
+          "detail": "Cardmarket trend",
+          "link": "https://tcgdex.dev/"
+        },
+        "runner": {
+          "kind": "github-actions",
+          "runId": "51831175630",
+          "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/51831175630",
+          "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+        }
+      },
+      "stats": {
+        "checks": 34,
+        "passed": 34,
+        "passRate": 1,
+        "p50Ms": 315,
+        "p95Ms": 532,
+        "since": "2026-12-16T05:39:58.984Z"
+      },
+      "recent": [
+        {
+          "t": "2026-12-16T05:39:58.984Z",
+          "status": "pass",
+          "durationMs": 411,
+          "value": 0.1
+        },
+        {
+          "t": "2026-12-16T05:48:04.477Z",
+          "status": "pass",
+          "durationMs": 378,
+          "value": 0.1
+        },
+        {
+          "t": "2026-12-16T08:24:11.719Z",
+          "status": "pass",
+          "durationMs": 497,
+          "value": 0.1
+        },
+        {
+          "t": "2026-12-16T17:16:02.681Z",
+          "status": "pass",
+          "durationMs": 485,
+          "value": 0.09
+        },
+        {
+          "t": "2026-12-17T00:07:09.182Z",
+          "status": "pass",
+          "durationMs": 383,
+          "value": 0.09
+        },
+        {
+          "t": "2026-12-17T05:54:51.308Z",
+          "status": "pass",
+          "durationMs": 247,
+          "value": 0.09
+        },
+        {
+          "t": "2026-12-17T13:09:09.873Z",
+          "status": "pass",
+          "durationMs": 494,
+          "value": 0.09
+        },
+        {
+          "t": "2026-12-17T19:45:29.250Z",
+          "status": "pass",
+          "durationMs": 224,
+          "value": 0.08
+        },
+        {
+          "t": "2026-12-18T00:37:35.365Z",
+          "status": "pass",
+          "durationMs": 382,
+          "value": 0.08
+        },
+        {
+          "t": "2026-12-18T09:38:57.706Z",
+          "status": "pass",
+          "durationMs": 332,
+          "value": 0.08
+        },
+        {
+          "t": "2026-12-18T17:44:19.341Z",
+          "status": "pass",
+          "durationMs": 382,
+          "value": 0.08
+        },
+        {
+          "t": "2026-12-18T22:00:33.570Z",
+          "status": "pass",
+          "durationMs": 268,
+          "value": 0.08
+        },
+        {
+          "t": "2026-12-19T05:15:33.253Z",
+          "status": "pass",
+          "durationMs": 261,
+          "value": 0.08
+        },
+        {
+          "t": "2026-12-19T12:12:30.267Z",
+          "status": "pass",
+          "durationMs": 203,
+          "value": 0.08
+        },
+        {
+          "t": "2026-12-19T17:08:03.826Z",
+          "status": "pass",
+          "durationMs": 155,
+          "value": 0.08
+        },
+        {
+          "t": "2026-12-19T21:20:53.989Z",
+          "status": "pass",
+          "durationMs": 352,
+          "value": 0.08
+        },
+        {
+          "t": "2026-12-20T05:03:47.124Z",
+          "status": "pass",
+          "durationMs": 263,
+          "value": 0.08
+        },
+        {
+          "t": "2026-12-20T12:21:09.209Z",
+          "status": "pass",
+          "durationMs": 330,
+          "value": 0.08
+        },
+        {
+          "t": "2026-12-20T19:20:55.924Z",
+          "status": "pass",
+          "durationMs": 167,
+          "value": 0.08
+        },
+        {
+          "t": "2026-12-21T00:25:07.442Z",
+          "status": "pass",
+          "durationMs": 315,
+          "value": 0.08
+        },
+        {
+          "t": "2026-12-21T10:37:54.681Z",
+          "status": "pass",
+          "durationMs": 388,
+          "value": 0.08
+        },
+        {
+          "t": "2026-12-21T21:05:06.242Z",
+          "status": "pass",
+          "durationMs": 174,
+          "value": 0.09
+        },
+        {
+          "t": "2026-12-22T02:41:28.857Z",
+          "status": "pass",
+          "durationMs": 435,
+          "value": 0.09
+        },
+        {
+          "t": "2026-12-22T10:16:55.104Z",
+          "status": "pass",
+          "durationMs": 236,
+          "value": 0.09
+        },
+        {
+          "t": "2026-12-22T19:21:32.834Z",
+          "status": "pass",
+          "durationMs": 250,
+          "value": 0.13
+        },
+        {
+          "t": "2026-12-23T01:25:28.119Z",
+          "status": "pass",
+          "durationMs": 532,
+          "value": 0.13
+        },
+        {
+          "t": "2026-12-23T10:04:39.128Z",
+          "status": "pass",
+          "durationMs": 208,
+          "value": 0.13
+        },
+        {
+          "t": "2026-12-23T19:00:42.612Z",
+          "status": "pass",
+          "durationMs": 236,
+          "value": 0.13
+        },
+        {
+          "t": "2026-12-24T01:29:49.937Z",
+          "status": "pass",
+          "durationMs": 256,
+          "value": 0.13
+        },
+        {
+          "t": "2026-12-24T10:26:14.113Z",
+          "status": "pass",
+          "durationMs": 416,
+          "value": 0.13
+        },
+        {
+          "t": "2026-12-24T18:45:51.394Z",
+          "status": "pass",
+          "durationMs": 315,
+          "value": 0.12
+        },
+        {
+          "t": "2026-12-25T01:21:41.953Z",
+          "status": "pass",
+          "durationMs": 444,
+          "value": 0.12
+        },
+        {
+          "t": "2026-12-25T10:37:10.180Z",
+          "status": "pass",
+          "durationMs": 311,
+          "value": 0.12
+        },
+        {
+          "t": "2026-12-25T18:44:24.640Z",
+          "status": "pass",
+          "durationMs": 687,
+          "value": 0.11
+        }
+      ]
+    },
+    {
+      "monitor": {
+        "id": "usgs-earthquakes",
+        "name": "Earthquakes",
+        "description": "USGS feed of magnitude 4.5+ earthquakes worldwide in the past day.",
+        "source": {
+          "name": "USGS",
+          "url": "https://earthquake.usgs.gov/earthquakes/feed/"
+        },
+        "endpoint": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_day.geojson",
+        "schedule": "Every 3 hours"
+      },
+      "latest": {
+        "schemaVersion": 1,
+        "kind": "monitor-check",
+        "monitorId": "usgs-earthquakes",
+        "startedAt": "2026-12-25T18:44:25.342Z",
+        "durationMs": 25,
+        "httpStatus": 200,
+        "status": "pass",
+        "assertions": [
+          {
+            "name": "Responds with HTTP 200",
+            "passed": true,
+            "expected": "200",
+            "actual": "200"
+          },
+          {
+            "name": "Returns a JSON body",
+            "passed": true,
+            "expected": "valid JSON",
+            "actual": "valid JSON"
+          },
+          {
+            "name": "Responds within 3000 ms",
+            "passed": true,
+            "expected": "≤ 3000 ms",
+            "actual": "25 ms"
+          },
+          {
+            "name": "Matches the GeoJSON feed contract",
+            "passed": true
+          },
+          {
+            "name": "Event count matches the metadata",
+            "passed": true,
+            "expected": "6",
+            "actual": "6"
+          },
+          {
+            "name": "Feed was generated recently",
+            "passed": true,
+            "expected": "≤ 30 min",
+            "actual": "0 min"
+          },
+          {
+            "name": "Every event is from the past day",
+            "passed": true,
+            "expected": "≤ 25 h",
+            "actual": "19.7 h"
+          }
+        ],
+        "observation": {
+          "label": "M4.5+ earthquakes in the past day",
+          "value": 6,
+          "unit": "events",
+          "asOf": "2026-12-25T18:44:15.000Z",
+          "detail": "Strongest: M5.1, 173 km ESE of Gizo, Solomon Islands",
+          "link": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8fv"
+        },
+        "runner": {
+          "kind": "github-actions",
+          "runId": "51831175630",
+          "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/51831175630",
+          "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+        }
+      },
+      "stats": {
+        "checks": 34,
+        "passed": 34,
+        "passRate": 1,
+        "p50Ms": 84,
+        "p95Ms": 161,
+        "since": "2026-12-16T05:39:59.405Z"
+      },
+      "recent": [
+        {
+          "t": "2026-12-16T05:39:59.405Z",
+          "status": "pass",
+          "durationMs": 161,
+          "value": 19
+        },
+        {
+          "t": "2026-12-16T05:48:04.864Z",
+          "status": "pass",
+          "durationMs": 32,
+          "value": 19
+        },
+        {
+          "t": "2026-12-16T08:24:12.228Z",
+          "status": "pass",
+          "durationMs": 43,
+          "value": 17
+        },
+        {
+          "t": "2026-12-16T17:16:03.179Z",
+          "status": "pass",
+          "durationMs": 91,
+          "value": 18
+        },
+        {
+          "t": "2026-12-17T00:07:09.578Z",
+          "status": "pass",
+          "durationMs": 150,
+          "value": 16
+        },
+        {
+          "t": "2026-12-17T05:54:51.567Z",
+          "status": "pass",
+          "durationMs": 138,
+          "value": 12
+        },
+        {
+          "t": "2026-12-17T13:09:10.381Z",
+          "status": "pass",
+          "durationMs": 113,
+          "value": 8
+        },
+        {
+          "t": "2026-12-17T19:45:29.484Z",
+          "status": "pass",
+          "durationMs": 88,
+          "value": 11
+        },
+        {
+          "t": "2026-12-18T00:37:35.760Z",
+          "status": "pass",
+          "durationMs": 158,
+          "value": 7
+        },
+        {
+          "t": "2026-12-18T09:38:58.051Z",
+          "status": "pass",
+          "durationMs": 22,
+          "value": 12
+        },
+        {
+          "t": "2026-12-18T17:44:19.733Z",
+          "status": "pass",
+          "durationMs": 84,
+          "value": 12
+        },
+        {
+          "t": "2026-12-18T22:00:33.852Z",
+          "status": "pass",
+          "durationMs": 96,
+          "value": 15
+        },
+        {
+          "t": "2026-12-19T05:15:33.522Z",
+          "status": "pass",
+          "durationMs": 123,
+          "value": 20
+        },
+        {
+          "t": "2026-12-19T12:12:30.479Z",
+          "status": "pass",
+          "durationMs": 60,
+          "value": 19
+        },
+        {
+          "t": "2026-12-19T17:08:04.004Z",
+          "status": "pass",
+          "durationMs": 51,
+          "value": 18
+        },
+        {
+          "t": "2026-12-19T21:20:54.354Z",
+          "status": "pass",
+          "durationMs": 82,
+          "value": 17
+        },
+        {
+          "t": "2026-12-20T05:03:47.394Z",
+          "status": "pass",
+          "durationMs": 92,
+          "value": 16
+        },
+        {
+          "t": "2026-12-20T12:21:09.549Z",
+          "status": "pass",
+          "durationMs": 53,
+          "value": 18
+        },
+        {
+          "t": "2026-12-20T19:20:56.105Z",
+          "status": "pass",
+          "durationMs": 35,
+          "value": 17
+        },
+        {
+          "t": "2026-12-21T00:25:07.768Z",
+          "status": "pass",
+          "durationMs": 37,
+          "value": 16
+        },
+        {
+          "t": "2026-12-21T10:37:55.078Z",
+          "status": "pass",
+          "durationMs": 116,
+          "value": 8
+        },
+        {
+          "t": "2026-12-21T21:05:06.431Z",
+          "status": "pass",
+          "durationMs": 97,
+          "value": 11
+        },
+        {
+          "t": "2026-12-22T02:41:29.307Z",
+          "status": "pass",
+          "durationMs": 98,
+          "value": 10
+        },
+        {
+          "t": "2026-12-22T10:16:55.355Z",
+          "status": "pass",
+          "durationMs": 96,
+          "value": 11
+        },
+        {
+          "t": "2026-12-22T19:21:33.092Z",
+          "status": "pass",
+          "durationMs": 27,
+          "value": 11
+        },
+        {
+          "t": "2026-12-23T01:25:28.694Z",
+          "status": "pass",
+          "durationMs": 304,
+          "value": 11
+        },
+        {
+          "t": "2026-12-23T10:04:39.346Z",
+          "status": "pass",
+          "durationMs": 107,
+          "value": 10
+        },
+        {
+          "t": "2026-12-23T19:00:42.862Z",
+          "status": "pass",
+          "durationMs": 61,
+          "value": 12
+        },
+        {
+          "t": "2026-12-24T01:29:50.206Z",
+          "status": "pass",
+          "durationMs": 95,
+          "value": 11
+        },
+        {
+          "t": "2026-12-24T10:26:14.540Z",
+          "status": "pass",
+          "durationMs": 23,
+          "value": 16
+        },
+        {
+          "t": "2026-12-24T18:45:51.735Z",
+          "status": "pass",
+          "durationMs": 65,
+          "value": 16
+        },
+        {
+          "t": "2026-12-25T01:21:42.406Z",
+          "status": "pass",
+          "durationMs": 73,
+          "value": 16
+        },
+        {
+          "t": "2026-12-25T10:37:10.507Z",
+          "status": "pass",
+          "durationMs": 71,
+          "value": 12
+        },
+        {
+          "t": "2026-12-25T18:44:25.342Z",
+          "status": "pass",
+          "durationMs": 25,
+          "value": 6
+        }
+      ]
+    },
+    {
+      "monitor": {
+        "id": "gold-spot",
+        "name": "Gold spot price",
+        "description": "Indicative XAU/USD spot price per troy ounce. Reference data, not a tradable quote.",
+        "source": {
+          "name": "XAUS",
+          "url": "https://xaus.com/"
+        },
+        "endpoint": "https://xaus.com/api/v1/spot?compact=1",
+        "schedule": "Every 3 hours"
+      },
+      "latest": {
+        "schemaVersion": 1,
+        "kind": "monitor-check",
+        "monitorId": "gold-spot",
+        "startedAt": "2026-12-25T18:44:25.375Z",
+        "durationMs": 132,
+        "httpStatus": 200,
+        "status": "pass",
+        "assertions": [
+          {
+            "name": "Responds with HTTP 200",
+            "passed": true,
+            "expected": "200",
+            "actual": "200"
+          },
+          {
+            "name": "Returns a JSON body",
+            "passed": true,
+            "expected": "valid JSON",
+            "actual": "valid JSON"
+          },
+          {
+            "name": "Responds within 3000 ms",
+            "passed": true,
+            "expected": "≤ 3000 ms",
+            "actual": "132 ms"
+          },
+          {
+            "name": "Matches the spot price contract",
+            "passed": true
+          },
+          {
+            "name": "Price is quoted in USD per troy ounce",
+            "passed": true,
+            "expected": "USD",
+            "actual": "USD"
+          },
+          {
+            "name": "Source reports data as available",
+            "passed": true,
+            "expected": "fresh or stale",
+            "actual": "fresh"
+          },
+          {
+            "name": "Feed is not marked stale",
+            "passed": true,
+            "expected": "false",
+            "actual": "false"
+          },
+          {
+            "name": "Price is within a plausible band",
+            "passed": true,
+            "expected": "500–20000 USD",
+            "actual": "3636.98999"
+          },
+          {
+            "name": "Price is recent",
+            "passed": true,
+            "expected": "≤ 96 h",
+            "actual": "0 min"
+          }
+        ],
+        "observation": {
+          "label": "Gold, USD per troy ounce",
+          "value": 3636.98999,
+          "unit": "USD/oz",
+          "asOf": "2026-12-25T18:44:12.000Z",
+          "detail": "Indicative price from xaus.com",
+          "link": "https://xaus.com/"
+        },
+        "runner": {
+          "kind": "github-actions",
+          "runId": "51831175630",
+          "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/51831175630",
+          "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+        }
+      },
+      "stats": {
+        "checks": 34,
+        "passed": 34,
+        "passRate": 1,
+        "p50Ms": 170,
+        "p95Ms": 405,
+        "since": "2026-12-16T05:39:59.571Z"
+      },
+      "recent": [
+        {
+          "t": "2026-12-16T05:39:59.571Z",
+          "status": "pass",
+          "durationMs": 233,
+          "value": 3688.100098
+        },
+        {
+          "t": "2026-12-16T05:48:04.898Z",
+          "status": "pass",
+          "durationMs": 223,
+          "value": 3687
+        },
+        {
+          "t": "2026-12-16T08:24:12.277Z",
+          "status": "pass",
+          "durationMs": 160,
+          "value": 3671.919922
+        },
+        {
+          "t": "2026-12-16T17:16:03.273Z",
+          "status": "pass",
+          "durationMs": 117,
+          "value": 3625.179932
+        },
+        {
+          "t": "2026-12-17T00:07:09.732Z",
+          "status": "pass",
+          "durationMs": 257,
+          "value": 3658.560059
+        },
+        {
+          "t": "2026-12-17T05:54:51.709Z",
+          "status": "pass",
+          "durationMs": 107,
+          "value": 3676.399902
+        },
+        {
+          "t": "2026-12-17T13:09:10.499Z",
+          "status": "pass",
+          "durationMs": 239,
+          "value": 3690.689941
+        },
+        {
+          "t": "2026-12-17T19:45:29.575Z",
+          "status": "pass",
+          "durationMs": 202,
+          "value": 3712.189941
+        },
+        {
+          "t": "2026-12-18T00:37:35.922Z",
+          "status": "pass",
+          "durationMs": 250,
+          "value": 3688.949951
+        },
+        {
+          "t": "2026-12-18T09:38:58.078Z",
+          "status": "pass",
+          "durationMs": 161,
+          "value": 3652.199951
+        },
+        {
+          "t": "2026-12-18T17:44:19.820Z",
+          "status": "pass",
+          "durationMs": 217,
+          "value": 3649.899902
+        },
+        {
+          "t": "2026-12-18T22:00:33.952Z",
+          "status": "pass",
+          "durationMs": 179,
+          "value": 3657.090088
+        },
+        {
+          "t": "2026-12-19T05:15:33.648Z",
+          "status": "pass",
+          "durationMs": 170,
+          "value": 3657.75
+        },
+        {
+          "t": "2026-12-19T12:12:30.542Z",
+          "status": "pass",
+          "durationMs": 90,
+          "value": 3657.75
+        },
+        {
+          "t": "2026-12-19T17:08:04.064Z",
+          "status": "pass",
+          "durationMs": 75,
+          "value": 3657.75
+        },
+        {
+          "t": "2026-12-19T21:20:54.443Z",
+          "status": "pass",
+          "durationMs": 146,
+          "value": 3657.75
+        },
+        {
+          "t": "2026-12-20T05:03:47.489Z",
+          "status": "pass",
+          "durationMs": 163,
+          "value": 3657.75
+        },
+        {
+          "t": "2026-12-20T12:21:09.606Z",
+          "status": "pass",
+          "durationMs": 113,
+          "value": 3657.75
+        },
+        {
+          "t": "2026-12-20T19:20:56.144Z",
+          "status": "pass",
+          "durationMs": 164,
+          "value": 3657.75
+        },
+        {
+          "t": "2026-12-21T00:25:07.807Z",
+          "status": "pass",
+          "durationMs": 185,
+          "value": 3678.639893
+        },
+        {
+          "t": "2026-12-21T10:37:55.196Z",
+          "status": "pass",
+          "durationMs": 220,
+          "value": 3645.800049
+        },
+        {
+          "t": "2026-12-21T21:05:06.533Z",
+          "status": "pass",
+          "durationMs": 162,
+          "value": 3617.860107
+        },
+        {
+          "t": "2026-12-22T02:41:29.414Z",
+          "status": "pass",
+          "durationMs": 221,
+          "value": 3612.209961
+        },
+        {
+          "t": "2026-12-22T10:16:55.455Z",
+          "status": "pass",
+          "durationMs": 97,
+          "value": 3586.530029
+        },
+        {
+          "t": "2026-12-22T19:21:33.122Z",
+          "status": "pass",
+          "durationMs": 83,
+          "value": 3594.5
+        },
+        {
+          "t": "2026-12-23T01:25:29.044Z",
+          "status": "pass",
+          "durationMs": 306,
+          "value": 3600.540039
+        },
+        {
+          "t": "2026-12-23T10:04:39.457Z",
+          "status": "pass",
+          "durationMs": 405,
+          "value": 3603.860107
+        },
+        {
+          "t": "2026-12-23T19:00:42.929Z",
+          "status": "pass",
+          "durationMs": 176,
+          "value": 3607.149902
+        },
+        {
+          "t": "2026-12-24T01:29:50.307Z",
+          "status": "pass",
+          "durationMs": 158,
+          "value": 3607.870117
+        },
+        {
+          "t": "2026-12-24T10:26:14.567Z",
+          "status": "pass",
+          "durationMs": 117,
+          "value": 3650.669922
+        },
+        {
+          "t": "2026-12-24T18:45:51.808Z",
+          "status": "pass",
+          "durationMs": 188,
+          "value": 3637.820068
+        },
+        {
+          "t": "2026-12-25T01:21:42.483Z",
+          "status": "pass",
+          "durationMs": 476,
+          "value": 3636.98999
+        },
+        {
+          "t": "2026-12-25T10:37:10.584Z",
+          "status": "pass",
+          "durationMs": 197,
+          "value": 3636.98999
+        },
+        {
+          "t": "2026-12-25T18:44:25.375Z",
+          "status": "pass",
+          "durationMs": 132,
+          "value": 3636.98999
+        }
+      ]
+    },
+    {
+      "monitor": {
+        "id": "usd-mxn",
+        "name": "USD/MXN",
+        "description": "Daily reference exchange rate from US dollars to Mexican pesos.",
+        "source": {
+          "name": "Frankfurter",
+          "url": "https://frankfurter.dev/"
+        },
+        "endpoint": "https://api.frankfurter.dev/v1/latest?base=USD&symbols=MXN",
+        "schedule": "Every 3 hours"
+      },
+      "latest": {
+        "schemaVersion": 1,
+        "kind": "monitor-check",
+        "monitorId": "usd-mxn",
+        "startedAt": "2026-12-25T18:44:25.512Z",
+        "durationMs": 42,
+        "httpStatus": 200,
+        "status": "pass",
+        "assertions": [
+          {
+            "name": "Responds with HTTP 200",
+            "passed": true,
+            "expected": "200",
+            "actual": "200"
+          },
+          {
+            "name": "Returns a JSON body",
+            "passed": true,
+            "expected": "valid JSON",
+            "actual": "valid JSON"
+          },
+          {
+            "name": "Responds within 3000 ms",
+            "passed": true,
+            "expected": "≤ 3000 ms",
+            "actual": "42 ms"
+          },
+          {
+            "name": "Matches the latest-rates contract",
+            "passed": true
+          },
+          {
+            "name": "Base currency is USD",
+            "passed": true,
+            "expected": "USD",
+            "actual": "USD"
+          },
+          {
+            "name": "Rate is within a plausible band",
+            "passed": true,
+            "expected": "10–40",
+            "actual": "19.9364"
+          },
+          {
+            "name": "Rate date is recent",
+            "passed": true,
+            "expected": "≤ 5 days old",
+            "actual": "1 days old"
+          }
+        ],
+        "observation": {
+          "label": "US dollar in Mexican pesos",
+          "value": 19.9364,
+          "unit": "MXN",
+          "asOf": null,
+          "detail": "Reference rate for 2026-12-24",
+          "link": "https://frankfurter.dev/"
+        },
+        "runner": {
+          "kind": "github-actions",
+          "runId": "51831175630",
+          "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/51831175630",
+          "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+        }
+      },
+      "stats": {
+        "checks": 34,
+        "passed": 33,
+        "passRate": 0.9705882352941176,
+        "p50Ms": 83,
+        "p95Ms": 246,
+        "since": "2026-12-16T05:39:59.806Z"
+      },
+      "recent": [
+        {
+          "t": "2026-12-16T05:39:59.806Z",
+          "status": "pass",
+          "durationMs": 164,
+          "value": 19.782
+        },
+        {
+          "t": "2026-12-16T05:48:05.123Z",
+          "status": "pass",
+          "durationMs": 36,
+          "value": 19.782
+        },
+        {
+          "t": "2026-12-16T08:24:12.439Z",
+          "status": "pass",
+          "durationMs": 35,
+          "value": 19.782
+        },
+        {
+          "t": "2026-12-16T17:16:03.393Z",
+          "status": "pass",
+          "durationMs": 146,
+          "value": 19.8645
+        },
+        {
+          "t": "2026-12-17T00:07:09.992Z",
+          "status": "fail",
+          "durationMs": 5597,
+          "value": 19.8645
+        },
+        {
+          "t": "2026-12-17T05:54:51.847Z",
+          "status": "pass",
+          "durationMs": 70,
+          "value": 19.8645
+        },
+        {
+          "t": "2026-12-17T13:09:10.741Z",
+          "status": "pass",
+          "durationMs": 124,
+          "value": 19.8645
+        },
+        {
+          "t": "2026-12-17T19:45:29.780Z",
+          "status": "pass",
+          "durationMs": 66,
+          "value": 19.8562
+        },
+        {
+          "t": "2026-12-18T00:37:36.175Z",
+          "status": "pass",
+          "durationMs": 115,
+          "value": 19.8562
+        },
+        {
+          "t": "2026-12-18T09:38:58.242Z",
+          "status": "pass",
+          "durationMs": 38,
+          "value": 19.8562
+        },
+        {
+          "t": "2026-12-18T17:44:20.040Z",
+          "status": "pass",
+          "durationMs": 52,
+          "value": 19.8562
+        },
+        {
+          "t": "2026-12-18T22:00:34.134Z",
+          "status": "pass",
+          "durationMs": 246,
+          "value": 19.9888
+        },
+        {
+          "t": "2026-12-19T05:15:33.821Z",
+          "status": "pass",
+          "durationMs": 102,
+          "value": 19.9888
+        },
+        {
+          "t": "2026-12-19T12:12:30.636Z",
+          "status": "pass",
+          "durationMs": 50,
+          "value": 19.9888
+        },
+        {
+          "t": "2026-12-19T17:08:04.144Z",
+          "status": "pass",
+          "durationMs": 139,
+          "value": 19.9888
+        },
+        {
+          "t": "2026-12-19T21:20:54.594Z",
+          "status": "pass",
+          "durationMs": 45,
+          "value": 19.9888
+        },
+        {
+          "t": "2026-12-20T05:03:47.655Z",
+          "status": "pass",
+          "durationMs": 149,
+          "value": 19.9888
+        },
+        {
+          "t": "2026-12-20T12:21:09.724Z",
+          "status": "pass",
+          "durationMs": 77,
+          "value": 19.9888
+        },
+        {
+          "t": "2026-12-20T19:20:56.315Z",
+          "status": "pass",
+          "durationMs": 66,
+          "value": 19.9888
+        },
+        {
+          "t": "2026-12-21T00:25:07.996Z",
+          "status": "pass",
+          "durationMs": 34,
+          "value": 19.9888
+        },
+        {
+          "t": "2026-12-21T10:37:55.420Z",
+          "status": "pass",
+          "durationMs": 125,
+          "value": 19.9888
+        },
+        {
+          "t": "2026-12-21T21:05:06.701Z",
+          "status": "pass",
+          "durationMs": 186,
+          "value": 19.9776
+        },
+        {
+          "t": "2026-12-22T02:41:29.656Z",
+          "status": "pass",
+          "durationMs": 169,
+          "value": 19.9776
+        },
+        {
+          "t": "2026-12-22T10:16:55.558Z",
+          "status": "pass",
+          "durationMs": 83,
+          "value": 19.9776
+        },
+        {
+          "t": "2026-12-22T19:21:33.208Z",
+          "status": "pass",
+          "durationMs": 75,
+          "value": 20.032
+        },
+        {
+          "t": "2026-12-23T01:25:29.439Z",
+          "status": "pass",
+          "durationMs": 124,
+          "value": 20.032
+        },
+        {
+          "t": "2026-12-23T10:04:39.868Z",
+          "status": "pass",
+          "durationMs": 100,
+          "value": 20.032
+        },
+        {
+          "t": "2026-12-23T19:00:43.111Z",
+          "status": "pass",
+          "durationMs": 89,
+          "value": 20.045
+        },
+        {
+          "t": "2026-12-24T01:29:50.471Z",
+          "status": "pass",
+          "durationMs": 88,
+          "value": 20.045
+        },
+        {
+          "t": "2026-12-24T10:26:14.688Z",
+          "status": "pass",
+          "durationMs": 33,
+          "value": 20.045
+        },
+        {
+          "t": "2026-12-24T18:45:52.005Z",
+          "status": "pass",
+          "durationMs": 35,
+          "value": 19.9364
+        },
+        {
+          "t": "2026-12-25T01:21:42.962Z",
+          "status": "pass",
+          "durationMs": 134,
+          "value": 19.9364
+        },
+        {
+          "t": "2026-12-25T10:37:10.788Z",
+          "status": "pass",
+          "durationMs": 47,
+          "value": 19.9364
+        },
+        {
+          "t": "2026-12-25T18:44:25.512Z",
+          "status": "pass",
+          "durationMs": 42,
+          "value": 19.9364
+        }
+      ]
+    }
+  ]
+}
