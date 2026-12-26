@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-25T18:44:25.559Z",
+  "generatedAt": "2026-12-26T01:12:35.679Z",
   "monitors": [
     {
       "monitor": {
@@ -18,8 +18,8 @@
         "schemaVersion": 1,
         "kind": "monitor-check",
         "monitorId": "pokemon-tcg",
-        "startedAt": "2026-12-25T18:44:24.640Z",
-        "durationMs": 687,
+        "startedAt": "2026-12-26T01:12:35.142Z",
+        "durationMs": 273,
         "httpStatus": 200,
         "status": "pass",
         "assertions": [
@@ -39,7 +39,7 @@
             "name": "Responds within 3000 ms",
             "passed": true,
             "expected": "≤ 3000 ms",
-            "actual": "687 ms"
+            "actual": "273 ms"
           },
           {
             "name": "Matches the card contract",
@@ -61,27 +61,27 @@
             "name": "Price was updated recently",
             "passed": true,
             "expected": "≤ 7 days",
-            "actual": "1.7 h"
+            "actual": "8.1 h"
           }
         ],
         "observation": {
           "label": "Furret, Darkness Ablaze",
           "value": 0.11,
           "unit": "EUR",
-          "asOf": "2026-12-25T17:04:23.616Z",
+          "asOf": "2026-12-25T17:04:23.626Z",
           "detail": "Cardmarket trend",
           "link": "https://tcgdex.dev/"
         },
         "runner": {
           "kind": "github-actions",
-          "runId": "51831175630",
-          "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/51831175630",
+          "runId": "51875797748",
+          "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/51875797748",
           "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
         }
       },
       "stats": {
-        "checks": 34,
-        "passed": 34,
+        "checks": 35,
+        "passed": 35,
         "passRate": 1,
         "p50Ms": 315,
         "p95Ms": 532,
@@ -291,6 +291,12 @@
           "status": "pass",
           "durationMs": 687,
           "value": 0.11
+        },
+        {
+          "t": "2026-12-26T01:12:35.142Z",
+          "status": "pass",
+          "durationMs": 273,
+          "value": 0.11
         }
       ]
     },
@@ -310,8 +316,8 @@
         "schemaVersion": 1,
         "kind": "monitor-check",
         "monitorId": "usgs-earthquakes",
-        "startedAt": "2026-12-25T18:44:25.342Z",
-        "durationMs": 25,
+        "startedAt": "2026-12-26T01:12:35.431Z",
+        "durationMs": 59,
         "httpStatus": 200,
         "status": "pass",
         "assertions": [
@@ -331,7 +337,7 @@
             "name": "Responds within 3000 ms",
             "passed": true,
             "expected": "≤ 3000 ms",
-            "actual": "25 ms"
+            "actual": "59 ms"
           },
           {
             "name": "Matches the GeoJSON feed contract",
@@ -340,40 +346,40 @@
           {
             "name": "Event count matches the metadata",
             "passed": true,
-            "expected": "6",
-            "actual": "6"
+            "expected": "7",
+            "actual": "7"
           },
           {
             "name": "Feed was generated recently",
             "passed": true,
             "expected": "≤ 30 min",
-            "actual": "0 min"
+            "actual": "1 min"
           },
           {
             "name": "Every event is from the past day",
             "passed": true,
             "expected": "≤ 25 h",
-            "actual": "19.7 h"
+            "actual": "22.4 h"
           }
         ],
         "observation": {
           "label": "M4.5+ earthquakes in the past day",
-          "value": 6,
+          "value": 7,
           "unit": "events",
-          "asOf": "2026-12-25T18:44:15.000Z",
-          "detail": "Strongest: M5.1, 173 km ESE of Gizo, Solomon Islands",
-          "link": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8fv"
+          "asOf": "2026-12-26T01:12:01.000Z",
+          "detail": "Strongest: M5.5, 199 km N of Palu, Indonesia",
+          "link": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8jv"
         },
         "runner": {
           "kind": "github-actions",
-          "runId": "51831175630",
-          "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/51831175630",
+          "runId": "51875797748",
+          "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/51875797748",
           "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
         }
       },
       "stats": {
-        "checks": 34,
-        "passed": 34,
+        "checks": 35,
+        "passed": 35,
         "passRate": 1,
         "p50Ms": 84,
         "p95Ms": 161,
@@ -583,6 +589,12 @@
           "status": "pass",
           "durationMs": 25,
           "value": 6
+        },
+        {
+          "t": "2026-12-26T01:12:35.431Z",
+          "status": "pass",
+          "durationMs": 59,
+          "value": 7
         }
       ]
     },
@@ -602,8 +614,8 @@
         "schemaVersion": 1,
         "kind": "monitor-check",
         "monitorId": "gold-spot",
-        "startedAt": "2026-12-25T18:44:25.375Z",
-        "durationMs": 132,
+        "startedAt": "2026-12-26T01:12:35.497Z",
+        "durationMs": 104,
         "httpStatus": 200,
         "status": "pass",
         "assertions": [
@@ -623,7 +635,7 @@
             "name": "Responds within 3000 ms",
             "passed": true,
             "expected": "≤ 3000 ms",
-            "actual": "132 ms"
+            "actual": "104 ms"
           },
           {
             "name": "Matches the spot price contract",
@@ -664,20 +676,20 @@
           "label": "Gold, USD per troy ounce",
           "value": 3636.98999,
           "unit": "USD/oz",
-          "asOf": "2026-12-25T18:44:12.000Z",
+          "asOf": "2026-12-26T01:12:15.950Z",
           "detail": "Indicative price from xaus.com",
           "link": "https://xaus.com/"
         },
         "runner": {
           "kind": "github-actions",
-          "runId": "51831175630",
-          "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/51831175630",
+          "runId": "51875797748",
+          "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/51875797748",
           "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
         }
       },
       "stats": {
-        "checks": 34,
-        "passed": 34,
+        "checks": 35,
+        "passed": 35,
         "passRate": 1,
         "p50Ms": 170,
         "p95Ms": 405,
@@ -887,6 +899,12 @@
           "status": "pass",
           "durationMs": 132,
           "value": 3636.98999
+        },
+        {
+          "t": "2026-12-26T01:12:35.497Z",
+          "status": "pass",
+          "durationMs": 104,
+          "value": 3636.98999
         }
       ]
     },
@@ -906,8 +924,8 @@
         "schemaVersion": 1,
         "kind": "monitor-check",
         "monitorId": "usd-mxn",
-        "startedAt": "2026-12-25T18:44:25.512Z",
-        "durationMs": 42,
+        "startedAt": "2026-12-26T01:12:35.608Z",
+        "durationMs": 66,
         "httpStatus": 200,
         "status": "pass",
         "assertions": [
@@ -927,7 +945,7 @@
             "name": "Responds within 3000 ms",
             "passed": true,
             "expected": "≤ 3000 ms",
-            "actual": "42 ms"
+            "actual": "66 ms"
           },
           {
             "name": "Matches the latest-rates contract",
@@ -949,7 +967,7 @@
             "name": "Rate date is recent",
             "passed": true,
             "expected": "≤ 5 days old",
-            "actual": "1 days old"
+            "actual": "2 days old"
           }
         ],
         "observation": {
@@ -962,15 +980,15 @@
         },
         "runner": {
           "kind": "github-actions",
-          "runId": "51831175630",
-          "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/51831175630",
+          "runId": "51875797748",
+          "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/51875797748",
           "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
         }
       },
       "stats": {
-        "checks": 34,
-        "passed": 33,
-        "passRate": 0.9705882352941176,
+        "checks": 35,
+        "passed": 34,
+        "passRate": 0.9714285714285714,
         "p50Ms": 83,
         "p95Ms": 246,
         "since": "2026-12-16T05:39:59.806Z"
@@ -1178,6 +1196,12 @@
           "t": "2026-12-25T18:44:25.512Z",
           "status": "pass",
           "durationMs": 42,
+          "value": 19.9364
+        },
+        {
+          "t": "2026-12-26T01:12:35.608Z",
+          "status": "pass",
+          "durationMs": 66,
           "value": 19.9364
         }
       ]
