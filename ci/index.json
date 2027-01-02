@@ -1,0 +1,2368 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-17T03:30:16.005Z",
+  "runs": [
+    {
+      "id": "gh-49967682142-1",
+      "startedAt": "2026-12-17T03:26:40.000Z",
+      "status": "pass",
+      "commit": {
+        "sha": "be147fcebc38c1258f9a645a7f7c3224edbe9982",
+        "message": "docs(changelog): the locator practice has 18 challenges",
+        "url": "https://github.com/Caml02/qa-engineering-lab/commit/be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      },
+      "jobs": [
+        {
+          "name": "quality",
+          "outcome": "success"
+        },
+        {
+          "name": "e2e",
+          "outcome": "success"
+        }
+      ],
+      "suites": [
+        {
+          "id": "unit",
+          "durationMs": 1568,
+          "totals": {
+            "passed": 149,
+            "failed": 0,
+            "flaky": 0,
+            "skipped": 0
+          },
+          "groups": [
+            {
+              "passed": 84,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "web"
+            },
+            {
+              "passed": 11,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "results"
+            },
+            {
+              "passed": 29,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "monitors"
+            },
+            {
+              "passed": 10,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "theater"
+            },
+            {
+              "passed": 9,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "evidence"
+            },
+            {
+              "passed": 6,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "runner"
+            }
+          ],
+          "failures": [],
+          "details": []
+        },
+        {
+          "id": "e2e",
+          "durationMs": 106033,
+          "totals": {
+            "passed": 218,
+            "failed": 0,
+            "flaky": 0,
+            "skipped": 26
+          },
+          "groups": [
+            {
+              "passed": 122,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "chromium"
+            },
+            {
+              "passed": 96,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 26,
+              "name": "mobile"
+            }
+          ],
+          "failures": [],
+          "details": []
+        }
+      ],
+      "runner": {
+        "kind": "github-actions",
+        "runId": "49967682142",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/49967682142",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "id": "gh-49966629354-1",
+      "startedAt": "2026-12-17T03:19:16.000Z",
+      "status": "pass",
+      "commit": {
+        "sha": "47c8ba670c952f00916596de24deec13e0e3ad09",
+        "message": "feat(learn): locator review grows to 30 questions in three blocks, with 9 new hands-on challenges",
+        "url": "https://github.com/Caml02/qa-engineering-lab/commit/47c8ba670c952f00916596de24deec13e0e3ad09"
+      },
+      "jobs": [
+        {
+          "name": "quality",
+          "outcome": "success"
+        },
+        {
+          "name": "e2e",
+          "outcome": "success"
+        }
+      ],
+      "suites": [
+        {
+          "id": "unit",
+          "durationMs": 1518,
+          "totals": {
+            "passed": 149,
+            "failed": 0,
+            "flaky": 0,
+            "skipped": 0
+          },
+          "groups": [
+            {
+              "passed": 84,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "web"
+            },
+            {
+              "passed": 11,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "results"
+            },
+            {
+              "passed": 29,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "monitors"
+            },
+            {
+              "passed": 10,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "theater"
+            },
+            {
+              "passed": 9,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "evidence"
+            },
+            {
+              "passed": 6,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "runner"
+            }
+          ],
+          "failures": [],
+          "details": []
+        },
+        {
+          "id": "e2e",
+          "durationMs": 158228,
+          "totals": {
+            "passed": 218,
+            "failed": 0,
+            "flaky": 0,
+            "skipped": 26
+          },
+          "groups": [
+            {
+              "passed": 122,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "chromium"
+            },
+            {
+              "passed": 96,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 26,
+              "name": "mobile"
+            }
+          ],
+          "failures": [],
+          "details": []
+        }
+      ],
+      "runner": {
+        "kind": "github-actions",
+        "runId": "49966629354",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/49966629354",
+        "commit": "47c8ba670c952f00916596de24deec13e0e3ad09"
+      }
+    },
+    {
+      "id": "gh-49965312764-1",
+      "startedAt": "2026-12-17T03:09:59.000Z",
+      "status": "pass",
+      "commit": {
+        "sha": "a95ead519061cec7f0d21a1b6d550ae07e4ccde3",
+        "message": "test(e2e): give the responsive check CI evidence and match failure reasons in either language",
+        "url": "https://github.com/Caml02/qa-engineering-lab/commit/a95ead519061cec7f0d21a1b6d550ae07e4ccde3"
+      },
+      "jobs": [
+        {
+          "name": "quality",
+          "outcome": "success"
+        },
+        {
+          "name": "e2e",
+          "outcome": "success"
+        }
+      ],
+      "suites": [
+        {
+          "id": "unit",
+          "durationMs": 2208,
+          "totals": {
+            "passed": 149,
+            "failed": 0,
+            "flaky": 0,
+            "skipped": 0
+          },
+          "groups": [
+            {
+              "passed": 84,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "web"
+            },
+            {
+              "passed": 11,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "results"
+            },
+            {
+              "passed": 29,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "monitors"
+            },
+            {
+              "passed": 10,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "theater"
+            },
+            {
+              "passed": 9,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "evidence"
+            },
+            {
+              "passed": 6,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "runner"
+            }
+          ],
+          "failures": [],
+          "details": []
+        },
+        {
+          "id": "e2e",
+          "durationMs": 145147,
+          "totals": {
+            "passed": 218,
+            "failed": 0,
+            "flaky": 0,
+            "skipped": 26
+          },
+          "groups": [
+            {
+              "passed": 122,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "chromium"
+            },
+            {
+              "passed": 96,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 26,
+              "name": "mobile"
+            }
+          ],
+          "failures": [],
+          "details": []
+        }
+      ],
+      "runner": {
+        "kind": "github-actions",
+        "runId": "49965312764",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/49965312764",
+        "commit": "a95ead519061cec7f0d21a1b6d550ae07e4ccde3"
+      }
+    },
+    {
+      "id": "gh-49964387392-1",
+      "startedAt": "2026-12-17T03:03:24.000Z",
+      "status": "fail",
+      "commit": {
+        "sha": "9897ec1d6b39bbd1b7b2284c0afce894a6b2ed03",
+        "message": "feat(dashboard): test inventory by type, manual tests and the last CI result with failure reasons",
+        "url": "https://github.com/Caml02/qa-engineering-lab/commit/9897ec1d6b39bbd1b7b2284c0afce894a6b2ed03"
+      },
+      "jobs": [
+        {
+          "name": "quality",
+          "outcome": "success"
+        },
+        {
+          "name": "e2e",
+          "outcome": "failure"
+        }
+      ],
+      "suites": [
+        {
+          "id": "unit",
+          "durationMs": 1922,
+          "totals": {
+            "passed": 149,
+            "failed": 0,
+            "flaky": 0,
+            "skipped": 0
+          },
+          "groups": [
+            {
+              "passed": 84,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "web"
+            },
+            {
+              "passed": 11,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "results"
+            },
+            {
+              "passed": 29,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "monitors"
+            },
+            {
+              "passed": 10,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "theater"
+            },
+            {
+              "passed": 9,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "evidence"
+            },
+            {
+              "passed": 6,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "runner"
+            }
+          ],
+          "failures": [],
+          "details": []
+        },
+        {
+          "id": "e2e",
+          "durationMs": 130580,
+          "totals": {
+            "passed": 208,
+            "failed": 10,
+            "flaky": 0,
+            "skipped": 26
+          },
+          "groups": [
+            {
+              "passed": 114,
+              "failed": 8,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "chromium"
+            },
+            {
+              "passed": 94,
+              "failed": 2,
+              "flaky": 0,
+              "skipped": 26,
+              "name": "mobile"
+            }
+          ],
+          "failures": [
+            "[chromium] responsive.spec.ts › responsive: overview at mobile (390×844)",
+            "[chromium] responsive.spec.ts › responsive: overview at tablet (820×1180)",
+            "[chromium] responsive.spec.ts › responsive: overview at desktop (1440×900)",
+            "[chromium] responsive.spec.ts › responsive: test-inventory at mobile (390×844)",
+            "[chromium] responsive.spec.ts › responsive: test-inventory at tablet (820×1180)",
+            "[chromium] responsive.spec.ts › responsive: test-inventory at desktop (1440×900)",
+            "[chromium] tests.spec.ts › Tests in the dashboard › the overview counts every test by type and shows the last CI result with each failure's reason",
+            "[mobile] tests.spec.ts › Tests in the dashboard › the overview counts every test by type and shows the last CI result with each failure's reason",
+            "[chromium] tests.spec.ts › Tests in the dashboard › the test inventory filters by type and shows each test's last result",
+            "[mobile] tests.spec.ts › Tests in the dashboard › the test inventory filters by type and shows each test's last result"
+          ],
+          "details": [
+            {
+              "title": "[chromium] responsive.spec.ts › responsive: overview at mobile (390×844)",
+              "file": "tests/e2e/specs/responsive.spec.ts",
+              "reason": "console errors on the page"
+            },
+            {
+              "title": "[chromium] responsive.spec.ts › responsive: overview at tablet (820×1180)",
+              "file": "tests/e2e/specs/responsive.spec.ts",
+              "reason": "console errors on the page"
+            },
+            {
+              "title": "[chromium] responsive.spec.ts › responsive: overview at desktop (1440×900)",
+              "file": "tests/e2e/specs/responsive.spec.ts",
+              "reason": "console errors on the page"
+            },
+            {
+              "title": "[chromium] responsive.spec.ts › responsive: test-inventory at mobile (390×844)",
+              "file": "tests/e2e/specs/responsive.spec.ts",
+              "reason": "console errors on the page"
+            },
+            {
+              "title": "[chromium] responsive.spec.ts › responsive: test-inventory at tablet (820×1180)",
+              "file": "tests/e2e/specs/responsive.spec.ts",
+              "reason": "console errors on the page"
+            },
+            {
+              "title": "[chromium] responsive.spec.ts › responsive: test-inventory at desktop (1440×900)",
+              "file": "tests/e2e/specs/responsive.spec.ts",
+              "reason": "console errors on the page"
+            },
+            {
+              "title": "[chromium] tests.spec.ts › Tests in the dashboard › the overview counts every test by type and shows the last CI result with each failure's reason",
+              "file": "tests/e2e/specs/tests.spec.ts",
+              "reason": "expect(locator).toContainText(expected) failed"
+            },
+            {
+              "title": "[mobile] tests.spec.ts › Tests in the dashboard › the overview counts every test by type and shows the last CI result with each failure's reason",
+              "file": "tests/e2e/specs/tests.spec.ts",
+              "reason": "expect(locator).toContainText(expected) failed"
+            },
+            {
+              "title": "[chromium] tests.spec.ts › Tests in the dashboard › the test inventory filters by type and shows each test's last result",
+              "file": "tests/e2e/specs/tests.spec.ts",
+              "reason": "expect(locator).toContainText(expected) failed"
+            },
+            {
+              "title": "[mobile] tests.spec.ts › Tests in the dashboard › the test inventory filters by type and shows each test's last result",
+              "file": "tests/e2e/specs/tests.spec.ts",
+              "reason": "expect(locator).toContainText(expected) failed"
+            }
+          ]
+        }
+      ],
+      "runner": {
+        "kind": "github-actions",
+        "runId": "49964387392",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/49964387392",
+        "commit": "9897ec1d6b39bbd1b7b2284c0afce894a6b2ed03"
+      }
+    },
+    {
+      "id": "gh-49962175586-1",
+      "startedAt": "2026-12-17T02:47:08.000Z",
+      "status": "fail",
+      "commit": {
+        "sha": "cd8a809093381b1e206147dee4672a74160822ec",
+        "message": "feat(learn): Locator practice with a live playground, challenges and a review",
+        "url": "https://github.com/Caml02/qa-engineering-lab/commit/cd8a809093381b1e206147dee4672a74160822ec"
+      },
+      "jobs": [
+        {
+          "name": "quality",
+          "outcome": "success"
+        },
+        {
+          "name": "e2e",
+          "outcome": "failure"
+        }
+      ],
+      "suites": [
+        {
+          "id": "unit",
+          "durationMs": 1091,
+          "totals": {
+            "passed": 133,
+            "failed": 0,
+            "flaky": 0,
+            "skipped": 0
+          },
+          "groups": [
+            {
+              "passed": 71,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "web"
+            },
+            {
+              "passed": 11,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "results"
+            },
+            {
+              "passed": 29,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "monitors"
+            },
+            {
+              "passed": 10,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "theater"
+            },
+            {
+              "passed": 6,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "evidence"
+            },
+            {
+              "passed": 6,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "runner"
+            }
+          ],
+          "failures": []
+        },
+        {
+          "id": "e2e",
+          "durationMs": 119369,
+          "totals": {
+            "passed": 196,
+            "failed": 2,
+            "flaky": 0,
+            "skipped": 20
+          },
+          "groups": [
+            {
+              "passed": 108,
+              "failed": 1,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "chromium"
+            },
+            {
+              "passed": 88,
+              "failed": 1,
+              "flaky": 0,
+              "skipped": 20,
+              "name": "mobile"
+            }
+          ],
+          "failures": [
+            "[chromium] locators.spec.ts › Locator practice › the playground highlights what a locator finds and explains a strict mode violation",
+            "[mobile] locators.spec.ts › Locator practice › the playground highlights what a locator finds and explains a strict mode violation"
+          ]
+        }
+      ],
+      "runner": {
+        "kind": "github-actions",
+        "runId": "49962175586",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/49962175586",
+        "commit": "cd8a809093381b1e206147dee4672a74160822ec"
+      }
+    },
+    {
+      "id": "gh-49955037356-1",
+      "startedAt": "2026-12-17T01:56:49.000Z",
+      "status": "pass",
+      "commit": {
+        "sha": "a973365880eaa8a77aac71e9b5395a3b55ab302b",
+        "message": "feat(learn): QA level check, a graded exam with a score per chapter",
+        "url": "https://github.com/Caml02/qa-engineering-lab/commit/a973365880eaa8a77aac71e9b5395a3b55ab302b"
+      },
+      "jobs": [
+        {
+          "name": "quality",
+          "outcome": "success"
+        },
+        {
+          "name": "e2e",
+          "outcome": "success"
+        }
+      ],
+      "suites": [
+        {
+          "id": "unit",
+          "durationMs": 1044,
+          "totals": {
+            "passed": 129,
+            "failed": 0,
+            "flaky": 0,
+            "skipped": 0
+          },
+          "groups": [
+            {
+              "passed": 67,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "web"
+            },
+            {
+              "passed": 11,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "results"
+            },
+            {
+              "passed": 29,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "monitors"
+            },
+            {
+              "passed": 10,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "theater"
+            },
+            {
+              "passed": 6,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "evidence"
+            },
+            {
+              "passed": 6,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "runner"
+            }
+          ],
+          "failures": []
+        },
+        {
+          "id": "e2e",
+          "durationMs": 74152,
+          "totals": {
+            "passed": 188,
+            "failed": 0,
+            "flaky": 0,
+            "skipped": 20
+          },
+          "groups": [
+            {
+              "passed": 104,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "chromium"
+            },
+            {
+              "passed": 84,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 20,
+              "name": "mobile"
+            }
+          ],
+          "failures": []
+        }
+      ],
+      "runner": {
+        "kind": "github-actions",
+        "runId": "49955037356",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/49955037356",
+        "commit": "a973365880eaa8a77aac71e9b5395a3b55ab302b"
+      }
+    },
+    {
+      "id": "gh-49952036073-1",
+      "startedAt": "2026-12-17T01:36:12.000Z",
+      "status": "pass",
+      "commit": {
+        "sha": "65f67a1caefd3a2a6cf6056ad93e58a7231baef2",
+        "message": "fix(runner): send visitors at the runner's root to the site instead of a 404",
+        "url": "https://github.com/Caml02/qa-engineering-lab/commit/65f67a1caefd3a2a6cf6056ad93e58a7231baef2"
+      },
+      "jobs": [
+        {
+          "name": "quality",
+          "outcome": "success"
+        },
+        {
+          "name": "e2e",
+          "outcome": "success"
+        }
+      ],
+      "suites": [
+        {
+          "id": "unit",
+          "durationMs": 840,
+          "totals": {
+            "passed": 125,
+            "failed": 0,
+            "flaky": 0,
+            "skipped": 0
+          },
+          "groups": [
+            {
+              "passed": 63,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "web"
+            },
+            {
+              "passed": 11,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "results"
+            },
+            {
+              "passed": 29,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "monitors"
+            },
+            {
+              "passed": 10,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "theater"
+            },
+            {
+              "passed": 6,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "evidence"
+            },
+            {
+              "passed": 6,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "runner"
+            }
+          ],
+          "failures": []
+        },
+        {
+          "id": "e2e",
+          "durationMs": 98579,
+          "totals": {
+            "passed": 180,
+            "failed": 0,
+            "flaky": 0,
+            "skipped": 20
+          },
+          "groups": [
+            {
+              "passed": 100,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "chromium"
+            },
+            {
+              "passed": 80,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 20,
+              "name": "mobile"
+            }
+          ],
+          "failures": []
+        }
+      ],
+      "runner": {
+        "kind": "github-actions",
+        "runId": "49952036073",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/49952036073",
+        "commit": "65f67a1caefd3a2a6cf6056ad93e58a7231baef2"
+      }
+    },
+    {
+      "id": "gh-49950688750-1",
+      "startedAt": "2026-12-17T01:26:58.000Z",
+      "status": "pass",
+      "commit": {
+        "sha": "defa2a798e61979b84fbc2348b917c62d2edee30",
+        "message": "feat(learn): How a test works, QA practice and a guide to reading a test",
+        "url": "https://github.com/Caml02/qa-engineering-lab/commit/defa2a798e61979b84fbc2348b917c62d2edee30"
+      },
+      "jobs": [
+        {
+          "name": "quality",
+          "outcome": "success"
+        },
+        {
+          "name": "e2e",
+          "outcome": "success"
+        }
+      ],
+      "suites": [
+        {
+          "id": "unit",
+          "durationMs": 1159,
+          "totals": {
+            "passed": 125,
+            "failed": 0,
+            "flaky": 0,
+            "skipped": 0
+          },
+          "groups": [
+            {
+              "passed": 63,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "web"
+            },
+            {
+              "passed": 11,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "results"
+            },
+            {
+              "passed": 29,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "monitors"
+            },
+            {
+              "passed": 10,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "theater"
+            },
+            {
+              "passed": 6,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "evidence"
+            },
+            {
+              "passed": 6,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "runner"
+            }
+          ],
+          "failures": []
+        },
+        {
+          "id": "e2e",
+          "durationMs": 84878,
+          "totals": {
+            "passed": 180,
+            "failed": 0,
+            "flaky": 0,
+            "skipped": 20
+          },
+          "groups": [
+            {
+              "passed": 100,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "chromium"
+            },
+            {
+              "passed": 80,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 20,
+              "name": "mobile"
+            }
+          ],
+          "failures": []
+        }
+      ],
+      "runner": {
+        "kind": "github-actions",
+        "runId": "49950688750",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/49950688750",
+        "commit": "defa2a798e61979b84fbc2348b917c62d2edee30"
+      }
+    },
+    {
+      "id": "gh-49949938042-1",
+      "startedAt": "2026-12-17T01:21:51.000Z",
+      "status": "pass",
+      "commit": {
+        "sha": "9a597b75f3a83fb2cd8cc008589605dd42a77786",
+        "message": "fix(a11y): let keyboard users scroll the command blocks; tighten the start-here test",
+        "url": "https://github.com/Caml02/qa-engineering-lab/commit/9a597b75f3a83fb2cd8cc008589605dd42a77786"
+      },
+      "jobs": [
+        {
+          "name": "quality",
+          "outcome": "success"
+        },
+        {
+          "name": "e2e",
+          "outcome": "success"
+        }
+      ],
+      "suites": [
+        {
+          "id": "unit",
+          "durationMs": 572,
+          "totals": {
+            "passed": 121,
+            "failed": 0,
+            "flaky": 0,
+            "skipped": 0
+          },
+          "groups": [
+            {
+              "passed": 59,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "web"
+            },
+            {
+              "passed": 11,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "results"
+            },
+            {
+              "passed": 29,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "monitors"
+            },
+            {
+              "passed": 10,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "theater"
+            },
+            {
+              "passed": 6,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "evidence"
+            },
+            {
+              "passed": 6,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "runner"
+            }
+          ],
+          "failures": []
+        },
+        {
+          "id": "e2e",
+          "durationMs": 82493,
+          "totals": {
+            "passed": 168,
+            "failed": 0,
+            "flaky": 0,
+            "skipped": 20
+          },
+          "groups": [
+            {
+              "passed": 94,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "chromium"
+            },
+            {
+              "passed": 74,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 20,
+              "name": "mobile"
+            }
+          ],
+          "failures": []
+        }
+      ],
+      "runner": {
+        "kind": "github-actions",
+        "runId": "49949938042",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/49949938042",
+        "commit": "9a597b75f3a83fb2cd8cc008589605dd42a77786"
+      }
+    },
+    {
+      "id": "gh-49949248618-1",
+      "startedAt": "2026-12-17T01:17:16.000Z",
+      "status": "fail",
+      "commit": {
+        "sha": "46ef0b9469b6045a3f9c1f01829e24678df3fc7f",
+        "message": "feat(site): explain the lab to a first-time visitor",
+        "url": "https://github.com/Caml02/qa-engineering-lab/commit/46ef0b9469b6045a3f9c1f01829e24678df3fc7f"
+      },
+      "jobs": [
+        {
+          "name": "quality",
+          "outcome": "success"
+        },
+        {
+          "name": "e2e",
+          "outcome": "failure"
+        }
+      ],
+      "suites": [
+        {
+          "id": "unit",
+          "durationMs": 693,
+          "totals": {
+            "passed": 121,
+            "failed": 0,
+            "flaky": 0,
+            "skipped": 0
+          },
+          "groups": [
+            {
+              "passed": 59,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "web"
+            },
+            {
+              "passed": 11,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "results"
+            },
+            {
+              "passed": 29,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "monitors"
+            },
+            {
+              "passed": 10,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "theater"
+            },
+            {
+              "passed": 6,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "evidence"
+            },
+            {
+              "passed": 6,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "runner"
+            }
+          ],
+          "failures": []
+        },
+        {
+          "id": "e2e",
+          "durationMs": 98572,
+          "totals": {
+            "passed": 163,
+            "failed": 5,
+            "flaky": 0,
+            "skipped": 20
+          },
+          "groups": [
+            {
+              "passed": 93,
+              "failed": 1,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "chromium"
+            },
+            {
+              "passed": 70,
+              "failed": 4,
+              "flaky": 0,
+              "skipped": 20,
+              "name": "mobile"
+            }
+          ],
+          "failures": [
+            "[mobile] accessibility.spec.ts › /dashboard/runs/ has no serious or critical axe violations (light theme)",
+            "[mobile] accessibility.spec.ts › /dashboard/runs/ has no serious or critical axe violations (dark theme)",
+            "[chromium] orientation.spec.ts › First visit › the dashboard overview points a first-time visitor to three places",
+            "[mobile] orientation.spec.ts › First visit › the dashboard overview points a first-time visitor to three places",
+            "[mobile] theater.spec.ts › Test Theater › has no serious or critical axe violations with a run open"
+          ]
+        }
+      ],
+      "runner": {
+        "kind": "github-actions",
+        "runId": "49949248618",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/49949248618",
+        "commit": "46ef0b9469b6045a3f9c1f01829e24678df3fc7f"
+      }
+    },
+    {
+      "id": "gh-49946733158-1",
+      "startedAt": "2026-12-17T01:00:55.000Z",
+      "status": "pass",
+      "commit": {
+        "sha": "5c7c584696c5a581833fb0a6cbac7b5e77cd7d64",
+        "message": "feat(lab): scenarios page, demo sign-in and pnpm lab:run",
+        "url": "https://github.com/Caml02/qa-engineering-lab/commit/5c7c584696c5a581833fb0a6cbac7b5e77cd7d64"
+      },
+      "jobs": [
+        {
+          "name": "quality",
+          "outcome": "success"
+        },
+        {
+          "name": "e2e",
+          "outcome": "success"
+        }
+      ],
+      "suites": [
+        {
+          "id": "unit",
+          "durationMs": 625,
+          "totals": {
+            "passed": 121,
+            "failed": 0,
+            "flaky": 0,
+            "skipped": 0
+          },
+          "groups": [
+            {
+              "passed": 59,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "web"
+            },
+            {
+              "passed": 11,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "results"
+            },
+            {
+              "passed": 29,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "monitors"
+            },
+            {
+              "passed": 10,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "theater"
+            },
+            {
+              "passed": 6,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "evidence"
+            },
+            {
+              "passed": 6,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "runner"
+            }
+          ],
+          "failures": []
+        },
+        {
+          "id": "e2e",
+          "durationMs": 65228,
+          "totals": {
+            "passed": 164,
+            "failed": 0,
+            "flaky": 0,
+            "skipped": 20
+          },
+          "groups": [
+            {
+              "passed": 92,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "chromium"
+            },
+            {
+              "passed": 72,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 20,
+              "name": "mobile"
+            }
+          ],
+          "failures": []
+        }
+      ],
+      "runner": {
+        "kind": "github-actions",
+        "runId": "49946733158",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/49946733158",
+        "commit": "5c7c584696c5a581833fb0a6cbac7b5e77cd7d64"
+      }
+    },
+    {
+      "id": "gh-49945960142-1",
+      "startedAt": "2026-12-17T00:55:53.000Z",
+      "status": "pass",
+      "commit": {
+        "sha": "d9ac35a7331e5d5f55298bc7b92cd310f14ed8fa",
+        "message": "feat(landing): present the lab in numbered sections",
+        "url": "https://github.com/Caml02/qa-engineering-lab/commit/d9ac35a7331e5d5f55298bc7b92cd310f14ed8fa"
+      },
+      "jobs": [
+        {
+          "name": "quality",
+          "outcome": "success"
+        },
+        {
+          "name": "e2e",
+          "outcome": "success"
+        }
+      ],
+      "suites": [
+        {
+          "id": "unit",
+          "durationMs": 1064,
+          "totals": {
+            "passed": 114,
+            "failed": 0,
+            "flaky": 0,
+            "skipped": 0
+          },
+          "groups": [
+            {
+              "passed": 52,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "web"
+            },
+            {
+              "passed": 11,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "results"
+            },
+            {
+              "passed": 29,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "monitors"
+            },
+            {
+              "passed": 10,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "theater"
+            },
+            {
+              "passed": 6,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "evidence"
+            },
+            {
+              "passed": 6,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "runner"
+            }
+          ],
+          "failures": []
+        },
+        {
+          "id": "e2e",
+          "durationMs": 61957,
+          "totals": {
+            "passed": 146,
+            "failed": 0,
+            "flaky": 0,
+            "skipped": 20
+          },
+          "groups": [
+            {
+              "passed": 83,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "chromium"
+            },
+            {
+              "passed": 63,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 20,
+              "name": "mobile"
+            }
+          ],
+          "failures": []
+        }
+      ],
+      "runner": {
+        "kind": "github-actions",
+        "runId": "49945960142",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/49945960142",
+        "commit": "d9ac35a7331e5d5f55298bc7b92cd310f14ed8fa"
+      }
+    },
+    {
+      "id": "gh-49945607128-1",
+      "startedAt": "2026-12-17T00:53:35.000Z",
+      "status": "fail",
+      "commit": {
+        "sha": "4cbc3c0965954d694769a667c5e80927e65b28bd",
+        "message": "feat(content): keep case studies as code and drop Sanity",
+        "url": "https://github.com/Caml02/qa-engineering-lab/commit/4cbc3c0965954d694769a667c5e80927e65b28bd"
+      },
+      "jobs": [
+        {
+          "name": "quality",
+          "outcome": "success"
+        },
+        {
+          "name": "e2e",
+          "outcome": "cancelled"
+        }
+      ],
+      "suites": [
+        {
+          "id": "unit",
+          "durationMs": 805,
+          "totals": {
+            "passed": 114,
+            "failed": 0,
+            "flaky": 0,
+            "skipped": 0
+          },
+          "groups": [
+            {
+              "passed": 52,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "web"
+            },
+            {
+              "passed": 11,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "results"
+            },
+            {
+              "passed": 29,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "monitors"
+            },
+            {
+              "passed": 10,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "theater"
+            },
+            {
+              "passed": 6,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "evidence"
+            },
+            {
+              "passed": 6,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "runner"
+            }
+          ],
+          "failures": []
+        }
+      ],
+      "runner": {
+        "kind": "github-actions",
+        "runId": "49945607128",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/49945607128",
+        "commit": "4cbc3c0965954d694769a667c5e80927e65b28bd"
+      }
+    },
+    {
+      "id": "gh-49943617029-1",
+      "startedAt": "2026-12-17T00:40:59.000Z",
+      "status": "pass",
+      "commit": {
+        "sha": "0e43b88804f1ecf996d15e822811200faaa277ec",
+        "message": "ci(data): keep the runner project from deploying the data branch",
+        "url": "https://github.com/Caml02/qa-engineering-lab/commit/0e43b88804f1ecf996d15e822811200faaa277ec"
+      },
+      "jobs": [
+        {
+          "name": "quality",
+          "outcome": "success"
+        },
+        {
+          "name": "e2e",
+          "outcome": "success"
+        }
+      ],
+      "suites": [
+        {
+          "id": "unit",
+          "durationMs": 914,
+          "totals": {
+            "passed": 121,
+            "failed": 0,
+            "flaky": 0,
+            "skipped": 0
+          },
+          "groups": [
+            {
+              "passed": 53,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "web"
+            },
+            {
+              "passed": 11,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "results"
+            },
+            {
+              "passed": 29,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "monitors"
+            },
+            {
+              "passed": 10,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "theater"
+            },
+            {
+              "passed": 6,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "evidence"
+            },
+            {
+              "passed": 6,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "studio"
+            },
+            {
+              "passed": 6,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "runner"
+            }
+          ],
+          "failures": []
+        },
+        {
+          "id": "e2e",
+          "durationMs": 69036,
+          "totals": {
+            "passed": 155,
+            "failed": 0,
+            "flaky": 0,
+            "skipped": 23
+          },
+          "groups": [
+            {
+              "passed": 89,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "chromium"
+            },
+            {
+              "passed": 66,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 23,
+              "name": "mobile"
+            }
+          ],
+          "failures": []
+        }
+      ],
+      "runner": {
+        "kind": "github-actions",
+        "runId": "49943617029",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/49943617029",
+        "commit": "0e43b88804f1ecf996d15e822811200faaa277ec"
+      }
+    },
+    {
+      "id": "gh-49760896937-1",
+      "startedAt": "2026-12-16T09:10:29.000Z",
+      "status": "pass",
+      "commit": {
+        "sha": "ca0b76bc50678ec000c644a714247c029ade8729",
+        "message": "fix(web): a CI run cancelled by a newer push reads as incomplete, not failed",
+        "url": "https://github.com/Caml02/qa-engineering-lab/commit/ca0b76bc50678ec000c644a714247c029ade8729"
+      },
+      "jobs": [
+        {
+          "name": "quality",
+          "outcome": "success"
+        },
+        {
+          "name": "e2e",
+          "outcome": "success"
+        }
+      ],
+      "suites": [
+        {
+          "id": "unit",
+          "durationMs": 1018,
+          "totals": {
+            "passed": 121,
+            "failed": 0,
+            "flaky": 0,
+            "skipped": 0
+          },
+          "groups": [
+            {
+              "passed": 53,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "web"
+            },
+            {
+              "passed": 11,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "results"
+            },
+            {
+              "passed": 29,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "monitors"
+            },
+            {
+              "passed": 10,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "theater"
+            },
+            {
+              "passed": 6,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "evidence"
+            },
+            {
+              "passed": 6,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "studio"
+            },
+            {
+              "passed": 6,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "runner"
+            }
+          ],
+          "failures": []
+        },
+        {
+          "id": "e2e",
+          "durationMs": 67991,
+          "totals": {
+            "passed": 155,
+            "failed": 0,
+            "flaky": 0,
+            "skipped": 23
+          },
+          "groups": [
+            {
+              "passed": 89,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "chromium"
+            },
+            {
+              "passed": 66,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 23,
+              "name": "mobile"
+            }
+          ],
+          "failures": []
+        }
+      ],
+      "runner": {
+        "kind": "github-actions",
+        "runId": "49760896937",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/49760896937",
+        "commit": "ca0b76bc50678ec000c644a714247c029ade8729"
+      }
+    },
+    {
+      "id": "gh-49759813825-1",
+      "startedAt": "2026-12-16T09:04:35.000Z",
+      "status": "pass",
+      "commit": {
+        "sha": "3743a73c3322d65a92fdc23ee90515e977a62dc7",
+        "message": "fix(a11y): the search button's name is its visible word",
+        "url": "https://github.com/Caml02/qa-engineering-lab/commit/3743a73c3322d65a92fdc23ee90515e977a62dc7"
+      },
+      "jobs": [
+        {
+          "name": "quality",
+          "outcome": "success"
+        },
+        {
+          "name": "e2e",
+          "outcome": "success"
+        }
+      ],
+      "suites": [
+        {
+          "id": "unit",
+          "durationMs": 971,
+          "totals": {
+            "passed": 120,
+            "failed": 0,
+            "flaky": 0,
+            "skipped": 0
+          },
+          "groups": [
+            {
+              "passed": 52,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "web"
+            },
+            {
+              "passed": 11,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "results"
+            },
+            {
+              "passed": 29,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "monitors"
+            },
+            {
+              "passed": 10,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "theater"
+            },
+            {
+              "passed": 6,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "evidence"
+            },
+            {
+              "passed": 6,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "studio"
+            },
+            {
+              "passed": 6,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "runner"
+            }
+          ],
+          "failures": []
+        },
+        {
+          "id": "e2e",
+          "durationMs": 54353,
+          "totals": {
+            "passed": 155,
+            "failed": 0,
+            "flaky": 0,
+            "skipped": 23
+          },
+          "groups": [
+            {
+              "passed": 89,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "chromium"
+            },
+            {
+              "passed": 66,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 23,
+              "name": "mobile"
+            }
+          ],
+          "failures": []
+        }
+      ],
+      "runner": {
+        "kind": "github-actions",
+        "runId": "49759813825",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/49759813825",
+        "commit": "3743a73c3322d65a92fdc23ee90515e977a62dc7"
+      }
+    },
+    {
+      "id": "gh-49759047430-1",
+      "startedAt": "2026-12-16T09:00:18.000Z",
+      "status": "fail",
+      "commit": {
+        "sha": "e7410e83a9e48d4141bb104e889eda17b9b0179b",
+        "message": "fix(a11y): language button's name includes its visible text; e2e checks text across languages",
+        "url": "https://github.com/Caml02/qa-engineering-lab/commit/e7410e83a9e48d4141bb104e889eda17b9b0179b"
+      },
+      "jobs": [
+        {
+          "name": "quality",
+          "outcome": "success"
+        },
+        {
+          "name": "e2e",
+          "outcome": "failure"
+        }
+      ],
+      "suites": [
+        {
+          "id": "unit",
+          "durationMs": 839,
+          "totals": {
+            "passed": 120,
+            "failed": 0,
+            "flaky": 0,
+            "skipped": 0
+          },
+          "groups": [
+            {
+              "passed": 52,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "web"
+            },
+            {
+              "passed": 11,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "results"
+            },
+            {
+              "passed": 29,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "monitors"
+            },
+            {
+              "passed": 10,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "theater"
+            },
+            {
+              "passed": 6,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "evidence"
+            },
+            {
+              "passed": 6,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "studio"
+            },
+            {
+              "passed": 6,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "runner"
+            }
+          ],
+          "failures": []
+        },
+        {
+          "id": "e2e",
+          "durationMs": 70504,
+          "totals": {
+            "passed": 154,
+            "failed": 1,
+            "flaky": 0,
+            "skipped": 23
+          },
+          "groups": [
+            {
+              "passed": 88,
+              "failed": 1,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "chromium"
+            },
+            {
+              "passed": 66,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 23,
+              "name": "mobile"
+            }
+          ],
+          "failures": [
+            "[chromium] ci.spec.ts › CI evidence › Reports shows the newest run on main with each suite and what failed"
+          ]
+        }
+      ],
+      "runner": {
+        "kind": "github-actions",
+        "runId": "49759047430",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/49759047430",
+        "commit": "e7410e83a9e48d4141bb104e889eda17b9b0179b"
+      }
+    },
+    {
+      "id": "gh-49758026832-1",
+      "startedAt": "2026-12-16T08:54:24.000Z",
+      "status": "fail",
+      "commit": {
+        "sha": "cb3b296d0820c2c189fa6a1f4ee60106aad391b3",
+        "message": "feat(web): Run it yourself panel on the Test runs page",
+        "url": "https://github.com/Caml02/qa-engineering-lab/commit/cb3b296d0820c2c189fa6a1f4ee60106aad391b3"
+      },
+      "jobs": [
+        {
+          "name": "quality",
+          "outcome": "success"
+        },
+        {
+          "name": "e2e",
+          "outcome": "failure"
+        }
+      ],
+      "suites": [
+        {
+          "id": "unit",
+          "durationMs": 821,
+          "totals": {
+            "passed": 120,
+            "failed": 0,
+            "flaky": 0,
+            "skipped": 0
+          },
+          "groups": [
+            {
+              "passed": 52,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "web"
+            },
+            {
+              "passed": 11,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "results"
+            },
+            {
+              "passed": 29,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "monitors"
+            },
+            {
+              "passed": 10,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "theater"
+            },
+            {
+              "passed": 6,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "evidence"
+            },
+            {
+              "passed": 6,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "studio"
+            },
+            {
+              "passed": 6,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "runner"
+            }
+          ],
+          "failures": []
+        },
+        {
+          "id": "e2e",
+          "durationMs": 116586,
+          "totals": {
+            "passed": 149,
+            "failed": 6,
+            "flaky": 0,
+            "skipped": 23
+          },
+          "groups": [
+            {
+              "passed": 86,
+              "failed": 3,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "chromium"
+            },
+            {
+              "passed": 63,
+              "failed": 3,
+              "flaky": 0,
+              "skipped": 23,
+              "name": "mobile"
+            }
+          ],
+          "failures": [
+            "[chromium] ci.spec.ts › CI evidence › Reports shows the newest run on main with each suite and what failed",
+            "[mobile] ci.spec.ts › CI evidence › Reports shows the newest run on main with each suite and what failed",
+            "[chromium] run-it-yourself.spec.ts › Run it yourself › stays off until the function is set up",
+            "[mobile] run-it-yourself.spec.ts › Run it yourself › stays off until the function is set up",
+            "[chromium] run-it-yourself.spec.ts › Run it yourself › sends only the chosen test id and a human-check token, then opens the recording",
+            "[mobile] run-it-yourself.spec.ts › Run it yourself › sends only the chosen test id and a human-check token, then opens the recording"
+          ]
+        }
+      ],
+      "runner": {
+        "kind": "github-actions",
+        "runId": "49758026832",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/49758026832",
+        "commit": "cb3b296d0820c2c189fa6a1f4ee60106aad391b3"
+      }
+    },
+    {
+      "id": "gh-49757173413-1",
+      "startedAt": "2026-12-16T08:49:25.000Z",
+      "status": "fail",
+      "commit": {
+        "sha": "b48979437c3ecc333fa3f6ad77abb97f37a3717d",
+        "message": "feat(runner): Run it yourself function and the visitor run workflow",
+        "url": "https://github.com/Caml02/qa-engineering-lab/commit/b48979437c3ecc333fa3f6ad77abb97f37a3717d"
+      },
+      "jobs": [
+        {
+          "name": "quality",
+          "outcome": "success"
+        },
+        {
+          "name": "e2e",
+          "outcome": "cancelled"
+        }
+      ],
+      "suites": [
+        {
+          "id": "unit",
+          "durationMs": 747,
+          "totals": {
+            "passed": 116,
+            "failed": 0,
+            "flaky": 0,
+            "skipped": 0
+          },
+          "groups": [
+            {
+              "passed": 48,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "web"
+            },
+            {
+              "passed": 11,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "results"
+            },
+            {
+              "passed": 29,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "monitors"
+            },
+            {
+              "passed": 10,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "theater"
+            },
+            {
+              "passed": 6,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "evidence"
+            },
+            {
+              "passed": 6,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "studio"
+            },
+            {
+              "passed": 6,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "runner"
+            }
+          ],
+          "failures": []
+        }
+      ],
+      "runner": {
+        "kind": "github-actions",
+        "runId": "49757173413",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/49757173413",
+        "commit": "b48979437c3ecc333fa3f6ad77abb97f37a3717d"
+      }
+    },
+    {
+      "id": "gh-49756781147-1",
+      "startedAt": "2026-12-16T08:47:03.000Z",
+      "status": "fail",
+      "commit": {
+        "sha": "41f64550fd6cb0a179d312bd91537d046ad919a0",
+        "message": "test(e2e): check the suite counts and duration apart",
+        "url": "https://github.com/Caml02/qa-engineering-lab/commit/41f64550fd6cb0a179d312bd91537d046ad919a0"
+      },
+      "jobs": [
+        {
+          "name": "quality",
+          "outcome": "success"
+        },
+        {
+          "name": "e2e",
+          "outcome": "cancelled"
+        }
+      ],
+      "suites": [
+        {
+          "id": "unit",
+          "durationMs": 870,
+          "totals": {
+            "passed": 110,
+            "failed": 0,
+            "flaky": 0,
+            "skipped": 0
+          },
+          "groups": [
+            {
+              "passed": 48,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "web"
+            },
+            {
+              "passed": 11,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "results"
+            },
+            {
+              "passed": 29,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "monitors"
+            },
+            {
+              "passed": 10,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "theater"
+            },
+            {
+              "passed": 6,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "evidence"
+            },
+            {
+              "passed": 6,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "studio"
+            }
+          ],
+          "failures": []
+        }
+      ],
+      "runner": {
+        "kind": "github-actions",
+        "runId": "49756781147",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/49756781147",
+        "commit": "41f64550fd6cb0a179d312bd91537d046ad919a0"
+      }
+    },
+    {
+      "id": "gh-49756083503-1",
+      "startedAt": "2026-12-16T08:42:58.000Z",
+      "status": "fail",
+      "commit": {
+        "sha": "fe6e3e450eeebc68b1b9e39d5d2f47866837b0a7",
+        "message": "feat(ci): publish CI evidence to the data branch; Reports and Activity pages",
+        "url": "https://github.com/Caml02/qa-engineering-lab/commit/fe6e3e450eeebc68b1b9e39d5d2f47866837b0a7"
+      },
+      "jobs": [
+        {
+          "name": "quality",
+          "outcome": "success"
+        },
+        {
+          "name": "e2e",
+          "outcome": "failure"
+        }
+      ],
+      "suites": [
+        {
+          "id": "unit",
+          "durationMs": 454,
+          "totals": {
+            "passed": 110,
+            "failed": 0,
+            "flaky": 0,
+            "skipped": 0
+          },
+          "groups": [
+            {
+              "passed": 48,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "web"
+            },
+            {
+              "passed": 11,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "results"
+            },
+            {
+              "passed": 29,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "monitors"
+            },
+            {
+              "passed": 10,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "theater"
+            },
+            {
+              "passed": 6,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "evidence"
+            },
+            {
+              "passed": 6,
+              "failed": 0,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "studio"
+            }
+          ],
+          "failures": []
+        },
+        {
+          "id": "e2e",
+          "durationMs": 84314,
+          "totals": {
+            "passed": 147,
+            "failed": 2,
+            "flaky": 0,
+            "skipped": 23
+          },
+          "groups": [
+            {
+              "passed": 85,
+              "failed": 1,
+              "flaky": 0,
+              "skipped": 0,
+              "name": "chromium"
+            },
+            {
+              "passed": 62,
+              "failed": 1,
+              "flaky": 0,
+              "skipped": 23,
+              "name": "mobile"
+            }
+          ],
+          "failures": [
+            "[chromium] ci.spec.ts › CI evidence › Reports shows the newest run on main with each suite and what failed",
+            "[mobile] ci.spec.ts › CI evidence › Reports shows the newest run on main with each suite and what failed"
+          ]
+        }
+      ],
+      "runner": {
+        "kind": "github-actions",
+        "runId": "49756083503",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/49756083503",
+        "commit": "fe6e3e450eeebc68b1b9e39d5d2f47866837b0a7"
+      }
+    }
+  ]
+}

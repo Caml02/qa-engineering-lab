@@ -1,0 +1,3786 @@
+{
+  "schemaVersion": 1,
+  "monitor": {
+    "id": "pokemon-tcg",
+    "name": "Pokémon TCG prices",
+    "description": "Market price of one Pokémon card (Furret, Darkness Ablaze) as reported by TCGdex from Cardmarket and TCGplayer.",
+    "source": {
+      "name": "TCGdex",
+      "url": "https://tcgdex.dev/"
+    },
+    "endpoint": "https://api.tcgdex.net/v2/en/cards/swsh3-136",
+    "schedule": "Every 3 hours"
+  },
+  "checks": [
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "pokemon-tcg",
+      "startedAt": "2026-12-16T05:39:58.984Z",
+      "durationMs": 411,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "411 ms"
+        },
+        {
+          "name": "Matches the card contract",
+          "passed": true
+        },
+        {
+          "name": "Returns the requested card",
+          "passed": true,
+          "expected": "swsh3-136",
+          "actual": "swsh3-136"
+        },
+        {
+          "name": "Has a market price",
+          "passed": true,
+          "expected": "Cardmarket or TCGplayer price",
+          "actual": "Cardmarket trend"
+        },
+        {
+          "name": "Price was updated recently",
+          "passed": true,
+          "expected": "≤ 7 days",
+          "actual": "17.3 h"
+        }
+      ],
+      "observation": {
+        "label": "Furret, Darkness Ablaze",
+        "value": 0.1,
+        "unit": "EUR",
+        "asOf": "2026-12-15T12:23:52.549Z",
+        "detail": "Cardmarket trend",
+        "link": "https://tcgdex.dev/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "49728254515",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/49728254515",
+        "commit": "1660f2baf6007ab5b32b6bafe19700bbd3742836"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "pokemon-tcg",
+      "startedAt": "2026-12-16T05:48:04.477Z",
+      "durationMs": 378,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "378 ms"
+        },
+        {
+          "name": "Matches the card contract",
+          "passed": true
+        },
+        {
+          "name": "Returns the requested card",
+          "passed": true,
+          "expected": "swsh3-136",
+          "actual": "swsh3-136"
+        },
+        {
+          "name": "Has a market price",
+          "passed": true,
+          "expected": "Cardmarket or TCGplayer price",
+          "actual": "Cardmarket trend"
+        },
+        {
+          "name": "Price was updated recently",
+          "passed": true,
+          "expected": "≤ 7 days",
+          "actual": "17.4 h"
+        }
+      ],
+      "observation": {
+        "label": "Furret, Darkness Ablaze",
+        "value": 0.1,
+        "unit": "EUR",
+        "asOf": "2026-12-15T12:23:52.542Z",
+        "detail": "Cardmarket trend",
+        "link": "https://tcgdex.dev/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "49729337635",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/49729337635",
+        "commit": "f8930fc8b3f5a563e774456ba467c604ea0011e3"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "pokemon-tcg",
+      "startedAt": "2026-12-16T08:24:11.719Z",
+      "durationMs": 497,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "497 ms"
+        },
+        {
+          "name": "Matches the card contract",
+          "passed": true
+        },
+        {
+          "name": "Returns the requested card",
+          "passed": true,
+          "expected": "swsh3-136",
+          "actual": "swsh3-136"
+        },
+        {
+          "name": "Has a market price",
+          "passed": true,
+          "expected": "Cardmarket or TCGplayer price",
+          "actual": "Cardmarket trend"
+        },
+        {
+          "name": "Price was updated recently",
+          "passed": true,
+          "expected": "≤ 7 days",
+          "actual": "20.0 h"
+        }
+      ],
+      "observation": {
+        "label": "Furret, Darkness Ablaze",
+        "value": 0.1,
+        "unit": "EUR",
+        "asOf": "2026-12-15T12:23:52.552Z",
+        "detail": "Cardmarket trend",
+        "link": "https://tcgdex.dev/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "49752823793",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/49752823793",
+        "commit": "a73ddc8c0748ede18a1afd2014329a5441fd95d6"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "pokemon-tcg",
+      "startedAt": "2026-12-16T17:16:02.681Z",
+      "durationMs": 485,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "485 ms"
+        },
+        {
+          "name": "Matches the card contract",
+          "passed": true
+        },
+        {
+          "name": "Returns the requested card",
+          "passed": true,
+          "expected": "swsh3-136",
+          "actual": "swsh3-136"
+        },
+        {
+          "name": "Has a market price",
+          "passed": true,
+          "expected": "Cardmarket or TCGplayer price",
+          "actual": "Cardmarket trend"
+        },
+        {
+          "name": "Price was updated recently",
+          "passed": true,
+          "expected": "≤ 7 days",
+          "actual": "2.7 h"
+        }
+      ],
+      "observation": {
+        "label": "Furret, Darkness Ablaze",
+        "value": 0.09,
+        "unit": "EUR",
+        "asOf": "2026-12-16T14:33:33.029Z",
+        "detail": "Cardmarket trend",
+        "link": "https://tcgdex.dev/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "49856761772",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/49856761772",
+        "commit": "ca0b76bc50678ec000c644a714247c029ade8729"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "pokemon-tcg",
+      "startedAt": "2026-12-17T00:07:09.182Z",
+      "durationMs": 383,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "383 ms"
+        },
+        {
+          "name": "Matches the card contract",
+          "passed": true
+        },
+        {
+          "name": "Returns the requested card",
+          "passed": true,
+          "expected": "swsh3-136",
+          "actual": "swsh3-136"
+        },
+        {
+          "name": "Has a market price",
+          "passed": true,
+          "expected": "Cardmarket or TCGplayer price",
+          "actual": "Cardmarket trend"
+        },
+        {
+          "name": "Price was updated recently",
+          "passed": true,
+          "expected": "≤ 7 days",
+          "actual": "13.9 h"
+        }
+      ],
+      "observation": {
+        "label": "Furret, Darkness Ablaze",
+        "value": 0.09,
+        "unit": "EUR",
+        "asOf": "2026-12-16T10:14:01.358Z",
+        "detail": "Cardmarket trend",
+        "link": "https://tcgdex.dev/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "49938134635",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/49938134635",
+        "commit": "ca0b76bc50678ec000c644a714247c029ade8729"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "pokemon-tcg",
+      "startedAt": "2026-12-17T05:54:51.308Z",
+      "durationMs": 247,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "247 ms"
+        },
+        {
+          "name": "Matches the card contract",
+          "passed": true
+        },
+        {
+          "name": "Returns the requested card",
+          "passed": true,
+          "expected": "swsh3-136",
+          "actual": "swsh3-136"
+        },
+        {
+          "name": "Has a market price",
+          "passed": true,
+          "expected": "Cardmarket or TCGplayer price",
+          "actual": "Cardmarket trend"
+        },
+        {
+          "name": "Price was updated recently",
+          "passed": true,
+          "expected": "≤ 7 days",
+          "actual": "15.4 h"
+        }
+      ],
+      "observation": {
+        "label": "Furret, Darkness Ablaze",
+        "value": 0.09,
+        "unit": "EUR",
+        "asOf": "2026-12-16T14:33:33.020Z",
+        "detail": "Cardmarket trend",
+        "link": "https://tcgdex.dev/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "49987458316",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/49987458316",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "pokemon-tcg",
+      "startedAt": "2026-12-17T13:09:09.873Z",
+      "durationMs": 494,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "494 ms"
+        },
+        {
+          "name": "Matches the card contract",
+          "passed": true
+        },
+        {
+          "name": "Returns the requested card",
+          "passed": true,
+          "expected": "swsh3-136",
+          "actual": "swsh3-136"
+        },
+        {
+          "name": "Has a market price",
+          "passed": true,
+          "expected": "Cardmarket or TCGplayer price",
+          "actual": "Cardmarket trend"
+        },
+        {
+          "name": "Price was updated recently",
+          "passed": true,
+          "expected": "≤ 7 days",
+          "actual": "22.6 h"
+        }
+      ],
+      "observation": {
+        "label": "Furret, Darkness Ablaze",
+        "value": 0.09,
+        "unit": "EUR",
+        "asOf": "2026-12-16T14:33:33.017Z",
+        "detail": "Cardmarket trend",
+        "link": "https://tcgdex.dev/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "50060265862",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/50060265862",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "pokemon-tcg",
+      "startedAt": "2026-12-17T19:45:29.250Z",
+      "durationMs": 224,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "224 ms"
+        },
+        {
+          "name": "Matches the card contract",
+          "passed": true
+        },
+        {
+          "name": "Returns the requested card",
+          "passed": true,
+          "expected": "swsh3-136",
+          "actual": "swsh3-136"
+        },
+        {
+          "name": "Has a market price",
+          "passed": true,
+          "expected": "Cardmarket or TCGplayer price",
+          "actual": "Cardmarket trend"
+        },
+        {
+          "name": "Price was updated recently",
+          "passed": true,
+          "expected": "≤ 7 days",
+          "actual": "5.2 h"
+        }
+      ],
+      "observation": {
+        "label": "Furret, Darkness Ablaze",
+        "value": 0.08,
+        "unit": "EUR",
+        "asOf": "2026-12-17T14:33:53.546Z",
+        "detail": "Cardmarket trend",
+        "link": "https://tcgdex.dev/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "50141815113",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/50141815113",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "pokemon-tcg",
+      "startedAt": "2026-12-18T00:37:35.365Z",
+      "durationMs": 382,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "382 ms"
+        },
+        {
+          "name": "Matches the card contract",
+          "passed": true
+        },
+        {
+          "name": "Returns the requested card",
+          "passed": true,
+          "expected": "swsh3-136",
+          "actual": "swsh3-136"
+        },
+        {
+          "name": "Has a market price",
+          "passed": true,
+          "expected": "Cardmarket or TCGplayer price",
+          "actual": "Cardmarket trend"
+        },
+        {
+          "name": "Price was updated recently",
+          "passed": true,
+          "expected": "≤ 7 days",
+          "actual": "11.3 h"
+        }
+      ],
+      "observation": {
+        "label": "Furret, Darkness Ablaze",
+        "value": 0.08,
+        "unit": "EUR",
+        "asOf": "2026-12-17T13:21:32.426Z",
+        "detail": "Cardmarket trend",
+        "link": "https://tcgdex.dev/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "50193951704",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/50193951704",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "pokemon-tcg",
+      "startedAt": "2026-12-18T09:38:57.706Z",
+      "durationMs": 332,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "332 ms"
+        },
+        {
+          "name": "Matches the card contract",
+          "passed": true
+        },
+        {
+          "name": "Returns the requested card",
+          "passed": true,
+          "expected": "swsh3-136",
+          "actual": "swsh3-136"
+        },
+        {
+          "name": "Has a market price",
+          "passed": true,
+          "expected": "Cardmarket or TCGplayer price",
+          "actual": "Cardmarket trend"
+        },
+        {
+          "name": "Price was updated recently",
+          "passed": true,
+          "expected": "≤ 7 days",
+          "actual": "19.1 h"
+        }
+      ],
+      "observation": {
+        "label": "Furret, Darkness Ablaze",
+        "value": 0.08,
+        "unit": "EUR",
+        "asOf": "2026-12-17T14:33:53.546Z",
+        "detail": "Cardmarket trend",
+        "link": "https://tcgdex.dev/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "50268126067",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/50268126067",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "pokemon-tcg",
+      "startedAt": "2026-12-18T17:44:19.341Z",
+      "durationMs": 382,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "382 ms"
+        },
+        {
+          "name": "Matches the card contract",
+          "passed": true
+        },
+        {
+          "name": "Returns the requested card",
+          "passed": true,
+          "expected": "swsh3-136",
+          "actual": "swsh3-136"
+        },
+        {
+          "name": "Has a market price",
+          "passed": true,
+          "expected": "Cardmarket or TCGplayer price",
+          "actual": "Cardmarket trend"
+        },
+        {
+          "name": "Price was updated recently",
+          "passed": true,
+          "expected": "≤ 7 days",
+          "actual": "3.2 h"
+        }
+      ],
+      "observation": {
+        "label": "Furret, Darkness Ablaze",
+        "value": 0.08,
+        "unit": "EUR",
+        "asOf": "2026-12-18T14:33:53.534Z",
+        "detail": "Cardmarket trend",
+        "link": "https://tcgdex.dev/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "50352601074",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/50352601074",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "pokemon-tcg",
+      "startedAt": "2026-12-18T22:00:33.570Z",
+      "durationMs": 268,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "268 ms"
+        },
+        {
+          "name": "Matches the card contract",
+          "passed": true
+        },
+        {
+          "name": "Returns the requested card",
+          "passed": true,
+          "expected": "swsh3-136",
+          "actual": "swsh3-136"
+        },
+        {
+          "name": "Has a market price",
+          "passed": true,
+          "expected": "Cardmarket or TCGplayer price",
+          "actual": "Cardmarket trend"
+        },
+        {
+          "name": "Price was updated recently",
+          "passed": true,
+          "expected": "≤ 7 days",
+          "actual": "7.4 h"
+        }
+      ],
+      "observation": {
+        "label": "Furret, Darkness Ablaze",
+        "value": 0.08,
+        "unit": "EUR",
+        "asOf": "2026-12-18T14:33:53.535Z",
+        "detail": "Cardmarket trend",
+        "link": "https://tcgdex.dev/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "50397229120",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/50397229120",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "pokemon-tcg",
+      "startedAt": "2026-12-19T05:15:33.253Z",
+      "durationMs": 261,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "261 ms"
+        },
+        {
+          "name": "Matches the card contract",
+          "passed": true
+        },
+        {
+          "name": "Returns the requested card",
+          "passed": true,
+          "expected": "swsh3-136",
+          "actual": "swsh3-136"
+        },
+        {
+          "name": "Has a market price",
+          "passed": true,
+          "expected": "Cardmarket or TCGplayer price",
+          "actual": "Cardmarket trend"
+        },
+        {
+          "name": "Price was updated recently",
+          "passed": true,
+          "expected": "≤ 7 days",
+          "actual": "14.7 h"
+        }
+      ],
+      "observation": {
+        "label": "Furret, Darkness Ablaze",
+        "value": 0.08,
+        "unit": "EUR",
+        "asOf": "2026-12-18T14:33:53.530Z",
+        "detail": "Cardmarket trend",
+        "link": "https://tcgdex.dev/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "50447798482",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/50447798482",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "pokemon-tcg",
+      "startedAt": "2026-12-19T12:12:30.267Z",
+      "durationMs": 203,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "203 ms"
+        },
+        {
+          "name": "Matches the card contract",
+          "passed": true
+        },
+        {
+          "name": "Returns the requested card",
+          "passed": true,
+          "expected": "swsh3-136",
+          "actual": "swsh3-136"
+        },
+        {
+          "name": "Has a market price",
+          "passed": true,
+          "expected": "Cardmarket or TCGplayer price",
+          "actual": "Cardmarket trend"
+        },
+        {
+          "name": "Price was updated recently",
+          "passed": true,
+          "expected": "≤ 7 days",
+          "actual": "21.6 h"
+        }
+      ],
+      "observation": {
+        "label": "Furret, Darkness Ablaze",
+        "value": 0.08,
+        "unit": "EUR",
+        "asOf": "2026-12-18T14:33:53.528Z",
+        "detail": "Cardmarket trend",
+        "link": "https://tcgdex.dev/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "50485832679",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/50485832679",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "pokemon-tcg",
+      "startedAt": "2026-12-19T17:08:03.826Z",
+      "durationMs": 155,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "155 ms"
+        },
+        {
+          "name": "Matches the card contract",
+          "passed": true
+        },
+        {
+          "name": "Returns the requested card",
+          "passed": true,
+          "expected": "swsh3-136",
+          "actual": "swsh3-136"
+        },
+        {
+          "name": "Has a market price",
+          "passed": true,
+          "expected": "Cardmarket or TCGplayer price",
+          "actual": "Cardmarket trend"
+        },
+        {
+          "name": "Price was updated recently",
+          "passed": true,
+          "expected": "≤ 7 days",
+          "actual": "2.6 h"
+        }
+      ],
+      "observation": {
+        "label": "Furret, Darkness Ablaze",
+        "value": 0.08,
+        "unit": "EUR",
+        "asOf": "2026-12-19T14:33:53.257Z",
+        "detail": "Cardmarket trend",
+        "link": "https://tcgdex.dev/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "50515230293",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/50515230293",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "pokemon-tcg",
+      "startedAt": "2026-12-19T21:20:53.989Z",
+      "durationMs": 352,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "352 ms"
+        },
+        {
+          "name": "Matches the card contract",
+          "passed": true
+        },
+        {
+          "name": "Returns the requested card",
+          "passed": true,
+          "expected": "swsh3-136",
+          "actual": "swsh3-136"
+        },
+        {
+          "name": "Has a market price",
+          "passed": true,
+          "expected": "Cardmarket or TCGplayer price",
+          "actual": "Cardmarket trend"
+        },
+        {
+          "name": "Price was updated recently",
+          "passed": true,
+          "expected": "≤ 7 days",
+          "actual": "6.8 h"
+        }
+      ],
+      "observation": {
+        "label": "Furret, Darkness Ablaze",
+        "value": 0.08,
+        "unit": "EUR",
+        "asOf": "2026-12-19T14:33:53.267Z",
+        "detail": "Cardmarket trend",
+        "link": "https://tcgdex.dev/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "50541159692",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/50541159692",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "pokemon-tcg",
+      "startedAt": "2026-12-20T05:03:47.124Z",
+      "durationMs": 263,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "263 ms"
+        },
+        {
+          "name": "Matches the card contract",
+          "passed": true
+        },
+        {
+          "name": "Returns the requested card",
+          "passed": true,
+          "expected": "swsh3-136",
+          "actual": "swsh3-136"
+        },
+        {
+          "name": "Has a market price",
+          "passed": true,
+          "expected": "Cardmarket or TCGplayer price",
+          "actual": "Cardmarket trend"
+        },
+        {
+          "name": "Price was updated recently",
+          "passed": true,
+          "expected": "≤ 7 days",
+          "actual": "9.6 h"
+        }
+      ],
+      "observation": {
+        "label": "Furret, Darkness Ablaze",
+        "value": 0.08,
+        "unit": "EUR",
+        "asOf": "2026-12-19T19:28:37.208Z",
+        "detail": "Cardmarket trend",
+        "link": "https://tcgdex.dev/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "50583901931",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/50583901931",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "pokemon-tcg",
+      "startedAt": "2026-12-20T12:21:09.209Z",
+      "durationMs": 330,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "330 ms"
+        },
+        {
+          "name": "Matches the card contract",
+          "passed": true
+        },
+        {
+          "name": "Returns the requested card",
+          "passed": true,
+          "expected": "swsh3-136",
+          "actual": "swsh3-136"
+        },
+        {
+          "name": "Has a market price",
+          "passed": true,
+          "expected": "Cardmarket or TCGplayer price",
+          "actual": "Cardmarket trend"
+        },
+        {
+          "name": "Price was updated recently",
+          "passed": true,
+          "expected": "≤ 7 days",
+          "actual": "21.8 h"
+        }
+      ],
+      "observation": {
+        "label": "Furret, Darkness Ablaze",
+        "value": 0.08,
+        "unit": "EUR",
+        "asOf": "2026-12-19T14:33:53.252Z",
+        "detail": "Cardmarket trend",
+        "link": "https://tcgdex.dev/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "50624355978",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/50624355978",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "pokemon-tcg",
+      "startedAt": "2026-12-20T19:20:55.924Z",
+      "durationMs": 167,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "167 ms"
+        },
+        {
+          "name": "Matches the card contract",
+          "passed": true
+        },
+        {
+          "name": "Returns the requested card",
+          "passed": true,
+          "expected": "swsh3-136",
+          "actual": "swsh3-136"
+        },
+        {
+          "name": "Has a market price",
+          "passed": true,
+          "expected": "Cardmarket or TCGplayer price",
+          "actual": "Cardmarket trend"
+        },
+        {
+          "name": "Price was updated recently",
+          "passed": true,
+          "expected": "≤ 7 days",
+          "actual": "4.8 h"
+        }
+      ],
+      "observation": {
+        "label": "Furret, Darkness Ablaze",
+        "value": 0.08,
+        "unit": "EUR",
+        "asOf": "2026-12-20T14:33:53.575Z",
+        "detail": "Cardmarket trend",
+        "link": "https://tcgdex.dev/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "50668844323",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/50668844323",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "pokemon-tcg",
+      "startedAt": "2026-12-21T00:25:07.442Z",
+      "durationMs": 315,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "315 ms"
+        },
+        {
+          "name": "Matches the card contract",
+          "passed": true
+        },
+        {
+          "name": "Returns the requested card",
+          "passed": true,
+          "expected": "swsh3-136",
+          "actual": "swsh3-136"
+        },
+        {
+          "name": "Has a market price",
+          "passed": true,
+          "expected": "Cardmarket or TCGplayer price",
+          "actual": "Cardmarket trend"
+        },
+        {
+          "name": "Price was updated recently",
+          "passed": true,
+          "expected": "≤ 7 days",
+          "actual": "9.9 h"
+        }
+      ],
+      "observation": {
+        "label": "Furret, Darkness Ablaze",
+        "value": 0.08,
+        "unit": "EUR",
+        "asOf": "2026-12-20T14:33:53.575Z",
+        "detail": "Cardmarket trend",
+        "link": "https://tcgdex.dev/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "50700618559",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/50700618559",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "pokemon-tcg",
+      "startedAt": "2026-12-21T10:37:54.681Z",
+      "durationMs": 388,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "388 ms"
+        },
+        {
+          "name": "Matches the card contract",
+          "passed": true
+        },
+        {
+          "name": "Returns the requested card",
+          "passed": true,
+          "expected": "swsh3-136",
+          "actual": "swsh3-136"
+        },
+        {
+          "name": "Has a market price",
+          "passed": true,
+          "expected": "Cardmarket or TCGplayer price",
+          "actual": "Cardmarket trend"
+        },
+        {
+          "name": "Price was updated recently",
+          "passed": true,
+          "expected": "≤ 7 days",
+          "actual": "20.1 h"
+        }
+      ],
+      "observation": {
+        "label": "Furret, Darkness Ablaze",
+        "value": 0.08,
+        "unit": "EUR",
+        "asOf": "2026-12-20T14:33:53.559Z",
+        "detail": "Cardmarket trend",
+        "link": "https://tcgdex.dev/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "50782042075",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/50782042075",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "pokemon-tcg",
+      "startedAt": "2026-12-21T21:05:06.242Z",
+      "durationMs": 174,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "174 ms"
+        },
+        {
+          "name": "Matches the card contract",
+          "passed": true
+        },
+        {
+          "name": "Returns the requested card",
+          "passed": true,
+          "expected": "swsh3-136",
+          "actual": "swsh3-136"
+        },
+        {
+          "name": "Has a market price",
+          "passed": true,
+          "expected": "Cardmarket or TCGplayer price",
+          "actual": "Cardmarket trend"
+        },
+        {
+          "name": "Price was updated recently",
+          "passed": true,
+          "expected": "≤ 7 days",
+          "actual": "6.5 h"
+        }
+      ],
+      "observation": {
+        "label": "Furret, Darkness Ablaze",
+        "value": 0.09,
+        "unit": "EUR",
+        "asOf": "2026-12-21T14:33:54.217Z",
+        "detail": "Cardmarket trend",
+        "link": "https://tcgdex.dev/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "50898766143",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/50898766143",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "pokemon-tcg",
+      "startedAt": "2026-12-22T02:41:28.857Z",
+      "durationMs": 435,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "435 ms"
+        },
+        {
+          "name": "Matches the card contract",
+          "passed": true
+        },
+        {
+          "name": "Returns the requested card",
+          "passed": true,
+          "expected": "swsh3-136",
+          "actual": "swsh3-136"
+        },
+        {
+          "name": "Has a market price",
+          "passed": true,
+          "expected": "Cardmarket or TCGplayer price",
+          "actual": "Cardmarket trend"
+        },
+        {
+          "name": "Price was updated recently",
+          "passed": true,
+          "expected": "≤ 7 days",
+          "actual": "11.4 h"
+        }
+      ],
+      "observation": {
+        "label": "Furret, Darkness Ablaze",
+        "value": 0.09,
+        "unit": "EUR",
+        "asOf": "2026-12-21T15:15:50.661Z",
+        "detail": "Cardmarket trend",
+        "link": "https://tcgdex.dev/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "50956208222",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/50956208222",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "pokemon-tcg",
+      "startedAt": "2026-12-22T10:16:55.104Z",
+      "durationMs": 236,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "236 ms"
+        },
+        {
+          "name": "Matches the card contract",
+          "passed": true
+        },
+        {
+          "name": "Returns the requested card",
+          "passed": true,
+          "expected": "swsh3-136",
+          "actual": "swsh3-136"
+        },
+        {
+          "name": "Has a market price",
+          "passed": true,
+          "expected": "Cardmarket or TCGplayer price",
+          "actual": "Cardmarket trend"
+        },
+        {
+          "name": "Price was updated recently",
+          "passed": true,
+          "expected": "≤ 7 days",
+          "actual": "19.7 h"
+        }
+      ],
+      "observation": {
+        "label": "Furret, Darkness Ablaze",
+        "value": 0.09,
+        "unit": "EUR",
+        "asOf": "2026-12-21T14:33:54.210Z",
+        "detail": "Cardmarket trend",
+        "link": "https://tcgdex.dev/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "51031831202",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/51031831202",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "pokemon-tcg",
+      "startedAt": "2026-12-22T19:21:32.834Z",
+      "durationMs": 250,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "250 ms"
+        },
+        {
+          "name": "Matches the card contract",
+          "passed": true
+        },
+        {
+          "name": "Returns the requested card",
+          "passed": true,
+          "expected": "swsh3-136",
+          "actual": "swsh3-136"
+        },
+        {
+          "name": "Has a market price",
+          "passed": true,
+          "expected": "Cardmarket or TCGplayer price",
+          "actual": "Cardmarket trend"
+        },
+        {
+          "name": "Price was updated recently",
+          "passed": true,
+          "expected": "≤ 7 days",
+          "actual": "4.8 h"
+        }
+      ],
+      "observation": {
+        "label": "Furret, Darkness Ablaze",
+        "value": 0.13,
+        "unit": "EUR",
+        "asOf": "2026-12-22T14:33:53.938Z",
+        "detail": "Cardmarket trend",
+        "link": "https://tcgdex.dev/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "51147692273",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/51147692273",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "pokemon-tcg",
+      "startedAt": "2026-12-23T01:25:28.119Z",
+      "durationMs": 532,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "532 ms"
+        },
+        {
+          "name": "Matches the card contract",
+          "passed": true
+        },
+        {
+          "name": "Returns the requested card",
+          "passed": true,
+          "expected": "swsh3-136",
+          "actual": "swsh3-136"
+        },
+        {
+          "name": "Has a market price",
+          "passed": true,
+          "expected": "Cardmarket or TCGplayer price",
+          "actual": "Cardmarket trend"
+        },
+        {
+          "name": "Price was updated recently",
+          "passed": true,
+          "expected": "≤ 7 days",
+          "actual": "10.9 h"
+        }
+      ],
+      "observation": {
+        "label": "Furret, Darkness Ablaze",
+        "value": 0.13,
+        "unit": "EUR",
+        "asOf": "2026-12-22T14:33:53.797Z",
+        "detail": "Cardmarket trend",
+        "link": "https://tcgdex.dev/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "51218130135",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/51218130135",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "pokemon-tcg",
+      "startedAt": "2026-12-23T10:04:39.128Z",
+      "durationMs": 208,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "208 ms"
+        },
+        {
+          "name": "Matches the card contract",
+          "passed": true
+        },
+        {
+          "name": "Returns the requested card",
+          "passed": true,
+          "expected": "swsh3-136",
+          "actual": "swsh3-136"
+        },
+        {
+          "name": "Has a market price",
+          "passed": true,
+          "expected": "Cardmarket or TCGplayer price",
+          "actual": "Cardmarket trend"
+        },
+        {
+          "name": "Price was updated recently",
+          "passed": true,
+          "expected": "≤ 7 days",
+          "actual": "13.7 h"
+        }
+      ],
+      "observation": {
+        "label": "Furret, Darkness Ablaze",
+        "value": 0.13,
+        "unit": "EUR",
+        "asOf": "2026-12-22T20:22:35.246Z",
+        "detail": "Cardmarket trend",
+        "link": "https://tcgdex.dev/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "51304874185",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/51304874185",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "pokemon-tcg",
+      "startedAt": "2026-12-23T19:00:42.612Z",
+      "durationMs": 236,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "236 ms"
+        },
+        {
+          "name": "Matches the card contract",
+          "passed": true
+        },
+        {
+          "name": "Returns the requested card",
+          "passed": true,
+          "expected": "swsh3-136",
+          "actual": "swsh3-136"
+        },
+        {
+          "name": "Has a market price",
+          "passed": true,
+          "expected": "Cardmarket or TCGplayer price",
+          "actual": "Cardmarket trend"
+        },
+        {
+          "name": "Price was updated recently",
+          "passed": true,
+          "expected": "≤ 7 days",
+          "actual": "4.4 h"
+        }
+      ],
+      "observation": {
+        "label": "Furret, Darkness Ablaze",
+        "value": 0.13,
+        "unit": "EUR",
+        "asOf": "2026-12-23T14:33:53.441Z",
+        "detail": "Cardmarket trend",
+        "link": "https://tcgdex.dev/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "51413340471",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/51413340471",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "pokemon-tcg",
+      "startedAt": "2026-12-24T01:29:49.937Z",
+      "durationMs": 256,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "256 ms"
+        },
+        {
+          "name": "Matches the card contract",
+          "passed": true
+        },
+        {
+          "name": "Returns the requested card",
+          "passed": true,
+          "expected": "swsh3-136",
+          "actual": "swsh3-136"
+        },
+        {
+          "name": "Has a market price",
+          "passed": true,
+          "expected": "Cardmarket or TCGplayer price",
+          "actual": "Cardmarket trend"
+        },
+        {
+          "name": "Price was updated recently",
+          "passed": true,
+          "expected": "≤ 7 days",
+          "actual": "10.9 h"
+        }
+      ],
+      "observation": {
+        "label": "Furret, Darkness Ablaze",
+        "value": 0.13,
+        "unit": "EUR",
+        "asOf": "2026-12-23T14:33:53.483Z",
+        "detail": "Cardmarket trend",
+        "link": "https://tcgdex.dev/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "51482832784",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/51482832784",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "pokemon-tcg",
+      "startedAt": "2026-12-24T10:26:14.113Z",
+      "durationMs": 416,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "416 ms"
+        },
+        {
+          "name": "Matches the card contract",
+          "passed": true
+        },
+        {
+          "name": "Returns the requested card",
+          "passed": true,
+          "expected": "swsh3-136",
+          "actual": "swsh3-136"
+        },
+        {
+          "name": "Has a market price",
+          "passed": true,
+          "expected": "Cardmarket or TCGplayer price",
+          "actual": "Cardmarket trend"
+        },
+        {
+          "name": "Price was updated recently",
+          "passed": true,
+          "expected": "≤ 7 days",
+          "actual": "19.9 h"
+        }
+      ],
+      "observation": {
+        "label": "Furret, Darkness Ablaze",
+        "value": 0.13,
+        "unit": "EUR",
+        "asOf": "2026-12-23T14:33:53.483Z",
+        "detail": "Cardmarket trend",
+        "link": "https://tcgdex.dev/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "51565251145",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/51565251145",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "pokemon-tcg",
+      "startedAt": "2026-12-24T18:45:51.394Z",
+      "durationMs": 315,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "315 ms"
+        },
+        {
+          "name": "Matches the card contract",
+          "passed": true
+        },
+        {
+          "name": "Returns the requested card",
+          "passed": true,
+          "expected": "swsh3-136",
+          "actual": "swsh3-136"
+        },
+        {
+          "name": "Has a market price",
+          "passed": true,
+          "expected": "Cardmarket or TCGplayer price",
+          "actual": "Cardmarket trend"
+        },
+        {
+          "name": "Price was updated recently",
+          "passed": true,
+          "expected": "≤ 7 days",
+          "actual": "4.2 h"
+        }
+      ],
+      "observation": {
+        "label": "Furret, Darkness Ablaze",
+        "value": 0.12,
+        "unit": "EUR",
+        "asOf": "2026-12-24T14:33:53.416Z",
+        "detail": "Cardmarket trend",
+        "link": "https://tcgdex.dev/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "51646481519",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/51646481519",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "pokemon-tcg",
+      "startedAt": "2026-12-25T01:21:41.953Z",
+      "durationMs": 444,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "444 ms"
+        },
+        {
+          "name": "Matches the card contract",
+          "passed": true
+        },
+        {
+          "name": "Returns the requested card",
+          "passed": true,
+          "expected": "swsh3-136",
+          "actual": "swsh3-136"
+        },
+        {
+          "name": "Has a market price",
+          "passed": true,
+          "expected": "Cardmarket or TCGplayer price",
+          "actual": "Cardmarket trend"
+        },
+        {
+          "name": "Price was updated recently",
+          "passed": true,
+          "expected": "≤ 7 days",
+          "actual": "10.8 h"
+        }
+      ],
+      "observation": {
+        "label": "Furret, Darkness Ablaze",
+        "value": 0.12,
+        "unit": "EUR",
+        "asOf": "2026-12-24T14:33:53.418Z",
+        "detail": "Cardmarket trend",
+        "link": "https://tcgdex.dev/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "51700978389",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/51700978389",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "pokemon-tcg",
+      "startedAt": "2026-12-25T10:37:10.180Z",
+      "durationMs": 311,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "311 ms"
+        },
+        {
+          "name": "Matches the card contract",
+          "passed": true
+        },
+        {
+          "name": "Returns the requested card",
+          "passed": true,
+          "expected": "swsh3-136",
+          "actual": "swsh3-136"
+        },
+        {
+          "name": "Has a market price",
+          "passed": true,
+          "expected": "Cardmarket or TCGplayer price",
+          "actual": "Cardmarket trend"
+        },
+        {
+          "name": "Price was updated recently",
+          "passed": true,
+          "expected": "≤ 7 days",
+          "actual": "20.1 h"
+        }
+      ],
+      "observation": {
+        "label": "Furret, Darkness Ablaze",
+        "value": 0.12,
+        "unit": "EUR",
+        "asOf": "2026-12-24T14:33:53.417Z",
+        "detail": "Cardmarket trend",
+        "link": "https://tcgdex.dev/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "51771592187",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/51771592187",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "pokemon-tcg",
+      "startedAt": "2026-12-25T18:44:24.640Z",
+      "durationMs": 687,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "687 ms"
+        },
+        {
+          "name": "Matches the card contract",
+          "passed": true
+        },
+        {
+          "name": "Returns the requested card",
+          "passed": true,
+          "expected": "swsh3-136",
+          "actual": "swsh3-136"
+        },
+        {
+          "name": "Has a market price",
+          "passed": true,
+          "expected": "Cardmarket or TCGplayer price",
+          "actual": "Cardmarket trend"
+        },
+        {
+          "name": "Price was updated recently",
+          "passed": true,
+          "expected": "≤ 7 days",
+          "actual": "1.7 h"
+        }
+      ],
+      "observation": {
+        "label": "Furret, Darkness Ablaze",
+        "value": 0.11,
+        "unit": "EUR",
+        "asOf": "2026-12-25T17:04:23.616Z",
+        "detail": "Cardmarket trend",
+        "link": "https://tcgdex.dev/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "51831175630",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/51831175630",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "pokemon-tcg",
+      "startedAt": "2026-12-26T01:12:35.142Z",
+      "durationMs": 273,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "273 ms"
+        },
+        {
+          "name": "Matches the card contract",
+          "passed": true
+        },
+        {
+          "name": "Returns the requested card",
+          "passed": true,
+          "expected": "swsh3-136",
+          "actual": "swsh3-136"
+        },
+        {
+          "name": "Has a market price",
+          "passed": true,
+          "expected": "Cardmarket or TCGplayer price",
+          "actual": "Cardmarket trend"
+        },
+        {
+          "name": "Price was updated recently",
+          "passed": true,
+          "expected": "≤ 7 days",
+          "actual": "8.1 h"
+        }
+      ],
+      "observation": {
+        "label": "Furret, Darkness Ablaze",
+        "value": 0.11,
+        "unit": "EUR",
+        "asOf": "2026-12-25T17:04:23.626Z",
+        "detail": "Cardmarket trend",
+        "link": "https://tcgdex.dev/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "51875797748",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/51875797748",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "pokemon-tcg",
+      "startedAt": "2026-12-26T10:03:07.933Z",
+      "durationMs": 658,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "658 ms"
+        },
+        {
+          "name": "Matches the card contract",
+          "passed": true
+        },
+        {
+          "name": "Returns the requested card",
+          "passed": true,
+          "expected": "swsh3-136",
+          "actual": "swsh3-136"
+        },
+        {
+          "name": "Has a market price",
+          "passed": true,
+          "expected": "Cardmarket or TCGplayer price",
+          "actual": "Cardmarket trend"
+        },
+        {
+          "name": "Price was updated recently",
+          "passed": true,
+          "expected": "≤ 7 days",
+          "actual": "19.5 h"
+        }
+      ],
+      "observation": {
+        "label": "Furret, Darkness Ablaze",
+        "value": 0.11,
+        "unit": "EUR",
+        "asOf": "2026-12-25T14:33:53.598Z",
+        "detail": "Cardmarket trend",
+        "link": "https://tcgdex.dev/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "51931903960",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/51931903960",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "pokemon-tcg",
+      "startedAt": "2026-12-26T17:41:15.855Z",
+      "durationMs": 473,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "473 ms"
+        },
+        {
+          "name": "Matches the card contract",
+          "passed": true
+        },
+        {
+          "name": "Returns the requested card",
+          "passed": true,
+          "expected": "swsh3-136",
+          "actual": "swsh3-136"
+        },
+        {
+          "name": "Has a market price",
+          "passed": true,
+          "expected": "Cardmarket or TCGplayer price",
+          "actual": "Cardmarket trend"
+        },
+        {
+          "name": "Price was updated recently",
+          "passed": true,
+          "expected": "≤ 7 days",
+          "actual": "3.1 h"
+        }
+      ],
+      "observation": {
+        "label": "Furret, Darkness Ablaze",
+        "value": 0.11,
+        "unit": "EUR",
+        "asOf": "2026-12-26T14:33:54.414Z",
+        "detail": "Cardmarket trend",
+        "link": "https://tcgdex.dev/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "51984125518",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/51984125518",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "pokemon-tcg",
+      "startedAt": "2026-12-26T21:52:01.760Z",
+      "durationMs": 319,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "319 ms"
+        },
+        {
+          "name": "Matches the card contract",
+          "passed": true
+        },
+        {
+          "name": "Returns the requested card",
+          "passed": true,
+          "expected": "swsh3-136",
+          "actual": "swsh3-136"
+        },
+        {
+          "name": "Has a market price",
+          "passed": true,
+          "expected": "Cardmarket or TCGplayer price",
+          "actual": "Cardmarket trend"
+        },
+        {
+          "name": "Price was updated recently",
+          "passed": true,
+          "expected": "≤ 7 days",
+          "actual": "7.3 h"
+        }
+      ],
+      "observation": {
+        "label": "Furret, Darkness Ablaze",
+        "value": 0.11,
+        "unit": "EUR",
+        "asOf": "2026-12-26T14:33:54.414Z",
+        "detail": "Cardmarket trend",
+        "link": "https://tcgdex.dev/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "52013918491",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/52013918491",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "pokemon-tcg",
+      "startedAt": "2026-12-27T05:48:39.642Z",
+      "durationMs": 473,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "473 ms"
+        },
+        {
+          "name": "Matches the card contract",
+          "passed": true
+        },
+        {
+          "name": "Returns the requested card",
+          "passed": true,
+          "expected": "swsh3-136",
+          "actual": "swsh3-136"
+        },
+        {
+          "name": "Has a market price",
+          "passed": true,
+          "expected": "Cardmarket or TCGplayer price",
+          "actual": "Cardmarket trend"
+        },
+        {
+          "name": "Price was updated recently",
+          "passed": true,
+          "expected": "≤ 7 days",
+          "actual": "15.2 h"
+        }
+      ],
+      "observation": {
+        "label": "Furret, Darkness Ablaze",
+        "value": 0.11,
+        "unit": "EUR",
+        "asOf": "2026-12-26T14:33:54.122Z",
+        "detail": "Cardmarket trend",
+        "link": "https://tcgdex.dev/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "52064856078",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/52064856078",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "pokemon-tcg",
+      "startedAt": "2026-12-27T13:21:09.779Z",
+      "durationMs": 231,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "231 ms"
+        },
+        {
+          "name": "Matches the card contract",
+          "passed": true
+        },
+        {
+          "name": "Returns the requested card",
+          "passed": true,
+          "expected": "swsh3-136",
+          "actual": "swsh3-136"
+        },
+        {
+          "name": "Has a market price",
+          "passed": true,
+          "expected": "Cardmarket or TCGplayer price",
+          "actual": "Cardmarket trend"
+        },
+        {
+          "name": "Price was updated recently",
+          "passed": true,
+          "expected": "≤ 7 days",
+          "actual": "22.8 h"
+        }
+      ],
+      "observation": {
+        "label": "Furret, Darkness Ablaze",
+        "value": 0.11,
+        "unit": "EUR",
+        "asOf": "2026-12-26T14:33:54.123Z",
+        "detail": "Cardmarket trend",
+        "link": "https://tcgdex.dev/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "52114733147",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/52114733147",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "pokemon-tcg",
+      "startedAt": "2026-12-27T19:49:56.845Z",
+      "durationMs": 390,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "390 ms"
+        },
+        {
+          "name": "Matches the card contract",
+          "passed": true
+        },
+        {
+          "name": "Returns the requested card",
+          "passed": true,
+          "expected": "swsh3-136",
+          "actual": "swsh3-136"
+        },
+        {
+          "name": "Has a market price",
+          "passed": true,
+          "expected": "Cardmarket or TCGplayer price",
+          "actual": "Cardmarket trend"
+        },
+        {
+          "name": "Price was updated recently",
+          "passed": true,
+          "expected": "≤ 7 days",
+          "actual": "5.3 h"
+        }
+      ],
+      "observation": {
+        "label": "Furret, Darkness Ablaze",
+        "value": 0.14,
+        "unit": "EUR",
+        "asOf": "2026-12-27T14:33:53.646Z",
+        "detail": "Cardmarket trend",
+        "link": "https://tcgdex.dev/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "52162310421",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/52162310421",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "pokemon-tcg",
+      "startedAt": "2026-12-28T01:07:40.576Z",
+      "durationMs": 248,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "248 ms"
+        },
+        {
+          "name": "Matches the card contract",
+          "passed": true
+        },
+        {
+          "name": "Returns the requested card",
+          "passed": true,
+          "expected": "swsh3-136",
+          "actual": "swsh3-136"
+        },
+        {
+          "name": "Has a market price",
+          "passed": true,
+          "expected": "Cardmarket or TCGplayer price",
+          "actual": "Cardmarket trend"
+        },
+        {
+          "name": "Price was updated recently",
+          "passed": true,
+          "expected": "≤ 7 days",
+          "actual": "10.6 h"
+        }
+      ],
+      "observation": {
+        "label": "Furret, Darkness Ablaze",
+        "value": 0.14,
+        "unit": "EUR",
+        "asOf": "2026-12-27T14:33:53.641Z",
+        "detail": "Cardmarket trend",
+        "link": "https://tcgdex.dev/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "52199856832",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/52199856832",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "pokemon-tcg",
+      "startedAt": "2026-12-28T11:34:29.732Z",
+      "durationMs": 324,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "324 ms"
+        },
+        {
+          "name": "Matches the card contract",
+          "passed": true
+        },
+        {
+          "name": "Returns the requested card",
+          "passed": true,
+          "expected": "swsh3-136",
+          "actual": "swsh3-136"
+        },
+        {
+          "name": "Has a market price",
+          "passed": true,
+          "expected": "Cardmarket or TCGplayer price",
+          "actual": "Cardmarket trend"
+        },
+        {
+          "name": "Price was updated recently",
+          "passed": true,
+          "expected": "≤ 7 days",
+          "actual": "21.0 h"
+        }
+      ],
+      "observation": {
+        "label": "Furret, Darkness Ablaze",
+        "value": 0.14,
+        "unit": "EUR",
+        "asOf": "2026-12-27T14:33:53.633Z",
+        "detail": "Cardmarket trend",
+        "link": "https://tcgdex.dev/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "52286395938",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/52286395938",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "pokemon-tcg",
+      "startedAt": "2026-12-28T22:29:56.426Z",
+      "durationMs": 635,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "635 ms"
+        },
+        {
+          "name": "Matches the card contract",
+          "passed": true
+        },
+        {
+          "name": "Returns the requested card",
+          "passed": true,
+          "expected": "swsh3-136",
+          "actual": "swsh3-136"
+        },
+        {
+          "name": "Has a market price",
+          "passed": true,
+          "expected": "Cardmarket or TCGplayer price",
+          "actual": "Cardmarket trend"
+        },
+        {
+          "name": "Price was updated recently",
+          "passed": true,
+          "expected": "≤ 7 days",
+          "actual": "10.1 h"
+        }
+      ],
+      "observation": {
+        "label": "Furret, Darkness Ablaze",
+        "value": 0.16,
+        "unit": "EUR",
+        "asOf": "2026-12-28T12:25:04.906Z",
+        "detail": "Cardmarket trend",
+        "link": "https://tcgdex.dev/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "52399390511",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/52399390511",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "pokemon-tcg",
+      "startedAt": "2026-12-29T07:11:10.154Z",
+      "durationMs": 417,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "417 ms"
+        },
+        {
+          "name": "Matches the card contract",
+          "passed": true
+        },
+        {
+          "name": "Returns the requested card",
+          "passed": true,
+          "expected": "swsh3-136",
+          "actual": "swsh3-136"
+        },
+        {
+          "name": "Has a market price",
+          "passed": true,
+          "expected": "Cardmarket or TCGplayer price",
+          "actual": "Cardmarket trend"
+        },
+        {
+          "name": "Price was updated recently",
+          "passed": true,
+          "expected": "≤ 7 days",
+          "actual": "18.8 h"
+        }
+      ],
+      "observation": {
+        "label": "Furret, Darkness Ablaze",
+        "value": 0.16,
+        "unit": "EUR",
+        "asOf": "2026-12-28T12:25:04.895Z",
+        "detail": "Cardmarket trend",
+        "link": "https://tcgdex.dev/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "52470507972",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/52470507972",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "pokemon-tcg",
+      "startedAt": "2026-12-29T17:17:50.035Z",
+      "durationMs": 1120,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "1120 ms"
+        },
+        {
+          "name": "Matches the card contract",
+          "passed": true
+        },
+        {
+          "name": "Returns the requested card",
+          "passed": true,
+          "expected": "swsh3-136",
+          "actual": "swsh3-136"
+        },
+        {
+          "name": "Has a market price",
+          "passed": true,
+          "expected": "Cardmarket or TCGplayer price",
+          "actual": "Cardmarket trend"
+        },
+        {
+          "name": "Price was updated recently",
+          "passed": true,
+          "expected": "≤ 7 days",
+          "actual": "2.7 h"
+        }
+      ],
+      "observation": {
+        "label": "Furret, Darkness Ablaze",
+        "value": 0.15,
+        "unit": "EUR",
+        "asOf": "2026-12-29T14:33:53.408Z",
+        "detail": "Cardmarket trend",
+        "link": "https://tcgdex.dev/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "52572990506",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/52572990506",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "pokemon-tcg",
+      "startedAt": "2026-12-29T23:41:28.361Z",
+      "durationMs": 698,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "698 ms"
+        },
+        {
+          "name": "Matches the card contract",
+          "passed": true
+        },
+        {
+          "name": "Returns the requested card",
+          "passed": true,
+          "expected": "swsh3-136",
+          "actual": "swsh3-136"
+        },
+        {
+          "name": "Has a market price",
+          "passed": true,
+          "expected": "Cardmarket or TCGplayer price",
+          "actual": "Cardmarket trend"
+        },
+        {
+          "name": "Price was updated recently",
+          "passed": true,
+          "expected": "≤ 7 days",
+          "actual": "9.1 h"
+        }
+      ],
+      "observation": {
+        "label": "Furret, Darkness Ablaze",
+        "value": 0.15,
+        "unit": "EUR",
+        "asOf": "2026-12-29T14:33:53.408Z",
+        "detail": "Cardmarket trend",
+        "link": "https://tcgdex.dev/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "52638871940",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/52638871940",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "pokemon-tcg",
+      "startedAt": "2026-12-30T06:33:06.859Z",
+      "durationMs": 381,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "381 ms"
+        },
+        {
+          "name": "Matches the card contract",
+          "passed": true
+        },
+        {
+          "name": "Returns the requested card",
+          "passed": true,
+          "expected": "swsh3-136",
+          "actual": "swsh3-136"
+        },
+        {
+          "name": "Has a market price",
+          "passed": true,
+          "expected": "Cardmarket or TCGplayer price",
+          "actual": "Cardmarket trend"
+        },
+        {
+          "name": "Price was updated recently",
+          "passed": true,
+          "expected": "≤ 7 days",
+          "actual": "16.0 h"
+        }
+      ],
+      "observation": {
+        "label": "Furret, Darkness Ablaze",
+        "value": 0.15,
+        "unit": "EUR",
+        "asOf": "2026-12-29T14:33:53.402Z",
+        "detail": "Cardmarket trend",
+        "link": "https://tcgdex.dev/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "52695488283",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/52695488283",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "pokemon-tcg",
+      "startedAt": "2026-12-30T17:01:54.455Z",
+      "durationMs": 166,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "166 ms"
+        },
+        {
+          "name": "Matches the card contract",
+          "passed": true
+        },
+        {
+          "name": "Returns the requested card",
+          "passed": true,
+          "expected": "swsh3-136",
+          "actual": "swsh3-136"
+        },
+        {
+          "name": "Has a market price",
+          "passed": true,
+          "expected": "Cardmarket or TCGplayer price",
+          "actual": "Cardmarket trend"
+        },
+        {
+          "name": "Price was updated recently",
+          "passed": true,
+          "expected": "≤ 7 days",
+          "actual": "4.8 h"
+        }
+      ],
+      "observation": {
+        "label": "Furret, Darkness Ablaze",
+        "value": 0.15,
+        "unit": "EUR",
+        "asOf": "2026-12-30T12:12:37.547Z",
+        "detail": "Cardmarket trend",
+        "link": "https://tcgdex.dev/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "52797758499",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/52797758499",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "pokemon-tcg",
+      "startedAt": "2026-12-30T23:39:26.106Z",
+      "durationMs": 232,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "232 ms"
+        },
+        {
+          "name": "Matches the card contract",
+          "passed": true
+        },
+        {
+          "name": "Returns the requested card",
+          "passed": true,
+          "expected": "swsh3-136",
+          "actual": "swsh3-136"
+        },
+        {
+          "name": "Has a market price",
+          "passed": true,
+          "expected": "Cardmarket or TCGplayer price",
+          "actual": "Cardmarket trend"
+        },
+        {
+          "name": "Price was updated recently",
+          "passed": true,
+          "expected": "≤ 7 days",
+          "actual": "11.4 h"
+        }
+      ],
+      "observation": {
+        "label": "Furret, Darkness Ablaze",
+        "value": 0.15,
+        "unit": "EUR",
+        "asOf": "2026-12-30T12:12:37.546Z",
+        "detail": "Cardmarket trend",
+        "link": "https://tcgdex.dev/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "52863688250",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/52863688250",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "pokemon-tcg",
+      "startedAt": "2026-12-31T06:25:37.027Z",
+      "durationMs": 305,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "305 ms"
+        },
+        {
+          "name": "Matches the card contract",
+          "passed": true
+        },
+        {
+          "name": "Returns the requested card",
+          "passed": true,
+          "expected": "swsh3-136",
+          "actual": "swsh3-136"
+        },
+        {
+          "name": "Has a market price",
+          "passed": true,
+          "expected": "Cardmarket or TCGplayer price",
+          "actual": "Cardmarket trend"
+        },
+        {
+          "name": "Price was updated recently",
+          "passed": true,
+          "expected": "≤ 7 days",
+          "actual": "18.2 h"
+        }
+      ],
+      "observation": {
+        "label": "Furret, Darkness Ablaze",
+        "value": 0.15,
+        "unit": "EUR",
+        "asOf": "2026-12-30T12:12:37.506Z",
+        "detail": "Cardmarket trend",
+        "link": "https://tcgdex.dev/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "52915632252",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/52915632252",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "pokemon-tcg",
+      "startedAt": "2026-12-31T17:14:24.310Z",
+      "durationMs": 240,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "240 ms"
+        },
+        {
+          "name": "Matches the card contract",
+          "passed": true
+        },
+        {
+          "name": "Returns the requested card",
+          "passed": true,
+          "expected": "swsh3-136",
+          "actual": "swsh3-136"
+        },
+        {
+          "name": "Has a market price",
+          "passed": true,
+          "expected": "Cardmarket or TCGplayer price",
+          "actual": "Cardmarket trend"
+        },
+        {
+          "name": "Price was updated recently",
+          "passed": true,
+          "expected": "≤ 7 days",
+          "actual": "5.0 h"
+        }
+      ],
+      "observation": {
+        "label": "Furret, Darkness Ablaze",
+        "value": 0.15,
+        "unit": "EUR",
+        "asOf": "2026-12-31T12:12:59.155Z",
+        "detail": "Cardmarket trend",
+        "link": "https://tcgdex.dev/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "53006409145",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/53006409145",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "pokemon-tcg",
+      "startedAt": "2026-12-31T23:38:29.462Z",
+      "durationMs": 181,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "181 ms"
+        },
+        {
+          "name": "Matches the card contract",
+          "passed": true
+        },
+        {
+          "name": "Returns the requested card",
+          "passed": true,
+          "expected": "swsh3-136",
+          "actual": "swsh3-136"
+        },
+        {
+          "name": "Has a market price",
+          "passed": true,
+          "expected": "Cardmarket or TCGplayer price",
+          "actual": "Cardmarket trend"
+        },
+        {
+          "name": "Price was updated recently",
+          "passed": true,
+          "expected": "≤ 7 days",
+          "actual": "11.4 h"
+        }
+      ],
+      "observation": {
+        "label": "Furret, Darkness Ablaze",
+        "value": 0.15,
+        "unit": "EUR",
+        "asOf": "2026-12-31T12:12:59.155Z",
+        "detail": "Cardmarket trend",
+        "link": "https://tcgdex.dev/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "53056592010",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/53056592010",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "pokemon-tcg",
+      "startedAt": "2027-01-01T06:57:42.758Z",
+      "durationMs": 164,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "164 ms"
+        },
+        {
+          "name": "Matches the card contract",
+          "passed": true
+        },
+        {
+          "name": "Returns the requested card",
+          "passed": true,
+          "expected": "swsh3-136",
+          "actual": "swsh3-136"
+        },
+        {
+          "name": "Has a market price",
+          "passed": true,
+          "expected": "Cardmarket or TCGplayer price",
+          "actual": "Cardmarket trend"
+        },
+        {
+          "name": "Price was updated recently",
+          "passed": true,
+          "expected": "≤ 7 days",
+          "actual": "18.7 h"
+        }
+      ],
+      "observation": {
+        "label": "Furret, Darkness Ablaze",
+        "value": 0.15,
+        "unit": "EUR",
+        "asOf": "2026-12-31T12:12:59.163Z",
+        "detail": "Cardmarket trend",
+        "link": "https://tcgdex.dev/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "53103703621",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/53103703621",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "pokemon-tcg",
+      "startedAt": "2027-01-01T17:27:11.470Z",
+      "durationMs": 177,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "177 ms"
+        },
+        {
+          "name": "Matches the card contract",
+          "passed": true
+        },
+        {
+          "name": "Returns the requested card",
+          "passed": true,
+          "expected": "swsh3-136",
+          "actual": "swsh3-136"
+        },
+        {
+          "name": "Has a market price",
+          "passed": true,
+          "expected": "Cardmarket or TCGplayer price",
+          "actual": "Cardmarket trend"
+        },
+        {
+          "name": "Price was updated recently",
+          "passed": true,
+          "expected": "≤ 7 days",
+          "actual": "5.2 h"
+        }
+      ],
+      "observation": {
+        "label": "Furret, Darkness Ablaze",
+        "value": 0.14,
+        "unit": "EUR",
+        "asOf": "2027-01-01T12:12:59.810Z",
+        "detail": "Cardmarket trend",
+        "link": "https://tcgdex.dev/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "53173136596",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/53173136596",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "pokemon-tcg",
+      "startedAt": "2027-01-01T23:40:38.209Z",
+      "durationMs": 224,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "224 ms"
+        },
+        {
+          "name": "Matches the card contract",
+          "passed": true
+        },
+        {
+          "name": "Returns the requested card",
+          "passed": true,
+          "expected": "swsh3-136",
+          "actual": "swsh3-136"
+        },
+        {
+          "name": "Has a market price",
+          "passed": true,
+          "expected": "Cardmarket or TCGplayer price",
+          "actual": "Cardmarket trend"
+        },
+        {
+          "name": "Price was updated recently",
+          "passed": true,
+          "expected": "≤ 7 days",
+          "actual": "10.1 h"
+        }
+      ],
+      "observation": {
+        "label": "Furret, Darkness Ablaze",
+        "value": 0.14,
+        "unit": "EUR",
+        "asOf": "2027-01-01T13:36:46.029Z",
+        "detail": "Cardmarket trend",
+        "link": "https://tcgdex.dev/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "53217689668",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/53217689668",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "pokemon-tcg",
+      "startedAt": "2027-01-02T06:21:28.037Z",
+      "durationMs": 197,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "197 ms"
+        },
+        {
+          "name": "Matches the card contract",
+          "passed": true
+        },
+        {
+          "name": "Returns the requested card",
+          "passed": true,
+          "expected": "swsh3-136",
+          "actual": "swsh3-136"
+        },
+        {
+          "name": "Has a market price",
+          "passed": true,
+          "expected": "Cardmarket or TCGplayer price",
+          "actual": "Cardmarket trend"
+        },
+        {
+          "name": "Price was updated recently",
+          "passed": true,
+          "expected": "≤ 7 days",
+          "actual": "18.1 h"
+        }
+      ],
+      "observation": {
+        "label": "Furret, Darkness Ablaze",
+        "value": 0.14,
+        "unit": "EUR",
+        "asOf": "2027-01-01T12:12:59.771Z",
+        "detail": "Cardmarket trend",
+        "link": "https://tcgdex.dev/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "53259491155",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/53259491155",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "monitor-check",
+      "monitorId": "pokemon-tcg",
+      "startedAt": "2027-01-02T16:17:50.215Z",
+      "durationMs": 328,
+      "httpStatus": 200,
+      "status": "pass",
+      "assertions": [
+        {
+          "name": "Responds with HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "name": "Returns a JSON body",
+          "passed": true,
+          "expected": "valid JSON",
+          "actual": "valid JSON"
+        },
+        {
+          "name": "Responds within 3000 ms",
+          "passed": true,
+          "expected": "≤ 3000 ms",
+          "actual": "328 ms"
+        },
+        {
+          "name": "Matches the card contract",
+          "passed": true
+        },
+        {
+          "name": "Returns the requested card",
+          "passed": true,
+          "expected": "swsh3-136",
+          "actual": "swsh3-136"
+        },
+        {
+          "name": "Has a market price",
+          "passed": true,
+          "expected": "Cardmarket or TCGplayer price",
+          "actual": "Cardmarket trend"
+        },
+        {
+          "name": "Price was updated recently",
+          "passed": true,
+          "expected": "≤ 7 days",
+          "actual": "4.1 h"
+        }
+      ],
+      "observation": {
+        "label": "Furret, Darkness Ablaze",
+        "value": 0.14,
+        "unit": "EUR",
+        "asOf": "2027-01-02T12:12:59.981Z",
+        "detail": "Cardmarket trend",
+        "link": "https://tcgdex.dev/"
+      },
+      "runner": {
+        "kind": "github-actions",
+        "runId": "53323441140",
+        "runUrl": "https://github.com/Caml02/qa-engineering-lab/actions/runs/53323441140",
+        "commit": "be147fcebc38c1258f9a645a7f7c3224edbe9982"
+      }
+    }
+  ]
+}
